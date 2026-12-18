@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aft38_north_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aft38
+      POSTGRES_PASSWORD: aft38_password
+      POSTGRES_DB: aft38_north
+    ports:
+      - "5436:5432"
+    volumes:
+      - aft38_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aft38 -d aft38_north"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aft38_pgdata:

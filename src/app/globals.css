@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --indigo: #991b1b;
+  --indigo-700: #7f1d1d;
+  --indigo-900: #450a0a;
+  --indigo-100: #fee2e2;
+  --indigo-50: #fef2f2;
+  --gold: #e3a72f;
+  --gold-600: #c98d16;
+  --gold-100: #fdf4e1;
+  --paper: #fdf8f6;
+  --line: #ebdada;
+  --ink: #1f2433;
+  --muted: #6b5e5e;
+  --shadow: 0 14px 34px -16px rgba(69, 10, 10, 0.34);
+  --shadow-sm: 0 4px 16px rgba(69, 10, 10, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sarabun), "Sarabun", system-ui, sans-serif;
+  color: var(--ink);
+  background-color: #ffffff;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-head {
+  font-family: var(--font-prompt), "Prompt", "Sarabun", sans-serif;
+  line-height: 1.4;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Crimson Red & Gold diagonal weave pattern */
+.weave {
+  position: relative;
+  overflow: hidden;
+}
+
+.weave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(227, 167, 47, 0.45) 0,
+      rgba(227, 167, 47, 0.45) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.3) 0,
+      rgba(255, 255, 255, 0.3) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.hero-wash {
+  background: radial-gradient(
+      circle at 80% 35%,
+      rgba(227, 167, 47, 0.18),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 18% 80%,
+      rgba(220, 38, 38, 0.36),
+      transparent 55%
+    ),
+    linear-gradient(135deg, #450a0a 0%, #7f1d1d 58%, #991b1b 100%);
+}
+
+/* Top announcement marquee */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 32s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Orbital emblem spin */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  animation: slowSpin 60s linear infinite;
+}
+
+/* Footer geometric crimson-gold woven band */
+.footer-band {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e3a72f 0 18px,
+    #450a0a 18px 24px,
+    #ffffff 24px 28px,
+    #991b1b 28px 42px,
+    #e3a72f 42px 54px,
+    #450a0a 54px 60px
+  );
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-600);
+  letter-spacing: 0.02em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background-color: var(--gold);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track,
+  .orbit-spin {
+    animation: none !important;
+  }
+}

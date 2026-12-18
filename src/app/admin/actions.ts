@@ -1,0 +1,551 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import {
+  AccommodationType,
+  CompetitionType,
+  DocumentCategory,
+  NewsCategory,
+  ScheduleCategory,
+} from "@prisma/client";
+import { getAdminSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+
+async function requireAdmin() {
+  const session = await getAdminSession();
+  if (!session) {
+    throw new Error("Unauthorized");
+  }
+  return session;
+}
+
+function revalidatePublicAll() {
+  revalidatePath("/");
+  revalidatePath("/news");
+  revalidatePath("/schedule");
+  revalidatePath("/competitions");
+  revalidatePath("/venues");
+  revalidatePath("/accommodation");
+  revalidatePath("/documents");
+  revalidatePath("/contact");
+  revalidatePath("/admin");
+}
+
+// --- NEWS ---
+export async function createNewsAction(formData: FormData) {
+  await requireAdmin();
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "NEWS") as NewsCategory;
+  const excerpt = String(formData.get("excerpt") || "").trim();
+  const content = String(formData.get("content") || "").trim();
+  const isFeatured = formData.get("isFeatured") === "on";
+  if (!title || !excerpt || !content) return;
+
+  await prisma.news.create({
+    data: {
+      title,
+      category,
+      excerpt,
+      content,
+      coverImage: "/images/news-1.svg",
+      isFeatured,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/news");
+}
+
+export async function updateNewsAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "NEWS") as NewsCategory;
+  const excerpt = String(formData.get("excerpt") || "").trim();
+  const content = String(formData.get("content") || "").trim();
+  const isFeatured = formData.get("isFeatured") === "on";
+  if (!id || !title || !excerpt || !content) return;
+
+  await prisma.news.update({
+    where: { id },
+    data: { title, category, excerpt, content, isFeatured },
+  });
+  revalidatePublicAll();
+  revalidatePath(`/news/${id}`);
+  revalidatePath("/admin/news");
+}
+
+export async function toggleNewsFeaturedAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const current = formData.get("current") === "true";
+  await prisma.news.update({
+    where: { id },
+    data: { isFeatured: !current },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/news");
+}
+
+export async function deleteNewsAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.news.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/news");
+}
+
+// --- VENUES ---
+export async function createVenueAction(formData: FormData) {
+  await requireAdmin();
+  const name = String(formData.get("name") || "").trim();
+  const shortName = String(formData.get("shortName") || "").trim() || name.slice(0, 20);
+  const address = String(formData.get("address") || "จังหวัดเชียงใหม่").trim();
+  const mapUrl =
+    String(formData.get("mapUrl") || "").trim() ||
+    `https://maps.google.com/?q=${encodeURIComponent(name)}`;
+  const imageUrl = String(formData.get("imageUrl") || "/images/venue-tech.svg").trim();
+  const description = String(formData.get("description") || "").trim() || null;
+  const isOpeningVenue = formData.get("isOpeningVenue") === "on";
+
+  if (!name) return;
+
+  await prisma.venue.create({
+    data: { name, shortName, address, mapUrl, imageUrl, description, isOpeningVenue },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/venues");
+  revalidatePath("/admin/competitions");
+}
+
+export async function updateVenueAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const name = String(formData.get("name") || "").trim();
+  const shortName = String(formData.get("shortName") || "").trim() || name.slice(0, 20);
+  const address = String(formData.get("address") || "จังหวัดเชียงใหม่").trim();
+  const mapUrl =
+    String(formData.get("mapUrl") || "").trim() ||
+    `https://maps.google.com/?q=${encodeURIComponent(name)}`;
+  const imageUrl = String(formData.get("imageUrl") || "/images/venue-tech.svg").trim();
+  const description = String(formData.get("description") || "").trim() || null;
+  const isOpeningVenue = formData.get("isOpeningVenue") === "on";
+
+  if (!id || !name) return;
+
+  await prisma.venue.update({
+    where: { id },
+    data: { name, shortName, address, mapUrl, imageUrl, description, isOpeningVenue },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/venues");
+  revalidatePath("/admin/competitions");
+}
+
+export async function deleteVenueAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.venue.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/venues");
+  revalidatePath("/admin/competitions");
+}
+
+// --- COMPETITIONS ---
+export async function createCompetitionAction(formData: FormData) {
+  await requireAdmin();
+  const code = String(formData.get("code") || "").trim();
+  const title = String(formData.get("title") || "").trim();
+  const type = String(formData.get("type") || "PROFESSIONAL") as CompetitionType;
+  const level = String(formData.get("level") || "ปวส.").trim();
+  const subjectGroup = String(formData.get("subjectGroup") || "ช่างอุตสาหกรรม").trim();
+  const competitionDate = String(formData.get("competitionDate") || "8 - 12 ก.พ. 2570").trim();
+  const registrationTime = String(formData.get("registrationTime") || "08:00 - 08:30 น.").trim();
+  const briefingTime = String(formData.get("briefingTime") || "08:30 - 09:00 น.").trim();
+  const competitionTime = String(formData.get("competitionTime") || "09:00 - 16:00 น.").trim();
+  const room = String(formData.get("room") || "อาคารปฏิบัติการ").trim();
+  const coordinatorName = String(formData.get("coordinatorName") || "-").trim();
+  const coordinatorPhone = String(formData.get("coordinatorPhone") || "-").trim();
+  const committeeChair = String(formData.get("committeeChair") || coordinatorName).trim();
+  const venueId = Number(formData.get("venueId"));
+
+  if (!code || !title || !venueId) return;
+
+  await prisma.competition.create({
+    data: {
+      code,
+      title,
+      type,
+      level,
+      subjectGroup,
+      competitionDate,
+      registrationTime,
+      briefingTime,
+      competitionTime,
+      room,
+      coordinatorName,
+      coordinatorPhone,
+      committeeChair,
+      venueId,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/competitions");
+}
+
+export async function updateCompetitionAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const code = String(formData.get("code") || "").trim();
+  const title = String(formData.get("title") || "").trim();
+  const type = String(formData.get("type") || "PROFESSIONAL") as CompetitionType;
+  const level = String(formData.get("level") || "ปวส.").trim();
+  const subjectGroup = String(formData.get("subjectGroup") || "ช่างอุตสาหกรรม").trim();
+  const competitionDate = String(formData.get("competitionDate") || "8 - 12 ก.พ. 2570").trim();
+  const registrationTime = String(formData.get("registrationTime") || "ตามกำหนดการสนาม").trim();
+  const briefingTime = String(formData.get("briefingTime") || "ตามกำหนดการสนาม").trim();
+  const competitionTime = String(formData.get("competitionTime") || "09:00 - 16:00 น.").trim();
+  const room = String(formData.get("room") || "-").trim();
+  const coordinatorName = String(formData.get("coordinatorName") || "-").trim();
+  const coordinatorPhone = String(formData.get("coordinatorPhone") || "-").trim();
+  const committeeChair = String(formData.get("committeeChair") || "-").trim();
+  const venueId = Number(formData.get("venueId"));
+
+  if (!id || !code || !title || !venueId) return;
+
+  await prisma.competition.update({
+    where: { id },
+    data: {
+      code,
+      title,
+      type,
+      level,
+      subjectGroup,
+      competitionDate,
+      registrationTime,
+      briefingTime,
+      competitionTime,
+      room,
+      coordinatorName,
+      coordinatorPhone,
+      committeeChair,
+      venueId,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/competitions");
+}
+
+export async function deleteCompetitionAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.competition.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/competitions");
+}
+
+// --- SCHEDULE ---
+export async function createScheduleAction(formData: FormData) {
+  await requireAdmin();
+  const dayIndex = Number(formData.get("dayIndex") || 1);
+  const dayLabel = String(formData.get("dayLabel") || "").trim();
+  const dateText = String(formData.get("dateText") || "").trim();
+  const timeRange = String(formData.get("timeRange") || "").trim();
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "ACTIVITY") as ScheduleCategory;
+  const venueName = String(formData.get("venueName") || "").trim();
+  const room = String(formData.get("room") || "").trim() || null;
+  const isHighlight = formData.get("isHighlight") === "on";
+
+  if (!dayLabel || !dateText || !timeRange || !title || !venueName) return;
+
+  await prisma.scheduleItem.create({
+    data: {
+      dayIndex,
+      dayLabel,
+      dateText,
+      timeRange,
+      title,
+      category,
+      venueName,
+      room,
+      isHighlight,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/schedule");
+}
+
+export async function updateScheduleAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const dayIndex = Number(formData.get("dayIndex") || 1);
+  const dayLabel = String(formData.get("dayLabel") || "").trim();
+  const dateText = String(formData.get("dateText") || "").trim();
+  const timeRange = String(formData.get("timeRange") || "").trim();
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "ACTIVITY") as ScheduleCategory;
+  const venueName = String(formData.get("venueName") || "").trim();
+  const room = String(formData.get("room") || "").trim() || null;
+  const isHighlight = formData.get("isHighlight") === "on";
+
+  if (!id || !dayLabel || !dateText || !timeRange || !title || !venueName) return;
+
+  await prisma.scheduleItem.update({
+    where: { id },
+    data: {
+      dayIndex,
+      dayLabel,
+      dateText,
+      timeRange,
+      title,
+      category,
+      venueName,
+      room,
+      isHighlight,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/schedule");
+}
+
+export async function deleteScheduleAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.scheduleItem.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/schedule");
+}
+
+// --- ACCOMMODATION ---
+export async function createAccommodationAction(formData: FormData) {
+  await requireAdmin();
+  const name = String(formData.get("name") || "").trim();
+  const type = String(formData.get("type") || "HOTEL") as AccommodationType;
+  const area = String(formData.get("area") || "ในเมือง").trim();
+  const address = String(formData.get("address") || "").trim();
+  const minPrice = Number(formData.get("minPrice") || 500);
+  const maxPrice = Number(formData.get("maxPrice") || 1200);
+  const phone = String(formData.get("phone") || "").trim();
+  const distanceNote = String(formData.get("distanceNote") || "").trim() || null;
+
+  if (!name || !address || !phone) return;
+
+  await prisma.accommodation.create({
+    data: {
+      name,
+      type,
+      area,
+      address,
+      minPrice,
+      maxPrice,
+      phone,
+      mapUrl: `https://maps.google.com/?q=${encodeURIComponent(name + " เชียงใหม่")}`,
+      distanceNote,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/accommodation");
+}
+
+export async function updateAccommodationAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const name = String(formData.get("name") || "").trim();
+  const type = String(formData.get("type") || "HOTEL") as AccommodationType;
+  const area = String(formData.get("area") || "ในเมือง").trim();
+  const address = String(formData.get("address") || "").trim();
+  const minPrice = Number(formData.get("minPrice") || 500);
+  const maxPrice = Number(formData.get("maxPrice") || 1200);
+  const phone = String(formData.get("phone") || "").trim();
+  const distanceNote = String(formData.get("distanceNote") || "").trim() || null;
+
+  if (!id || !name || !address || !phone) return;
+
+  await prisma.accommodation.update({
+    where: { id },
+    data: {
+      name,
+      type,
+      area,
+      address,
+      minPrice,
+      maxPrice,
+      phone,
+      mapUrl: `https://maps.google.com/?q=${encodeURIComponent(name + " เชียงใหม่")}`,
+      distanceNote,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/accommodation");
+}
+
+export async function deleteAccommodationAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.accommodation.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/accommodation");
+}
+
+// --- DOCUMENTS ---
+export async function createDocumentAction(formData: FormData) {
+  await requireAdmin();
+  const title = String(formData.get("title") || "").trim();
+  const description = String(formData.get("description") || "").trim();
+  const category = String(formData.get("category") || "GUIDE") as DocumentCategory;
+  const fileType = String(formData.get("fileType") || "PDF").trim();
+  const fileSize = String(formData.get("fileSize") || "1.0 MB").trim();
+  const fileUrl = String(formData.get("fileUrl") || "/documents").trim();
+  const isFeatured = formData.get("isFeatured") === "on";
+
+  if (!title || !description) return;
+
+  await prisma.documentItem.create({
+    data: {
+      title,
+      description,
+      category,
+      fileType,
+      fileSize,
+      fileUrl,
+      isFeatured,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/documents");
+}
+
+export async function updateDocumentAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const title = String(formData.get("title") || "").trim();
+  const description = String(formData.get("description") || "").trim();
+  const category = String(formData.get("category") || "GUIDE") as DocumentCategory;
+  const fileType = String(formData.get("fileType") || "PDF").trim();
+  const fileSize = String(formData.get("fileSize") || "1.0 MB").trim();
+  const fileUrl = String(formData.get("fileUrl") || "/documents").trim();
+  const isFeatured = formData.get("isFeatured") === "on";
+
+  if (!id || !title || !description) return;
+
+  await prisma.documentItem.update({
+    where: { id },
+    data: {
+      title,
+      description,
+      category,
+      fileType,
+      fileSize,
+      fileUrl,
+      isFeatured,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/documents");
+}
+
+export async function deleteDocumentAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.documentItem.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath("/admin/documents");
+}
+
+// --- CMS PAGES & SETTINGS ---
+export async function updateSiteSettingsAction(formData: FormData) {
+  await requireAdmin();
+  const brandTitle = String(formData.get("brandTitle") || "").trim();
+  const brandSubtitle = String(formData.get("brandSubtitle") || "").trim();
+  const heroTitle = String(formData.get("heroTitle") || "").trim();
+  const heroSubtitle = String(formData.get("heroSubtitle") || "").trim();
+  const motto = String(formData.get("motto") || "").trim();
+  const hostName = String(formData.get("hostName") || "").trim();
+  const dateRangeText = String(formData.get("dateRangeText") || "").trim();
+  const mainVenue = String(formData.get("mainVenue") || "").trim();
+  const openingVenue = String(formData.get("openingVenue") || "").trim();
+  const statusBadge = String(formData.get("statusBadge") || "").trim();
+  const isEventEnded = formData.get("isEventEnded") === "on";
+  const tickerLabel = String(formData.get("tickerLabel") || "ประกาศ").trim();
+  const tickerText = String(formData.get("tickerText") || "").trim();
+  const tickerUrl = String(formData.get("tickerUrl") || "/documents").trim();
+  const promoEyebrow = String(formData.get("promoEyebrow") || "").trim();
+  const promoTitle = String(formData.get("promoTitle") || "").trim();
+  const promoChecklistRaw = String(formData.get("promoChecklist") || "");
+  const promoChecklist = promoChecklistRaw
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const promoOrderUrl = String(formData.get("promoOrderUrl") || "/info/souvenir-shirt").trim();
+  const contactOrg = String(formData.get("contactOrg") || "").trim();
+  const contactPhone = String(formData.get("contactPhone") || "").trim();
+  const contactEmail = String(formData.get("contactEmail") || "").trim();
+  const contactAddress = String(formData.get("contactAddress") || "").trim();
+
+  await prisma.siteSetting.update({
+    where: { id: 1 },
+    data: {
+      brandTitle,
+      brandSubtitle,
+      heroTitle,
+      heroSubtitle,
+      motto,
+      hostName,
+      dateRangeText,
+      mainVenue,
+      openingVenue,
+      statusBadge,
+      isEventEnded,
+      tickerLabel,
+      tickerText,
+      tickerUrl,
+      promoEyebrow,
+      promoTitle,
+      promoChecklist,
+      promoOrderUrl,
+      contactOrg,
+      contactPhone,
+      contactEmail,
+      contactAddress,
+    },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/pages");
+}
+
+export async function updateInfoPageAction(formData: FormData) {
+  await requireAdmin();
+  const slug = String(formData.get("slug") || "").trim();
+  const title = String(formData.get("title") || "").trim();
+  const subtitle = String(formData.get("subtitle") || "").trim();
+  const content = String(formData.get("content") || "").trim();
+
+  if (!slug || !title) return;
+
+  await prisma.infoPage.update({
+    where: { slug },
+    data: { title, subtitle, content },
+  });
+  revalidatePath(`/info/${slug}`);
+  revalidatePath("/admin/pages");
+}
+
+// --- CONTACT MESSAGES ---
+export async function markMessageReadAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.contactMessage.update({
+    where: { id },
+    data: { isRead: true },
+  });
+  revalidatePath("/admin");
+  revalidatePath("/admin/messages");
+}
+
+export async function deleteMessageAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  await prisma.contactMessage.delete({ where: { id } });
+  revalidatePath("/admin");
+  revalidatePath("/admin/messages");
+}

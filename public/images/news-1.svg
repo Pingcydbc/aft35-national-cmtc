@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#991b1b"/>
+  <circle cx="480" cy="90" r="90" fill="#e3a72f" opacity="0.2"/>
+  <rect x="50" y="110" width="500" height="180" rx="18" fill="rgba(255,255,255,0.1)"/>
+  <text x="300" y="192" text-anchor="middle" fill="#e3a72f" font-family="sans-serif" font-size="22" font-weight="700">ประกาศคณะกรรมการ</text>
+  <text x="300" y="232" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18">ปฐมนิเทศและรายงานตัวสนามแข่งขัน</text>
+</svg>

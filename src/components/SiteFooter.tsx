@@ -1,0 +1,162 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  ArrowUp,
+  BarChart3,
+  Calendar,
+  ChevronRight,
+  Lock,
+  MapPin,
+  Phone,
+  Users,
+} from "lucide-react";
+
+interface SiteFooterProps {
+  brandTitle: string;
+  hostName: string;
+  dateRangeText: string;
+  contactOrg: string;
+  contactPhone: string;
+  visitorToday: number;
+  visitorTotal: number;
+}
+
+export function SiteFooter({
+  brandTitle,
+  hostName,
+  dateRangeText,
+  contactOrg,
+  contactPhone,
+  visitorToday,
+  visitorTotal,
+}: SiteFooterProps) {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 450);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <footer className="mt-auto bg-[#450a0a] text-white/85 relative">
+      <div className="footer-band" />
+
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+          {/* Column 1: Event Summary */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/event-logo.svg"
+                alt={brandTitle}
+                className="w-12 h-12 rounded-full border border-[#e3a72f]/40"
+              />
+              <div>
+                <div className="font-head font-bold text-lg text-white">
+                  {brandTitle}
+                </div>
+                <div className="text-sm text-[#f7d37e]">{hostName}</div>
+              </div>
+            </div>
+            <p className="text-sm text-white/75 leading-relaxed">
+              การประชุมวิชาการองค์การนักวิชาชีพในอนาคตแห่งประเทศไทย (อวท.)
+              ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
+            </p>
+            <div className="inline-flex items-center gap-2 text-sm text-[#f7d37e]">
+              <Calendar className="w-4 h-4" />
+              <span>{dateRangeText} · วิทยาลัยเทคนิคเชียงใหม่</span>
+            </div>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-3">
+            <h3 className="font-head font-semibold text-white mb-4">
+              เมนูลัด
+            </h3>
+            <ul className="space-y-2 text-sm">
+              {[
+                { href: "/news", label: "ข่าวประชาสัมพันธ์" },
+                { href: "/schedule", label: "กำหนดการ" },
+                { href: "/competitions", label: "รายการแข่งขัน" },
+                { href: "/documents?category=SOUVENIR", label: "สูจิบัตร" },
+                { href: "/accommodation", label: "ที่พัก" },
+                { href: "/contact", label: "ติดต่อผู้ประสานงาน" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#e3a72f] transition-colors"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 text-[#e3a72f]" />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Host Contact */}
+          <div className="lg:col-span-4 space-y-3">
+            <h3 className="font-head font-semibold text-white mb-4">
+              ติดต่อวิทยาลัยเทคนิคเชียงใหม่
+            </h3>
+            <div className="flex items-start gap-2.5 text-sm text-white/80">
+              <MapPin className="w-4 h-4 text-[#e3a72f] shrink-0 mt-1" />
+              <span>{contactOrg}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-sm">
+              <Phone className="w-4 h-4 text-[#e3a72f] shrink-0" />
+              <a
+                href={`tel:${contactPhone.replace(/[^0-9]/g, "")}`}
+                className="text-white/85 hover:text-[#e3a72f] transition-colors"
+              >
+                {contactPhone}
+              </a>
+            </div>
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-white/70">
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#e3a72f]" />
+                วันนี้ <strong className="text-white">{visitorToday}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <BarChart3 className="w-4 h-4 text-[#e3a72f]" />
+                ทั้งหมด{" "}
+                <strong className="text-white">
+                  {visitorTotal.toLocaleString("th-TH")}
+                </strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Bar (with extra right padding so floating button never overlaps) */}
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65 sm:pr-14">
+          <p>© 2569 งานศูนย์ดิจิทัลและสื่อสารองค์กร · วิทยาลัยเทคนิคเชียงใหม่</p>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#e3a72f] transition-colors"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            สำหรับเจ้าหน้าที่ (Admin)
+          </Link>
+        </div>
+      </div>
+
+      {/* Back to Top Button (positioned cleanly above bottom edge) */}
+      {showTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="กลับขึ้นด้านบน"
+          className="fixed bottom-16 right-5 z-30 w-11 h-11 rounded-full bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] shadow-lg flex items-center justify-center transition-transform hover:-translate-y-0.5"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
+      )}
+    </footer>
+  );
+}

@@ -1,0 +1,222 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum NewsCategory {
+  NEWS
+  ANNOUNCEMENT
+  RESULT
+  GALLERY
+}
+
+enum ScheduleCategory {
+  CEREMONY
+  COMPETITION
+  MEETING
+  ACTIVITY
+  OTHER
+}
+
+enum CompetitionType {
+  PROFESSIONAL
+  BASIC
+  SHORT_COURSE
+}
+
+enum DocumentCategory {
+  GUIDE
+  OFFICIAL
+  SOUVENIR
+  OTHER
+}
+
+enum AccommodationType {
+  HOTEL
+  RESORT
+  HOMESTAY
+}
+
+model SiteSetting {
+  id               Int      @id @default(1)
+  brandTitle       String
+  brandSubtitle    String
+  heroTitle        String
+  heroSubtitle     String
+  motto            String
+  hostName         String
+  dateRangeText    String
+  mainVenue        String
+  openingVenue     String
+  statusBadge      String
+  isEventEnded     Boolean  @default(false)
+  tickerLabel      String
+  tickerText       String
+  tickerUrl        String
+  promoEyebrow     String
+  promoTitle       String
+  promoChecklist   String[]
+  promoOrderUrl    String
+  contactOrg       String
+  contactPhone     String
+  contactEmail     String
+  contactAddress   String
+  visitorToday     Int      @default(11)
+  visitorTotal     Int      @default(1057)
+  updatedAt        DateTime @updatedAt
+}
+
+model News {
+  id            Int          @id @default(autoincrement())
+  title         String
+  category      NewsCategory @default(NEWS)
+  excerpt       String
+  content       String
+  coverImage    String?
+  attachmentUrl String?
+  isFeatured    Boolean      @default(false)
+  views         Int          @default(0)
+  publishedAt   DateTime     @default(now())
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model ScheduleItem {
+  id          Int              @id @default(autoincrement())
+  dayIndex    Int
+  dayLabel    String
+  dateText    String
+  timeRange   String
+  title       String
+  category    ScheduleCategory @default(ACTIVITY)
+  venueName   String
+  room        String?
+  isHighlight Boolean          @default(false)
+  sortOrder   Int              @default(0)
+  createdAt   DateTime         @default(now())
+}
+
+model Venue {
+  id             Int           @id @default(autoincrement())
+  name           String
+  shortName      String
+  address        String
+  mapUrl         String
+  imageUrl       String?
+  isOpeningVenue Boolean       @default(false)
+  description    String?
+  competitions   Competition[]
+  createdAt      DateTime      @default(now())
+}
+
+model Competition {
+  id               Int             @id @default(autoincrement())
+  code             String          @unique
+  title            String
+  type             CompetitionType @default(PROFESSIONAL)
+  level            String
+  subjectGroup     String
+  competitionDate  String
+  registrationTime String
+  briefingTime     String
+  competitionTime  String
+  room             String
+  coordinatorName  String
+  coordinatorPhone String
+  committeeChair   String
+  venueId          Int
+  venue            Venue           @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model DocumentItem {
+  id          Int              @id @default(autoincrement())
+  title       String
+  description String
+  category    DocumentCategory @default(GUIDE)
+  fileType    String           @default("PDF")
+  fileSize    String
+  fileUrl     String
+  isFeatured  Boolean          @default(false)
+  downloads   Int              @default(0)
+  publishedAt DateTime         @default(now())
+  createdAt   DateTime         @default(now())
+}
+
+model Accommodation {
+  id           Int               @id @default(autoincrement())
+  name         String
+  type         AccommodationType @default(HOTEL)
+  area         String
+  address      String
+  minPrice     Int
+  maxPrice     Int
+  phone        String
+  mapUrl       String
+  distanceNote String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model Album {
+  id        Int          @id @default(autoincrement())
+  title     String
+  category  String
+  eventDate String
+  coverUrl  String
+  photos    AlbumPhoto[]
+  createdAt DateTime     @default(now())
+}
+
+model AlbumPhoto {
+  id        Int    @id @default(autoincrement())
+  albumId   Int
+  title     String
+  imageUrl  String
+  sortOrder Int    @default(0)
+  album     Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
+
+model Coordinator {
+  id          Int    @id @default(autoincrement())
+  name        String
+  role        String
+  affiliation String
+  phone       String
+  sortOrder   Int    @default(0)
+}
+
+model InfoPage {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  subtitle  String
+  content   String
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id           Int      @id @default(autoincrement())
+  senderName   String
+  senderEmail  String
+  senderPhone  String?
+  organization String?
+  subject      String
+  message      String
+  isRead       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
