@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   AccommodationType,
   CompetitionType,
@@ -20,6 +20,7 @@ async function requireAdmin() {
 }
 
 function revalidatePublicAll() {
+  revalidateTag("site-data");
   revalidatePath("/");
   revalidatePath("/news");
   revalidatePath("/schedule");

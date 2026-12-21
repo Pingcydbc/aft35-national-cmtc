@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { ParsedExcelResult } from "./excel-importer";
 import { prisma } from "./prisma";
 
@@ -161,6 +161,7 @@ export async function importParsedExcelToDb(
   });
 
   try {
+    revalidateTag("site-data");
     revalidatePath("/");
     revalidatePath("/competitions");
     revalidatePath("/venues");

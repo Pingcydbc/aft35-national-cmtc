@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -22,6 +23,7 @@ export async function GET(
       data: { downloads: { increment: 1 } },
     })
     .catch(() => {});
+  revalidateTag("site-data");
 
   const targetUrl = doc.fileUrl.startsWith("http")
     ? doc.fileUrl

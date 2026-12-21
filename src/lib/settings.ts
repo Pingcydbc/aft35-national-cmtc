@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { prisma } from "./prisma";
 
 export const DEFAULT_SITE_SETTING = {
@@ -37,10 +38,18 @@ export const DEFAULT_SITE_SETTING = {
   visitorTotal: 1057,
 };
 
-export async function getSiteSettingsSafe() {
-  try {
+const fetchSiteSettingsCached = unstable_cache(
+  async () => {
     const setting = await prisma.siteSetting.findUnique({ where: { id: 1 } });
     return setting ?? DEFAULT_SITE_SETTING;
+  },
+  ["site-settings"],
+  { revalidate: 300, tags: ["site-data"] }
+);
+
+export async function getSiteSettingsSafe() {
+  try {
+    return await fetchSiteSettingsCached();
   } catch {
     return DEFAULT_SITE_SETTING;
   }
