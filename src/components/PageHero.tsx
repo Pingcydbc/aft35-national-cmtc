@@ -22,7 +22,7 @@ export function PageHero({
   return (
     <section className="weave hero-wash text-white py-10 md:py-12">
       <div className="relative z-10 max-w-7xl mx-auto px-4">
-        <nav aria-label="breadcrumb" className="mb-3">
+        <nav aria-label="breadcrumb" className="mb-3 animate-fade-up">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
             {breadcrumbs.map((crumb, idx) => (
               <li key={idx} className="inline-flex items-center gap-1.5">
@@ -44,12 +44,12 @@ export function PageHero({
           </ol>
         </nav>
 
-        <h1 className="font-head font-semibold text-2xl sm:text-3xl md:text-4xl text-white flex items-center gap-3">
-          {icon && <span className="text-[#e3a72f] shrink-0">{icon}</span>}
+        <h1 className="animate-fade-up-1 font-head font-semibold text-2xl sm:text-3xl md:text-4xl text-white flex items-center gap-3">
+          {icon && <span className="animate-scale-in text-[#e3a72f] shrink-0">{icon}</span>}
           <span>{title}</span>
         </h1>
         {subtitle && (
-          <p className="mt-2 text-white/80 text-sm sm:text-base max-w-2xl">
+          <p className="animate-fade-up-2 mt-2 text-white/80 text-sm sm:text-base max-w-2xl">
             {subtitle}
           </p>
         )}

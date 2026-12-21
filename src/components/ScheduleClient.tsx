@@ -103,10 +103,11 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
         </div>
       ) : (
         <div className="space-y-4">
-          {filtered.map((item) => (
+          {filtered.map((item, idx) => (
             <div
               key={item.id}
-              className="rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="animate-fade-up card-lift rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">

@@ -18,7 +18,9 @@ import {
   Trophy,
   Wrench,
 } from "lucide-react";
+import { CountUp } from "@/components/CountUp";
 import { LightboxGallery } from "@/components/LightboxGallery";
+import { Reveal } from "@/components/Reveal";
 import { getHomeDataCached } from "@/lib/public-data";
 import { getSiteSettingsSafe } from "@/lib/settings";
 import { formatThaiDate, NEWS_CATEGORY_LABELS } from "@/lib/labels";
@@ -70,40 +72,40 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Hero Left */}
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-[#e3a72f]/40 px-4 py-1 text-xs sm:text-sm font-medium text-[#f7d37e]">
+              <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 border border-[#e3a72f]/40 px-4 py-1 text-xs sm:text-sm font-medium text-[#f7d37e]">
                 <Sparkles className="w-4 h-4 text-[#e3a72f]" />
                 {s.hostName}
               </span>
 
-              <h1 className="font-head font-semibold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+              <h1 className="animate-fade-up-1 font-head font-semibold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
                 {s.heroTitle}
               </h1>
 
-              <p className="text-white/85 text-base sm:text-lg max-w-2xl">
+              <p className="animate-fade-up-2 text-white/85 text-base sm:text-lg max-w-2xl">
                 {s.heroSubtitle}
               </p>
 
-              <p className="text-[#f7d37e] italic text-sm sm:text-base border-l-2 border-[#e3a72f] pl-3">
+              <p className="animate-fade-up-2 text-[#f7d37e] italic text-sm sm:text-base border-l-2 border-[#e3a72f] pl-3">
                 {s.motto}
               </p>
 
               {/* 3 Metadata Tiles */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+              <div className="animate-fade-up-3 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">วันที่จัดงาน</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
                     <Calendar className="w-4 h-4 text-[#e3a72f]" />
                     {s.dateRangeText}
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+                <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">สนามหลัก</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
                     <MapPin className="w-4 h-4 text-[#e3a72f]" />
                     {s.mainVenue}
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+                <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">พิธีเปิด</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
                     <Award className="w-4 h-4 text-[#e3a72f]" />
@@ -113,30 +115,30 @@ export default async function HomePage() {
               </div>
 
               {/* Status Banner */}
-              <div className="inline-flex items-center gap-2.5 rounded-xl bg-[#1c9a83]/20 border border-[#1c9a83]/55 px-4 py-2 text-sm text-[#c9f3ea]">
+              <div className="animate-fade-up-3 inline-flex items-center gap-2.5 rounded-xl bg-[#1c9a83]/20 border border-[#1c9a83]/55 px-4 py-2 text-sm text-[#c9f3ea]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2ee6b8] animate-pulse" />
                 <span>{s.statusBadge}</span>
               </div>
 
               {/* Primary CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="animate-fade-up-4 flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/competitions"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-5 py-2.5 text-sm sm:text-base shadow-md transition-colors"
+                  className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-5 py-2.5 text-sm sm:text-base shadow-md hover:-translate-y-0.5 active:scale-[0.98] transition-all"
                 >
                   <Trophy className="w-4 h-4" />
                   รายการแข่งขัน
                 </Link>
                 <Link
                   href="/schedule"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/35 text-white font-medium px-5 py-2.5 text-sm sm:text-base transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/35 text-white font-medium px-5 py-2.5 text-sm sm:text-base hover:-translate-y-0.5 active:scale-[0.98] transition-all"
                 >
                   <Calendar className="w-4 h-4" />
                   กำหนดการ
                 </Link>
                 <Link
                   href="/venues"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/35 text-white font-medium px-5 py-2.5 text-sm sm:text-base transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/35 text-white font-medium px-5 py-2.5 text-sm sm:text-base hover:-translate-y-0.5 active:scale-[0.98] transition-all"
                 >
                   <MapPin className="w-4 h-4" />
                   สนามแข่งขัน
@@ -145,26 +147,26 @@ export default async function HomePage() {
             </div>
 
             {/* Hero Right: Orbital Emblem (Desktop) */}
-            <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative">
+            <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative animate-scale-in">
               <div className="relative w-[330px] h-[330px] flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border border-white/15" />
-                <div className="orbit-spin absolute inset-4 rounded-full border border-dashed border-[#e3a72f]/45" />
-                <div className="absolute inset-10 rounded-full bg-[#e3a72f]/10 blur-xl" />
+                <div className="orbit-spin-reverse absolute inset-0 rounded-full border border-dashed border-white/20" />
+                <div className="orbit-spin absolute inset-4 rounded-full border border-dashed border-[#e3a72f]/55" />
+                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[#e3a72f]/20 blur-xl" />
 
                 <img
                   src={s.heroLogoUrl || "/images/event-logo.svg"}
                   alt={s.brandTitle}
-                  className="relative z-10 w-52 h-52 rounded-full object-cover shadow-2xl border-4 border-[#e3a72f]/60"
+                  className="animate-float-slow relative z-10 w-52 h-52 rounded-full object-cover shadow-2xl border-4 border-[#e3a72f]/70"
                 />
 
                 {/* Floating Stat Badges */}
-                <div className="absolute -top-2 right-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   {data.competitions.length || 75} รายการแข่งขัน
                 </div>
-                <div className="absolute bottom-8 -left-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   {data.venues.length || 9} สนามแข่งขัน
                 </div>
-                <div className="absolute bottom-2 right-6 z-20 rounded-full bg-[#e3a72f] text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-[#e3a72f] text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   5 วันจัดงาน
                 </div>
               </div>
@@ -219,21 +221,22 @@ export default async function HomePage() {
               icon: ClipboardList,
               highlight: false,
             },
-          ].map((item) => {
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group rounded-2xl p-4 shadow-[0_14px_34px_-16px_rgba(69,10,10,0.28)] border transition-all hover:-translate-y-1 flex flex-col items-center text-center ${item.highlight
-                  ? "bg-gradient-to-br from-[#f0bb4c] to-[#d9971a] border-[#c98d16] text-[#450a0a]"
+                style={{ animationDelay: `${idx * 60}ms` }}
+                className={`animate-fade-up card-lift group rounded-2xl p-4 shadow-[0_14px_34px_-16px_rgba(69,10,10,0.28)] border flex flex-col items-center text-center ${item.highlight
+                  ? "btn-shine bg-gradient-to-br from-[#f0bb4c] to-[#d9971a] border-[#c98d16] text-[#450a0a]"
                   : "bg-white border-[#e6e3d9] text-[#450a0a] hover:border-[#991b1b]/30"
                   }`}
               >
                 <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-2.5 ${item.highlight
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${item.highlight
                     ? "bg-[#450a0a] text-[#e3a72f]"
-                    : "bg-[#fee2e2] text-[#991b1b] group-hover:bg-[#991b1b] group-hover:text-white transition-colors"
+                    : "bg-[#fee2e2] text-[#991b1b] group-hover:bg-[#991b1b] group-hover:text-white"
                     }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -255,7 +258,8 @@ export default async function HomePage() {
 
       {/* Section 3: Souvenir Promo Split Card */}
       <section className="max-w-7xl mx-auto px-4 pt-12">
-        <div className="rounded-[22px] bg-white border border-[#e6e3d9] shadow-[0_4px_16px_rgba(69,10,10,0.07)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <Reveal>
+          <div className="card-lift rounded-[22px] bg-white border border-[#e6e3d9] shadow-[0_4px_16px_rgba(69,10,10,0.07)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
           <div className="md:col-span-4 lg:col-span-3 bg-[#450a0a] flex items-center justify-center p-4">
             <img
               src="/images/promo-skillwear.svg"
@@ -296,6 +300,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Section 4: News & Announcements */}
@@ -529,97 +534,109 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Link
-            href="/competitions?type=PROFESSIONAL"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#991b1b] to-[#dc2626] text-white p-6 shadow-md hover:-translate-y-1 transition-all"
-          >
-            <Wrench className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10" />
-            <div className="text-3xl font-head font-bold">{proCount || 6}</div>
-            <div className="font-head font-semibold text-lg mt-1">
-              ทักษะวิชาชีพ
-            </div>
-            <p className="text-xs text-white/80 mt-1">
-              กลุ่มอุตสาหกรรม บริหารธุรกิจ ไอที คหกรรม
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#f7d37e]">
-              ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
+          <Reveal delay={0}>
+            <Link
+              href="/competitions?type=PROFESSIONAL"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#991b1b] to-[#dc2626] text-white p-6 shadow-md"
+            >
+              <Wrench className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
+              <div className="text-3xl font-head font-bold">
+                <CountUp target={proCount || 6} />
+              </div>
+              <div className="font-head font-semibold text-lg mt-1">
+                ทักษะวิชาชีพ
+              </div>
+              <p className="text-xs text-white/80 mt-1">
+                กลุ่มอุตสาหกรรม บริหารธุรกิจ ไอที คหกรรม
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#f7d37e] group-hover:gap-2 transition-all">
+                ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </Reveal>
 
-          <Link
-            href="/competitions?type=BASIC"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d5f52] to-[#1c9a83] text-white p-6 shadow-md hover:-translate-y-1 transition-all"
-          >
-            <Layers className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10" />
-            <div className="text-3xl font-head font-bold">
-              {basicCount || 3}
-            </div>
-            <div className="font-head font-semibold text-lg mt-1">
-              ทักษะพื้นฐาน
-            </div>
-            <p className="text-xs text-white/80 mt-1">
-              สุนทรพจน์ ภาษาอังกฤษ ดนตรีและการขับร้อง
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#fdf4e1]">
-              ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
+          <Reveal delay={100}>
+            <Link
+              href="/competitions?type=BASIC"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d5f52] to-[#1c9a83] text-white p-6 shadow-md"
+            >
+              <Layers className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12" />
+              <div className="text-3xl font-head font-bold">
+                <CountUp target={basicCount || 3} />
+              </div>
+              <div className="font-head font-semibold text-lg mt-1">
+                ทักษะพื้นฐาน
+              </div>
+              <p className="text-xs text-white/80 mt-1">
+                สุนทรพจน์ ภาษาอังกฤษ ดนตรีและการขับร้อง
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#fdf4e1] group-hover:gap-2 transition-all">
+                ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </Reveal>
 
-          <Link
-            href="/competitions?type=SHORT_COURSE"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#a8580f] to-[#e3a72f] text-white p-6 shadow-md hover:-translate-y-1 transition-all"
-          >
-            <Sparkles className="absolute -right-4 -bottom-4 w-28 h-28 text-white/15" />
-            <div className="text-3xl font-head font-bold">
-              {shortCount || 2}
-            </div>
-            <div className="font-head font-semibold text-lg mt-1">
-              ทักษะระยะสั้น
-            </div>
-            <p className="text-xs text-white/90 mt-1">
-              วิชาชีพระยะสั้น หัตถกรรมและบริการสร้างสรรค์
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#450a0a]">
-              ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
+          <Reveal delay={200}>
+            <Link
+              href="/competitions?type=SHORT_COURSE"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#a8580f] to-[#e3a72f] text-white p-6 shadow-md"
+            >
+              <Sparkles className="absolute -right-4 -bottom-4 w-28 h-28 text-white/15 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
+              <div className="text-3xl font-head font-bold">
+                <CountUp target={shortCount || 2} />
+              </div>
+              <div className="font-head font-semibold text-lg mt-1">
+                ทักษะระยะสั้น
+              </div>
+              <p className="text-xs text-white/90 mt-1">
+                วิชาชีพระยะสั้น หัตถกรรมและบริการสร้างสรรค์
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#450a0a] group-hover:gap-2 transition-all">
+                ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </Reveal>
         </div>
 
         {/* Stat Band */}
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-white border border-[#e6e3d9] divide-y md:divide-y-0 md:divide-x divide-[#e6e3d9] shadow-sm">
-          {[
-            { num: data.competitions.length || 75, label: "รายการแข่งขันในระบบ" },
-            { num: data.venues.length || 9, label: "สนามแข่งขันหลัก" },
-            { num: 5, label: "วันจัดงาน" },
-            { num: data.accommodations.length || 8, label: "ที่พักแนะนำในระบบ" },
-          ].map((stat, idx) => (
-            <div key={idx} className="p-5 text-center">
-              <div className="font-head font-bold text-2xl sm:text-3xl text-[#450a0a]">
-                {stat.num}
+        <Reveal delay={120}>
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-white border border-[#e6e3d9] divide-y md:divide-y-0 md:divide-x divide-[#e6e3d9] shadow-sm">
+            {[
+              { num: data.competitions.length || 75, label: "รายการแข่งขันในระบบ" },
+              { num: data.venues.length || 9, label: "สนามแข่งขันหลัก" },
+              { num: 5, label: "วันจัดงาน" },
+              { num: data.accommodations.length || 8, label: "ที่พักแนะนำในระบบ" },
+            ].map((stat, idx) => (
+              <div key={idx} className="p-5 text-center">
+                <div className="font-head font-bold text-2xl sm:text-3xl text-[#450a0a]">
+                  <CountUp target={stat.num} />
+                </div>
+                <div className="text-xs sm:text-sm text-[#677089] mt-0.5">
+                  {stat.label}
+                </div>
               </div>
-              <div className="text-xs sm:text-sm text-[#677089] mt-0.5">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Venue Chips */}
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          {data.venues.map((v) => (
-            <Link
-              key={v.id}
-              href={`/competitions?venue=${v.id}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white border border-[#e6e3d9] hover:border-[#991b1b] px-4 py-2 text-sm text-[#450a0a] shadow-sm transition-colors"
-            >
-              <MapPin className="w-3.5 h-3.5 text-[#c98d16]" />
-              <span>{v.name}</span>
-              <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-2 py-0.5 text-xs font-bold">
-                {v._count.competitions}
-              </span>
-            </Link>
-          ))}
-        </div>
+        <Reveal delay={180}>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {data.venues.map((v) => (
+              <Link
+                key={v.id}
+                href={`/competitions?venue=${v.id}`}
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-[#e6e3d9] hover:border-[#991b1b] hover:-translate-y-0.5 px-4 py-2 text-sm text-[#450a0a] shadow-sm transition-all"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#c98d16]" />
+                <span>{v.name}</span>
+                <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-2 py-0.5 text-xs font-bold">
+                  {v._count.competitions}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Section 7: Accommodation by Area */}
@@ -641,23 +658,24 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {areas.map((a) => (
-              <Link
-                key={a.area}
-                href={`/accommodation?area=${encodeURIComponent(a.area)}`}
-                className="rounded-2xl bg-white border border-[#e6e3d9] hover:border-[#991b1b]/40 p-4 shadow-sm hover:-translate-y-0.5 transition-all"
-              >
-                <div className="flex items-center gap-2 text-[#991b1b] font-head font-semibold">
-                  <MapPin className="w-4 h-4 text-[#e3a72f]" />
-                  <span>{a.area}</span>
-                </div>
-                <div className="mt-2 text-sm text-[#1f2433]">
-                  <strong>{a.count}</strong> แห่ง
-                </div>
-                <div className="text-xs text-[#677089]">
-                  เริ่มต้น {a.minPrice.toLocaleString("th-TH")} บาท
-                </div>
-              </Link>
+            {areas.map((a, idx) => (
+              <Reveal key={a.area} delay={idx * 60}>
+                <Link
+                  href={`/accommodation?area=${encodeURIComponent(a.area)}`}
+                  className="card-lift block rounded-2xl bg-white border border-[#e6e3d9] hover:border-[#991b1b]/40 p-4 shadow-sm"
+                >
+                  <div className="flex items-center gap-2 text-[#991b1b] font-head font-semibold">
+                    <MapPin className="w-4 h-4 text-[#e3a72f]" />
+                    <span>{a.area}</span>
+                  </div>
+                  <div className="mt-2 text-sm text-[#1f2433]">
+                    <strong>{a.count}</strong> แห่ง
+                  </div>
+                  <div className="text-xs text-[#677089]">
+                    เริ่มต้น {a.minPrice.toLocaleString("th-TH")} บาท
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -680,7 +698,9 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <LightboxGallery photos={data.photos} featuredFirst />
+        <Reveal>
+          <LightboxGallery photos={data.photos} featuredFirst />
+        </Reveal>
       </section>
     </>
   );

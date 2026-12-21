@@ -71,11 +71,11 @@ export function LightboxGallery({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#450a0a]/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="animate-fade-in fixed inset-0 z-50 bg-[#450a0a]/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#7f1d1d] rounded-2xl overflow-hidden border border-white/15 shadow-2xl"
+            className="animate-scale-in relative max-w-4xl w-full bg-[#7f1d1d] rounded-2xl overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

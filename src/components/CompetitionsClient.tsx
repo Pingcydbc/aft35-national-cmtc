@@ -11,6 +11,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { CountUp } from "@/components/CountUp";
 import { COMPETITION_TYPE_LABELS } from "@/lib/labels";
 
 export interface CompetitionDto {
@@ -171,7 +172,7 @@ export function CompetitionsClient({
                 selectedType === tile.key ? "text-[#e3a72f]" : "text-[#991b1b]"
               }`}
             >
-              {tile.count}
+              <CountUp target={tile.count} duration={700} />
             </div>
             <div className="text-sm font-medium mt-1">{tile.label}</div>
           </button>
@@ -195,7 +196,7 @@ export function CompetitionsClient({
                 </div>
                 <div className="h-2.5 rounded-full bg-[#fee2e2] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#991b1b] to-[#e3a72f]"
+                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#991b1b] to-[#e3a72f]"
                     style={{ width: `${v.pct}%` }}
                   />
                 </div>
@@ -219,7 +220,7 @@ export function CompetitionsClient({
                 </div>
                 <div className="h-2.5 rounded-full bg-[#fee2e2] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#1c9a83]"
+                    className="animate-bar-grow h-full rounded-full bg-[#1c9a83]"
                     style={{ width: `${d.pct}%` }}
                   />
                 </div>
@@ -368,11 +369,11 @@ export function CompetitionsClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#450a0a]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="animate-fade-in fixed inset-0 z-50 bg-[#450a0a]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setDetailItem(null)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl bg-white border border-[#e6e3d9] shadow-2xl overflow-hidden"
+            className="animate-scale-in w-full max-w-2xl rounded-2xl bg-white border border-[#e6e3d9] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#450a0a] text-white px-6 py-4 flex items-start justify-between gap-4">

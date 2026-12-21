@@ -31,13 +31,13 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
         return (
           <div
             key={venue.id}
-            className="rounded-2xl bg-white border border-[#e6e3d9] shadow-sm overflow-hidden flex flex-col"
+            className="card-lift group rounded-2xl bg-white border border-[#e6e3d9] shadow-sm overflow-hidden flex flex-col"
           >
             <div className="aspect-[16/9] bg-[#fee2e2] relative overflow-hidden">
               <img
                 src={venue.imageUrl || "/images/venue-tech.svg"}
                 alt={venue.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute top-3 right-3 rounded-full bg-[#e3a72f] text-[#450a0a] font-bold px-3 py-1 text-xs shadow">
                 {venue.competitions.length} รายการแข่งขัน
