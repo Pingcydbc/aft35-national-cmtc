@@ -15,6 +15,7 @@ import {
 
 interface SiteFooterProps {
   brandTitle: string;
+  brandLogoUrl: string;
   hostName: string;
   dateRangeText: string;
   contactOrg: string;
@@ -25,6 +26,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({
   brandTitle,
+  brandLogoUrl,
   hostName,
   dateRangeText,
   contactOrg,
@@ -51,9 +53,9 @@ export function SiteFooter({
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/images/event-logo.svg"
+                src={brandLogoUrl || "/images/event-logo.svg"}
                 alt={brandTitle}
-                className="w-12 h-12 rounded-full border border-[#e3a72f]/40"
+                className="w-12 h-12 rounded-full object-cover border border-[#e3a72f]/40"
               />
               <div>
                 <div className="font-head font-bold text-lg text-white">

@@ -14,6 +14,7 @@ export async function PublicLayout({
       <SiteHeader
         brandTitle={s.brandTitle}
         brandSubtitle={s.brandSubtitle}
+        brandLogoUrl={s.brandLogoUrl}
         tickerLabel={s.tickerLabel}
         tickerText={s.tickerText}
         tickerUrl={s.tickerUrl}
@@ -23,6 +24,7 @@ export async function PublicLayout({
       </main>
       <SiteFooter
         brandTitle={s.brandTitle}
+        brandLogoUrl={s.brandLogoUrl}
         hostName={s.hostName}
         dateRangeText={s.dateRangeText}
         contactOrg={s.contactOrg}

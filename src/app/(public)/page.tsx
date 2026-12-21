@@ -152,9 +152,9 @@ export default async function HomePage() {
                 <div className="absolute inset-10 rounded-full bg-[#e3a72f]/10 blur-xl" />
 
                 <img
-                  src="/images/event-logo.svg"
+                  src={s.heroLogoUrl || "/images/event-logo.svg"}
                   alt={s.brandTitle}
-                  className="relative z-10 w-52 h-52 rounded-full shadow-2xl border-4 border-[#e3a72f]/60"
+                  className="relative z-10 w-52 h-52 rounded-full object-cover shadow-2xl border-4 border-[#e3a72f]/60"
                 />
 
                 {/* Floating Stat Badges */}

@@ -1,0 +1,146 @@
+"use client";
+
+import { useState } from "react";
+import { RotateCcw, Upload } from "lucide-react";
+
+const DEFAULT_LOGO = "/images/event-logo.svg";
+
+async function fileToOptimizedDataUrl(file: File): Promise<string> {
+  if (file.type === "image/svg+xml") {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || DEFAULT_LOGO));
+      reader.onerror = () => reject(new Error("อ่านไฟล์ SVG ไม่สำเร็จ"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("อ่านไฟล์รูปภาพไม่สำเร็จ"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("ไฟล์รูปภาพไม่ถูกต้อง"));
+      img.onload = () => {
+        const maxSide = 512;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result || DEFAULT_LOGO));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        const outType =
+          file.type === "image/png" || file.type === "image/webp"
+            ? "image/png"
+            : "image/jpeg";
+        resolve(canvas.toDataURL(outType, 0.9));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+export function LogoField({
+  name,
+  label,
+  hint,
+  initialValue,
+}: {
+  name: string;
+  label: string;
+  hint: string;
+  initialValue: string;
+}) {
+  const [value, setValue] = useState(initialValue || DEFAULT_LOGO);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setError(null);
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("ไฟล์ใหญ่เกิน 5 MB กรุณาเลือกไฟล์ขนาดเล็กลง");
+      return;
+    }
+
+    try {
+      const dataUrl = await fileToOptimizedDataUrl(file);
+      setValue(dataUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "อัปโหลดรูปไม่สำเร็จ");
+    }
+  }
+
+  return (
+    <div className="rounded-xl border border-[#e6e3d9] bg-[#fef2f2]/40 p-4 space-y-3">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+        {/* Live Circular Preview */}
+        <div className="w-20 h-20 rounded-full bg-[#450a0a] border-2 border-[#e3a72f] overflow-hidden shrink-0 flex items-center justify-center shadow">
+          <img
+            src={value || DEFAULT_LOGO}
+            alt={label}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <div className="flex-1 space-y-2 min-w-0">
+          <div>
+            <div className="text-xs font-semibold text-[#450a0a]">{label}</div>
+            <div className="text-[11px] text-[#677089]">{hint}</div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer">
+              <Upload className="w-3.5 h-3.5" />
+              เลือกรูปจากเครื่อง (PNG/JPG/SVG)
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                className="hidden"
+                onChange={(e) => void handleFileChange(e)}
+              />
+            </label>
+
+            <button
+              type="button"
+              onClick={() => {
+                setValue(DEFAULT_LOGO);
+                setError(null);
+              }}
+              className="inline-flex items-center gap-1 rounded-[10px] border border-[#e6e3d9] bg-white hover:bg-gray-50 text-[#450a0a] font-medium px-3 py-1.5 text-xs"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              ใช้รูปเริ่มต้น
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-[11px] text-[#677089] mb-1">
+          หรือวาง URL รูปภาพ (ระบบจะบันทึกค่านี้เมื่อกดปุ่มบันทึกด้านล่าง)
+        </label>
+        <input
+          name={name}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="/images/event-logo.svg หรือ https://..."
+          className="w-full rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-1.5 text-xs font-mono"
+        />
+      </div>
+
+      {error && (
+        <div className="text-xs font-semibold text-red-600">{error}</div>
+      )}
+    </div>
+  );
+}

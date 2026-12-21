@@ -5,6 +5,8 @@ export const DEFAULT_SITE_SETTING = {
   id: 1,
   brandTitle: "อวท. ระดับชาติ ครั้งที่ 35",
   brandSubtitle: "วิทยาลัยเทคนิคเชียงใหม่",
+  brandLogoUrl: "/images/event-logo.svg",
+  heroLogoUrl: "/images/event-logo.svg",
   heroTitle: "การประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35",
   heroSubtitle:
     "การแข่งขันทักษะวิชาชีพ ทักษะพื้นฐาน และทักษะวิชาชีพระยะสั้น ประจำปีการศึกษา 2569",

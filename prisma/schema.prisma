@@ -45,6 +45,8 @@ model SiteSetting {
   id               Int      @id @default(1)
   brandTitle       String
   brandSubtitle    String
+  brandLogoUrl     String   @default("/images/event-logo.svg")
+  heroLogoUrl      String   @default("/images/event-logo.svg")
   heroTitle        String
   heroSubtitle     String
   motto            String

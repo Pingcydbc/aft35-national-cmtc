@@ -1,4 +1,5 @@
 import { AdminForm } from "@/components/AdminForm";
+import { LogoField } from "@/components/LogoField";
 import {
   updateInfoPageAction,
   updateSiteSettingsAction,
@@ -34,6 +35,21 @@ export default async function AdminPagesSettingsPage() {
           <h2 className="font-head font-semibold text-lg text-[#450a0a]">
             ข้อมูลหลักของเว็บไซต์ (Site Settings)
           </h2>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <LogoField
+              name="heroLogoUrl"
+              label="รูปตราสัญลักษณ์วงกลมหน้าแรก (Hero)"
+              hint="รูปวงกลมใหญ่ด้านขวาของส่วนหัวหน้าแรก (แนะนำอัตราส่วน 1:1)"
+              initialValue={settings.heroLogoUrl}
+            />
+            <LogoField
+              name="brandLogoUrl"
+              label="รูปโลโก้ Header และ Footer"
+              hint="โลโก้เล็กด้านซ้ายบนแถบเมนูและด้านล่างเว็บไซต์"
+              initialValue={settings.brandLogoUrl}
+            />
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

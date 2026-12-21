@@ -458,6 +458,10 @@ export async function updateSiteSettingsAction(formData: FormData) {
   await requireAdmin();
   const brandTitle = String(formData.get("brandTitle") || "").trim();
   const brandSubtitle = String(formData.get("brandSubtitle") || "").trim();
+  const heroLogoUrl =
+    String(formData.get("heroLogoUrl") || "").trim() || "/images/event-logo.svg";
+  const brandLogoUrl =
+    String(formData.get("brandLogoUrl") || "").trim() || heroLogoUrl;
   const heroTitle = String(formData.get("heroTitle") || "").trim();
   const heroSubtitle = String(formData.get("heroSubtitle") || "").trim();
   const motto = String(formData.get("motto") || "").trim();
@@ -488,6 +492,8 @@ export async function updateSiteSettingsAction(formData: FormData) {
     data: {
       brandTitle,
       brandSubtitle,
+      brandLogoUrl,
+      heroLogoUrl,
       heroTitle,
       heroSubtitle,
       motto,

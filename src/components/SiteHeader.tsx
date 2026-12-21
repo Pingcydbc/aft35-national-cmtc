@@ -15,6 +15,7 @@ import {
 interface SiteHeaderProps {
   brandTitle: string;
   brandSubtitle: string;
+  brandLogoUrl: string;
   tickerLabel: string;
   tickerText: string;
   tickerUrl: string;
@@ -23,6 +24,7 @@ interface SiteHeaderProps {
 export function SiteHeader({
   brandTitle,
   brandSubtitle,
+  brandLogoUrl,
   tickerLabel,
   tickerText,
   tickerUrl,
@@ -89,9 +91,9 @@ export function SiteHeader({
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 min-w-0 group">
             <img
-              src="/images/event-logo.svg"
+              src={brandLogoUrl || "/images/event-logo.svg"}
               alt={brandTitle}
-              className={`rounded-full transition-all shrink-0 ${scrolled ? "w-10 h-10" : "w-11 h-11"
+              className={`rounded-full object-cover transition-all shrink-0 ${scrolled ? "w-10 h-10" : "w-11 h-11"
                 }`}
             />
             <div className="min-w-0">
