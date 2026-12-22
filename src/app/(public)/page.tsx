@@ -279,14 +279,43 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 pt-12">
         <Reveal>
           <div className="card-lift rounded-[22px] bg-white border border-[var(--border-accent)] shadow-[var(--shadow)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-4 lg:col-span-3 weave promo-panel flex items-center justify-center p-4">
-            <img
-              src="/images/promo-skillwear.svg"
-              alt={s.promoTitle}
-              className="relative z-10 w-full max-w-[220px] rounded-xl shadow-2xl"
-            />
+          <div className="md:col-span-5 lg:col-span-5 weave promo-panel flex flex-col items-center justify-center p-4 sm:p-6">
+            <a
+              href="https://shop.cmtc.ac.th/product_detail.php?id=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 group block w-full overflow-hidden rounded-2xl border border-white/25 bg-white shadow-2xl"
+              title="ดูสินค้า เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35 ที่ CMTC Shop"
+            >
+              <img
+                src="/images/shop-polo-advisor.jpg"
+                alt="เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35"
+                className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+              />
+            </a>
+            <a
+              href="https://shop.cmtc.ac.th/product_detail.php?id=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 mt-3 w-full rounded-xl bg-white/95 hover:bg-white backdrop-blur-sm px-3.5 py-2.5 shadow-md flex items-center justify-between gap-3 border border-white/60 transition-colors"
+            >
+              <div className="min-w-0">
+                <div className="text-[11px] font-medium text-[var(--muted)]">
+                  สินค้าแนะนำ · POLO-CMTC-87
+                </div>
+                <div className="font-head font-semibold text-sm text-[var(--brand-900)] truncate">
+                  เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className="text-[10px] text-[var(--muted)]">ราคา</div>
+                <div className="font-head font-bold text-base text-[var(--brand-600)]">
+                  ฿280 - ฿300
+                </div>
+              </div>
+            </a>
           </div>
-          <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-white via-[var(--bg-paper)] to-[var(--bg-tint-100)]/65">
+          <div className="md:col-span-7 lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-white via-[var(--bg-paper)] to-[var(--bg-tint-100)]/65">
             <span className="eyebrow">{s.promoEyebrow}</span>
             <h2 className="font-head font-semibold text-xl sm:text-2xl text-[var(--brand-900)] mt-1.5">
               {s.promoTitle}
@@ -303,18 +332,30 @@ export default async function HomePage() {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
+              {/^https?:\/\//i.test(s.promoOrderUrl) ? (
+                <a
+                  href={s.promoOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[var(--brand-800)] via-[var(--brand-600)] to-[var(--brand-500)] hover:opacity-95 text-white font-semibold px-5 py-2.5 text-sm shadow-md transition-all"
+                >
+                  สั่งซื้อและดูสินค้าที่ CMTC Shop
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              ) : (
+                <Link
+                  href={s.promoOrderUrl}
+                  className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[var(--brand-800)] via-[var(--brand-600)] to-[var(--brand-500)] hover:opacity-95 text-white font-semibold px-5 py-2.5 text-sm shadow-md transition-all"
+                >
+                  ดูรายละเอียดและสั่งซื้อ
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
               <Link
-                href={s.promoOrderUrl}
-                className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[var(--brand-800)] via-[var(--brand-600)] to-[var(--brand-500)] hover:opacity-95 text-white font-semibold px-5 py-2.5 text-sm shadow-md transition-all"
-              >
-                ดูรายละเอียดและตารางไซส์
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
+                href="/info/souvenir-shirt"
                 className="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold px-5 py-2.5 text-sm transition-colors"
               >
-                สอบถามฝ่ายของที่ระลึก
+                ข้อมูลเพิ่มเติม
               </Link>
             </div>
           </div>

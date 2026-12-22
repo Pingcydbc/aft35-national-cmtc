@@ -10,6 +10,20 @@ export function replace39To35(text: string): string {
 
 const HAS_39_RE = /ครั้งที่\s*39|ระดับชาติ\s*39/;
 
+const DEFAULT_SHOP_URL = "https://shop.cmtc.ac.th/";
+const DEFAULT_SHOP_CHECKLIST = [
+  "เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35 (รหัส POLO-CMTC-87) ราคา ฿280 - ฿300",
+  "เนื้อผ้า Dry Tech / CoolPlus ระบายอากาศดี ปักตรา อวท. ระดับชาติ ครบไซส์ S - 6XL (รอบอก 38\" - 54\")",
+  "ดูแบบสินค้าเพิ่มเติม (เช่น เสื้อโปโลนักศึกษา และเสื้อแจ็คเก็ต) และสั่งจองออนไลน์ได้ที่ CMTC Shop",
+];
+const DEFAULT_SOUVENIR_PAGE_CONTENT = `เสื้อกิจกรรมและสินค้าที่ระลึก อวท. ระดับชาติ ครั้งที่ 35 ของวิทยาลัยเทคนิคเชียงใหม่ เปิดให้เลือกชมแบบและสั่งจองผ่านร้านค้าออนไลน์ของวิทยาลัยโดยตรง
+
+สินค้าแนะนำ:
+- เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35 (รหัส POLO-CMTC-87)
+- เนื้อผ้า Dry Tech / CoolPlus ระบายอากาศได้ดี ปักตราสัญลักษณ์ อวท. ระดับชาติ
+- ขนาด S - 6XL (รอบอก 38" - 54") ราคา ฿280 - ฿300
+- ดูสินค้าเพิ่มเติม (เสื้อโปโลนักศึกษา และเสื้อแจ็คเก็ต) และสั่งจองได้ที่ https://shop.cmtc.ac.th/`;
+
 export async function migrateDatabase39To35(prisma: PrismaClient) {
   let updatedCount = 0;
 
@@ -19,7 +33,15 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
     const heroTitle = replace39To35(site.heroTitle);
     const tickerText = replace39To35(site.tickerText);
     const promoTitle = replace39To35(site.promoTitle);
-    const promoChecklist = site.promoChecklist.map(replace39To35);
+    const shouldUpdateShopPromo =
+      site.promoOrderUrl === "/info/souvenir-shirt" ||
+      site.promoChecklist.some((line) => line.includes("XS - 4XL"));
+    const promoChecklist = shouldUpdateShopPromo
+      ? DEFAULT_SHOP_CHECKLIST
+      : site.promoChecklist.map(replace39To35);
+    const promoOrderUrl = shouldUpdateShopPromo
+      ? DEFAULT_SHOP_URL
+      : site.promoOrderUrl;
     const brandLogoUrl =
       site.brandLogoUrl === "/images/event-logo.svg"
         ? "/images/aft35-logo.jpg"
@@ -34,8 +56,10 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
       heroTitle !== site.heroTitle ||
       tickerText !== site.tickerText ||
       promoTitle !== site.promoTitle ||
+      promoOrderUrl !== site.promoOrderUrl ||
       brandLogoUrl !== site.brandLogoUrl ||
       heroLogoUrl !== site.heroLogoUrl ||
+      promoChecklist.length !== site.promoChecklist.length ||
       promoChecklist.some((line, idx) => line !== site.promoChecklist[idx])
     ) {
       await prisma.siteSetting.update({
@@ -46,6 +70,7 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
           tickerText,
           promoTitle,
           promoChecklist,
+          promoOrderUrl,
           brandLogoUrl,
           heroLogoUrl,
         },
@@ -136,7 +161,11 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
   for (const page of pageRows) {
     const title = replace39To35(page.title);
     const subtitle = replace39To35(page.subtitle);
-    const content = replace39To35(page.content);
+    const content =
+      page.slug === "souvenir-shirt" &&
+      (!page.content.includes("shop.cmtc.ac.th") || page.content.includes("XS - 4XL"))
+        ? DEFAULT_SOUVENIR_PAGE_CONTENT
+        : replace39To35(page.content);
     if (
       title !== page.title ||
       subtitle !== page.subtitle ||
@@ -168,7 +197,8 @@ export async function ensureMigrated35(prisma: PrismaClient): Promise<void> {
             `${site.brandTitle} ${site.heroTitle} ${site.tickerText} ${site.promoTitle}`
           ) ||
             site.brandLogoUrl === "/images/event-logo.svg" ||
-            site.heroLogoUrl === "/images/event-logo.svg")
+            site.heroLogoUrl === "/images/event-logo.svg" ||
+            site.promoOrderUrl === "/info/souvenir-shirt")
         ) {
           await migrateDatabase39To35(prisma);
         }
