@@ -2,8 +2,8 @@ export default function PublicLoading() {
   return (
     <div className="min-h-[60vh]">
       {/* Top progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-[#e0f2fe] overflow-hidden pointer-events-none">
-        <div className="h-full w-1/3 bg-[#38bdf8] animate-pulse rounded-r-full" />
+      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-[var(--bg-tint-100)] overflow-hidden pointer-events-none">
+        <div className="h-full w-1/3 bg-[var(--accent-400)] animate-pulse rounded-r-full" />
       </div>
 
       {/* Matching blue-sky hero placeholder so page never flashes blank white */}
@@ -20,11 +20,11 @@ export default function PublicLoading() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-36 rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] animate-pulse"
+              className="h-36 rounded-2xl bg-[var(--bg-tint-50)] border border-[var(--border-subtle)] animate-pulse"
             />
           ))}
         </div>
-        <div className="h-48 rounded-2xl bg-[#f0f9ff]/60 border border-[#dbeafe] animate-pulse" />
+        <div className="h-48 rounded-2xl bg-[var(--bg-tint-50)]/60 border border-[var(--border-subtle)] animate-pulse" />
       </section>
     </div>
   );

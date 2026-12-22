@@ -474,7 +474,7 @@ export async function updateSiteSettingsAction(formData: FormData) {
   const brandTitle = String(formData.get("brandTitle") || "").trim();
   const brandSubtitle = String(formData.get("brandSubtitle") || "").trim();
   const heroLogoUrl =
-    String(formData.get("heroLogoUrl") || "").trim() || "/images/event-logo.svg";
+    String(formData.get("heroLogoUrl") || "").trim() || "/images/aft35-logo.jpg";
   const brandLogoUrl =
     String(formData.get("brandLogoUrl") || "").trim() || heroLogoUrl;
   const heroTitle = String(formData.get("heroTitle") || "").trim();

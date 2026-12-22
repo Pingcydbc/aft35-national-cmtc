@@ -46,12 +46,12 @@ export default async function InfoSlugPage({
       />
 
       <section className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <article className="lg:col-span-8 bg-white rounded-2xl border border-[#dbeafe] p-6 sm:p-8 shadow-sm space-y-6">
+        <article className="lg:col-span-8 bg-white rounded-2xl border border-[var(--border-subtle)] p-6 sm:p-8 shadow-sm space-y-6">
           {slug === "souvenir-shirt" && (
             <img
               src="/images/promo-skillwear.svg"
               alt={page.title}
-              className="w-full max-w-sm mx-auto rounded-2xl border border-[#dbeafe]"
+              className="w-full max-w-sm mx-auto rounded-2xl border border-[var(--border-subtle)]"
             />
           )}
 
@@ -67,14 +67,14 @@ export default async function InfoSlugPage({
             />
           )}
 
-          <div className="pt-4 border-t border-[#dbeafe] text-xs text-[#677089]">
+          <div className="pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--muted)]">
             ปรับปรุงล่าสุด {formatThaiDate(page.updatedAt)}
           </div>
         </article>
 
         <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-5">
-            <h2 className="font-head font-semibold text-lg text-[#0a2463] mb-3">
+          <div className="rounded-2xl bg-[var(--bg-tint-50)] border border-[var(--border-subtle)] p-5">
+            <h2 className="font-head font-semibold text-lg text-[var(--brand-900)] mb-3">
               ข้อมูลเพิ่มเติม
             </h2>
             <ul className="space-y-1.5 text-sm">
@@ -84,7 +84,7 @@ export default async function InfoSlugPage({
                     href={`/info/${item.slug}`}
                     className={`flex items-center justify-between rounded-xl px-3 py-2 transition-colors ${
                       item.slug === slug
-                        ? "bg-[#0a2463] text-white font-semibold"
+                        ? "bg-[var(--brand-900)] text-white font-semibold"
                         : "hover:bg-white text-[#1f2433]"
                     }`}
                   >
@@ -96,25 +96,25 @@ export default async function InfoSlugPage({
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#dbeafe] p-5 space-y-2.5">
-            <h2 className="font-head font-semibold text-lg text-[#0a2463] mb-2">
+          <div className="rounded-2xl bg-white border border-[var(--border-subtle)] p-5 space-y-2.5">
+            <h2 className="font-head font-semibold text-lg text-[var(--brand-900)] mb-2">
               เมนูสำคัญ
             </h2>
             <Link
               href="/accommodation"
-              className="block text-center rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold py-2.5 text-sm"
+              className="block text-center rounded-[10px] bg-[var(--brand-500)] hover:bg-[var(--accent-600)] text-white font-semibold py-2.5 text-sm"
             >
               ค้นหาที่พักในจังหวัดเชียงใหม่
             </Link>
             <Link
               href="/venues"
-              className="block text-center rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold py-2.5 text-sm"
+              className="block text-center rounded-[10px] border border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold py-2.5 text-sm"
             >
               แผนที่และสนามแข่งขัน
             </Link>
             <Link
               href="/contact"
-              className="block text-center rounded-[10px] border border-[#dbeafe] text-[#1f2433] hover:bg-[#f0f9ff] font-semibold py-2.5 text-sm"
+              className="block text-center rounded-[10px] border border-[var(--border-subtle)] text-[#1f2433] hover:bg-[var(--bg-tint-50)] font-semibold py-2.5 text-sm"
             >
               ติดต่อผู้ประสานงาน
             </Link>

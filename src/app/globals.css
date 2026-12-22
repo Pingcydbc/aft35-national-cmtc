@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="blue"] {
   --indigo: #1d4ed8;
   --indigo-700: #103582;
   --indigo-900: #05163f;
@@ -15,6 +16,155 @@
   --muted: #556987;
   --shadow: 0 20px 44px -18px rgba(5, 22, 63, 0.36);
   --shadow-sm: 0 6px 20px -4px rgba(14, 165, 233, 0.12);
+
+  --bg-canvas: #f4f8ff;
+  --bg-tint-50: #eff8ff;
+  --bg-tint-100: #e0f2fe;
+  --border-subtle: #dbeafe;
+  --border-accent: #bae6fd;
+
+  --brand-950: #020c2b;
+  --brand-900: #05163f;
+  --brand-800: #0f3896;
+  --brand-700: #154cc2;
+  --brand-600: #1d4ed8;
+  --brand-500: #0284c7;
+
+  --accent-600: #0369a1;
+  --accent-500: #0ea5e9;
+  --accent-400: #38bdf8;
+  --accent-300: #67e8f9;
+  --accent-200: #a5f3fc;
+  --accent-100: #e0f2fe;
+  --accent-glow: rgba(34, 211, 238, 0.38);
+
+  --q1-top: #0ea5e9;
+  --q1-from: #0ea5e9;
+  --q1-to: #0284c7;
+  --q2-top: #2563eb;
+  --q2-from: #3b82f6;
+  --q2-to: #1d4ed8;
+  --q3-top: #06b6d4;
+  --q3-from: #22d3ee;
+  --q3-to: #0891b2;
+  --q4-top: #4f46e5;
+  --q4-from: #6366f1;
+  --q4-to: #2563eb;
+  --q5-top: #0284c7;
+  --q5-from: #0284c7;
+  --q5-to: #0f3896;
+
+  --cat1-from: #041234;
+  --cat1-via: #153e90;
+  --cat1-to: #2563eb;
+  --cat2-from: #0c4a6e;
+  --cat2-via: #0284c7;
+  --cat2-to: #06b6d4;
+  --cat3-from: #1e1b4b;
+  --cat3-via: #1d4ed8;
+  --cat3-to: #38bdf8;
+
+  --hero-gradient:
+    radial-gradient(ellipse 52% 58% at 78% 36%, rgba(34, 211, 238, 0.38), transparent 58%),
+    radial-gradient(ellipse 54% 62% at 14% 88%, rgba(59, 130, 246, 0.52), transparent 58%),
+    radial-gradient(circle at 46% 6%, rgba(125, 211, 252, 0.25), transparent 45%),
+    linear-gradient(130deg, #020c2b 0%, #092466 38%, #154cc2 74%, #0284c7 100%);
+  --surface-sky-bg:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.2), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.14), transparent 45%),
+    linear-gradient(180deg, #e1f0ff 0%, #d7ecff 50%, #e7f4ff 100%);
+  --promo-panel-bg: radial-gradient(circle at 30% 25%, #0ea5e9 0%, #103582 50%, #041234 100%);
+  --weave-ray: linear-gradient(120deg, transparent 24%, rgba(125, 211, 252, 0.1) 42%, rgba(34, 211, 238, 0.08) 52%, transparent 68%);
+  --weave-dot: rgba(186, 230, 253, 0.65);
+  --weave-line: rgba(165, 243, 252, 0.32);
+  --band-c1: #22d3ee;
+  --band-c2: #05163f;
+  --band-c3: #e0f2fe;
+  --band-c4: #1d4ed8;
+  --band-c5: #38bdf8;
+}
+
+html[data-theme="pink"] {
+  --indigo: #be185d;
+  --indigo-700: #831843;
+  --indigo-900: #2a0717;
+  --indigo-100: #fce7f3;
+  --indigo-50: #fff5f8;
+  --gold: #f59e0b;
+  --gold-600: #d97706;
+  --gold-100: #fef3c7;
+  --paper: #fff8fb;
+  --line: #f9a8d4;
+  --ink: #1f1218;
+  --muted: #6e4e5c;
+  --shadow: 0 20px 44px -18px rgba(42, 7, 23, 0.36);
+  --shadow-sm: 0 6px 20px -4px rgba(219, 39, 119, 0.14);
+
+  --bg-canvas: #fff6fa;
+  --bg-tint-50: #fff0f6;
+  --bg-tint-100: #fce7f3;
+  --border-subtle: #fbcfe8;
+  --border-accent: #f9a8d4;
+
+  --brand-950: #240515;
+  --brand-900: #4a0823;
+  --brand-800: #7c113d;
+  --brand-700: #9d174d;
+  --brand-600: #be185d;
+  --brand-500: #db2777;
+
+  --accent-600: #b45309;
+  --accent-500: #ea580c;
+  --accent-400: #f59e0b;
+  --accent-300: #fbbf24;
+  --accent-200: #fde68a;
+  --accent-100: #fef3c7;
+  --accent-glow: rgba(251, 191, 36, 0.36);
+
+  --q1-top: #db2777;
+  --q1-from: #ec4899;
+  --q1-to: #be185d;
+  --q2-top: #f59e0b;
+  --q2-from: #fbbf24;
+  --q2-to: #d97706;
+  --q3-top: #e11d48;
+  --q3-from: #f43f5e;
+  --q3-to: #be123c;
+  --q4-top: #ea580c;
+  --q4-from: #f97316;
+  --q4-to: #c2410c;
+  --q5-top: #9d174d;
+  --q5-from: #db2777;
+  --q5-to: #7c113d;
+
+  --cat1-from: #1b0510;
+  --cat1-via: #6b0f3a;
+  --cat1-to: #db2777;
+  --cat2-from: #78350f;
+  --cat2-via: #b45309;
+  --cat2-to: #f59e0b;
+  --cat3-from: #4c0519;
+  --cat3-via: #be123c;
+  --cat3-to: #f97316;
+
+  --hero-gradient:
+    radial-gradient(ellipse 50% 56% at 78% 36%, rgba(251, 191, 36, 0.3), transparent 58%),
+    radial-gradient(ellipse 54% 62% at 16% 86%, rgba(236, 72, 153, 0.45), transparent 58%),
+    radial-gradient(circle at 46% 6%, rgba(249, 115, 22, 0.22), transparent 46%),
+    linear-gradient(130deg, #1b0510 0%, #4a0823 36%, #9d174d 72%, #db2777 100%);
+  --surface-sky-bg:
+    radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.14), transparent 45%),
+    linear-gradient(180deg, #fde8f3 0%, #fff2f7 52%, #fef3ec 100%);
+  --promo-panel-bg: radial-gradient(circle at 30% 25%, #db2777 0%, #7c113d 52%, #1b0510 100%);
+  --weave-ray: linear-gradient(120deg, transparent 24%, rgba(251, 191, 36, 0.14) 42%, rgba(244, 114, 182, 0.12) 52%, transparent 68%);
+  --weave-dot: rgba(253, 230, 138, 0.6);
+  --weave-line: rgba(249, 168, 212, 0.34);
+  --band-c1: #fbbf24;
+  --band-c2: #240515;
+  --band-c3: #ffffff;
+  --band-c4: #db2777;
+  --band-c5: #f97316;
 }
 
 html {
@@ -24,8 +174,9 @@ html {
 body {
   font-family: var(--font-sarabun), "Sarabun", system-ui, sans-serif;
   color: var(--ink);
-  background-color: #f4f8ff;
+  background-color: var(--bg-canvas);
   line-height: 1.75;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
@@ -59,13 +210,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    transparent 24%,
-    rgba(125, 211, 252, 0.1) 42%,
-    rgba(34, 211, 238, 0.08) 52%,
-    transparent 68%
-  );
+  background: var(--weave-ray);
 }
 
 .weave::after {
@@ -75,11 +220,11 @@ textarea:focus-visible {
   pointer-events: none;
   opacity: 0.14;
   background-image:
-    radial-gradient(rgba(186, 230, 253, 0.65) 1px, transparent 1px),
+    radial-gradient(var(--weave-dot) 1px, transparent 1px),
     repeating-linear-gradient(
       45deg,
-      rgba(165, 243, 252, 0.32) 0,
-      rgba(165, 243, 252, 0.32) 1px,
+      var(--weave-line) 0,
+      var(--weave-line) 1px,
       transparent 1px,
       transparent 24px
     );
@@ -87,38 +232,15 @@ textarea:focus-visible {
 }
 
 .hero-wash {
-  background:
-    radial-gradient(
-      ellipse 52% 58% at 78% 36%,
-      rgba(34, 211, 238, 0.38),
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse 54% 62% at 14% 88%,
-      rgba(59, 130, 246, 0.52),
-      transparent 58%
-    ),
-    radial-gradient(
-      circle at 46% 6%,
-      rgba(125, 211, 252, 0.25),
-      transparent 45%
-    ),
-    linear-gradient(130deg, #020c2b 0%, #092466 38%, #154cc2 74%, #0284c7 100%);
+  background: var(--hero-gradient);
 }
 
 .surface-sky {
-  background:
-    radial-gradient(
-      circle at 12% 18%,
-      rgba(56, 189, 248, 0.2),
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 88% 82%,
-      rgba(37, 99, 235, 0.14),
-      transparent 45%
-    ),
-    linear-gradient(180deg, #e1f0ff 0%, #d7ecff 50%, #e7f4ff 100%);
+  background: var(--surface-sky-bg);
+}
+
+.promo-panel {
+  background: var(--promo-panel-bg);
 }
 
 /* Top announcement marquee */
@@ -341,21 +463,20 @@ textarea:focus-visible {
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 22px 38px -16px rgba(14, 165, 233, 0.28),
-    0 10px 20px -12px rgba(5, 22, 63, 0.22);
+  box-shadow: var(--shadow);
 }
 
-/* Footer geometric sapphire-azure-ice woven band */
+/* Footer geometric theme-aware woven band */
 .footer-band {
   height: 10px;
   background-image: repeating-linear-gradient(
     90deg,
-    #22d3ee 0 18px,
-    #05163f 18px 24px,
-    #e0f2fe 24px 28px,
-    #1d4ed8 28px 42px,
-    #38bdf8 42px 54px,
-    #05163f 54px 60px
+    var(--band-c1) 0 18px,
+    var(--band-c2) 18px 24px,
+    var(--band-c3) 24px 28px,
+    var(--band-c4) 28px 42px,
+    var(--band-c5) 42px 54px,
+    var(--band-c2) 54px 60px
   );
 }
 
@@ -365,7 +486,7 @@ textarea:focus-visible {
   gap: 0.5rem;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0284c7;
+  color: var(--brand-500);
   letter-spacing: 0.02em;
 }
 
@@ -373,7 +494,7 @@ textarea:focus-visible {
   content: "";
   width: 24px;
   height: 3px;
-  background: linear-gradient(90deg, #1d4ed8, #22d3ee);
+  background: linear-gradient(90deg, var(--brand-600), var(--accent-400));
   border-radius: 999px;
 }
 

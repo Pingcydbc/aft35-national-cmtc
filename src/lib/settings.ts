@@ -6,8 +6,8 @@ export const DEFAULT_SITE_SETTING = {
   id: 1,
   brandTitle: "อวท. ระดับชาติ ครั้งที่ 35",
   brandSubtitle: "วิทยาลัยเทคนิคเชียงใหม่",
-  brandLogoUrl: "/images/event-logo.svg",
-  heroLogoUrl: "/images/event-logo.svg",
+  brandLogoUrl: "/images/aft35-logo.jpg",
+  heroLogoUrl: "/images/aft35-logo.jpg",
   heroTitle: "การประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35",
   heroSubtitle:
     "การแข่งขันทักษะวิชาชีพ ทักษะพื้นฐาน และทักษะวิชาชีพระยะสั้น ประจำปีการศึกษา 2569",
@@ -47,7 +47,7 @@ const fetchSiteSettingsCached = unstable_cache(
     const setting = await prisma.siteSetting.findUnique({ where: { id: 1 } });
     return setting ?? DEFAULT_SITE_SETTING;
   },
-  ["site-settings-v35"],
+  ["site-settings-v35-logo"],
   { revalidate: 300, tags: ["site-data"] }
 );
 

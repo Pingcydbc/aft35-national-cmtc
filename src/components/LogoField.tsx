@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { RotateCcw, Upload } from "lucide-react";
 
-const DEFAULT_LOGO = "/images/event-logo.svg";
+const DEFAULT_LOGO = "/images/aft35-logo.jpg";
 
 async function fileToOptimizedDataUrl(file: File): Promise<string> {
   if (file.type === "image/svg+xml") {
@@ -133,7 +133,7 @@ export function LogoField({
           name={name}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="/images/event-logo.svg หรือ https://..."
+          placeholder="/images/aft35-logo.jpg หรือ https://..."
           className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs font-mono"
         />
       </div>

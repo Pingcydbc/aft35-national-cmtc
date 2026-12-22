@@ -49,7 +49,7 @@ export function LightboxGallery({
             key={photo.id}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className={`group relative overflow-hidden rounded-xl border border-[#dbeafe] bg-[#e0f2fe] text-left ${
+            className={`group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-tint-100)] text-left ${
               featuredFirst && idx === 0 ? "col-span-2 row-span-2" : ""
             }`}
           >
@@ -58,7 +58,7 @@ export function LightboxGallery({
               alt={photo.title}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a2463]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-900)]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
               <span className="text-white text-xs sm:text-sm font-medium line-clamp-2">
                 {photo.title}
               </span>
@@ -71,18 +71,18 @@ export function LightboxGallery({
         <div
           role="dialog"
           aria-modal="true"
-          className="animate-fade-in fixed inset-0 z-50 bg-[#0a2463]/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="animate-fade-in fixed inset-0 z-50 bg-[var(--brand-900)]/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="animate-scale-in relative max-w-4xl w-full bg-[#153e90] rounded-2xl overflow-hidden border border-white/15 shadow-2xl"
+            className="animate-scale-in relative max-w-4xl w-full bg-[var(--brand-700)] rounded-2xl overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="ปิดหน้าต่าง"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-[#38bdf8] hover:text-[#0a2463] flex items-center justify-center transition-colors"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-[var(--accent-400)] hover:text-[var(--brand-900)] flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -103,7 +103,7 @@ export function LightboxGallery({
                         (activeIndex - 1 + photos.length) % photos.length
                       )
                     }
-                    className="absolute left-3 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-[#38bdf8] hover:text-[#0a2463] flex items-center justify-center"
+                    className="absolute left-3 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-[var(--accent-400)] hover:text-[var(--brand-900)] flex items-center justify-center"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -113,7 +113,7 @@ export function LightboxGallery({
                     onClick={() =>
                       setActiveIndex((activeIndex + 1) % photos.length)
                     }
-                    className="absolute right-3 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-[#38bdf8] hover:text-[#0a2463] flex items-center justify-center"
+                    className="absolute right-3 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-[var(--accent-400)] hover:text-[var(--brand-900)] flex items-center justify-center"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>

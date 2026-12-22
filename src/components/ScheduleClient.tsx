@@ -18,10 +18,10 @@ export interface ScheduleItemDto {
 }
 
 const CAT_BADGE_CLASS: Record<keyof typeof SCHEDULE_CATEGORY_LABELS, string> = {
-  CEREMONY: "bg-gradient-to-r from-[#05163f] to-[#154cc2] text-[#a5f3fc]",
-  COMPETITION: "bg-[#e0f2fe] text-[#0f3896]",
-  MEETING: "bg-[#dbeafe] text-[#0369a1]",
-  ACTIVITY: "bg-[#cffafe] text-[#0e7490]",
+  CEREMONY: "bg-gradient-to-r from-[var(--brand-900)] to-[var(--brand-700)] text-[var(--accent-200)]",
+  COMPETITION: "bg-[var(--bg-tint-100)] text-[var(--brand-800)]",
+  MEETING: "bg-[var(--border-subtle)] text-[var(--accent-600)]",
+  ACTIVITY: "bg-[var(--bg-tint-100)] text-[var(--brand-600)]",
   OTHER: "bg-gray-100 text-gray-700",
 };
 
@@ -46,7 +46,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
   return (
     <div className="space-y-8">
       {/* Legend + Print */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[var(--bg-tint-50)] border border-[var(--border-subtle)] p-4">
         <div className="flex flex-wrap items-center gap-2">
           {(
             Object.keys(SCHEDULE_CATEGORY_LABELS) as Array<
@@ -64,7 +64,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-4 py-2 text-sm"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold px-4 py-2 text-sm"
         >
           <Printer className="w-4 h-4" />
           พิมพ์กำหนดการ
@@ -80,13 +80,13 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
             onClick={() => setActiveDay(d.dayIndex)}
             className={`rounded-xl p-3 text-left border transition-all ${
               activeDay === d.dayIndex
-                ? "bg-gradient-to-br from-[#05163f] via-[#154cc2] to-[#0284c7] text-white border-[#38bdf8]/50 shadow-[0_12px_24px_-12px_rgba(14,165,233,0.5)]"
-                : "bg-white text-[#05163f] border-[#dbeafe] hover:border-[#38bdf8] hover:bg-[#f5faff]"
+                ? "bg-gradient-to-br from-[var(--brand-900)] via-[var(--brand-700)] to-[var(--brand-500)] text-white border-[var(--accent-400)]/50 shadow-[0_12px_24px_-12px_rgba(14,165,233,0.5)]"
+                : "bg-white text-[var(--brand-900)] border-[var(--border-subtle)] hover:border-[var(--accent-400)] hover:bg-[var(--bg-tint-50)]"
             }`}
           >
             <div
               className={`text-xs font-semibold ${
-                activeDay === d.dayIndex ? "text-[#7dd3fc]" : "text-[#0284c7]"
+                activeDay === d.dayIndex ? "text-[var(--accent-300)]" : "text-[var(--brand-500)]"
               }`}
             >
               {d.dayLabel}
@@ -98,7 +98,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
 
       {/* Timeline */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[#dbeafe] bg-white p-10 text-center text-[#677089]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-10 text-center text-[var(--muted)]">
           ยังไม่มีข้อมูลกำหนดการในระบบ
         </div>
       ) : (
@@ -107,12 +107,12 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
             <div
               key={item.id}
               style={{ animationDelay: `${idx * 60}ms` }}
-              className="animate-fade-up card-lift rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="animate-fade-up card-lift rounded-2xl bg-white border border-[var(--border-subtle)] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1d4ed8]">
-                    <Clock className="w-4 h-4 text-[#0284c7]" />
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brand-600)]">
+                    <Clock className="w-4 h-4 text-[var(--brand-500)]" />
                     {item.timeRange}
                   </span>
                   <span
@@ -123,22 +123,22 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
                     {SCHEDULE_CATEGORY_LABELS[item.category]}
                   </span>
                   {item.isHighlight && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e0f2fe] text-[#0369a1] px-2.5 py-0.5 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-tint-100)] text-[var(--accent-600)] px-2.5 py-0.5 text-xs font-semibold">
                       <Star className="w-3 h-3 fill-current" /> ไฮไลต์
                     </span>
                   )}
                 </div>
-                <h3 className="font-head font-semibold text-lg text-[#0a2463]">
+                <h3 className="font-head font-semibold text-lg text-[var(--brand-900)]">
                   {item.title}
                 </h3>
-                <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#677089]">
+                <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[var(--muted)]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
+                    <MapPin className="w-3.5 h-3.5 text-[var(--brand-500)]" />
                     {item.venueName}
                   </span>
                   {item.room && (
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                      <Calendar className="w-3.5 h-3.5 text-[var(--brand-600)]" />
                       {item.room}
                     </span>
                   )}

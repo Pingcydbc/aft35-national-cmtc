@@ -20,17 +20,35 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
     const tickerText = replace39To35(site.tickerText);
     const promoTitle = replace39To35(site.promoTitle);
     const promoChecklist = site.promoChecklist.map(replace39To35);
+    const brandLogoUrl =
+      site.brandLogoUrl === "/images/event-logo.svg"
+        ? "/images/aft35-logo.jpg"
+        : site.brandLogoUrl;
+    const heroLogoUrl =
+      site.heroLogoUrl === "/images/event-logo.svg"
+        ? "/images/aft35-logo.jpg"
+        : site.heroLogoUrl;
 
     if (
       brandTitle !== site.brandTitle ||
       heroTitle !== site.heroTitle ||
       tickerText !== site.tickerText ||
       promoTitle !== site.promoTitle ||
+      brandLogoUrl !== site.brandLogoUrl ||
+      heroLogoUrl !== site.heroLogoUrl ||
       promoChecklist.some((line, idx) => line !== site.promoChecklist[idx])
     ) {
       await prisma.siteSetting.update({
         where: { id: 1 },
-        data: { brandTitle, heroTitle, tickerText, promoTitle, promoChecklist },
+        data: {
+          brandTitle,
+          heroTitle,
+          tickerText,
+          promoTitle,
+          promoChecklist,
+          brandLogoUrl,
+          heroLogoUrl,
+        },
       });
       updatedCount += 1;
     }
@@ -146,9 +164,11 @@ export async function ensureMigrated35(prisma: PrismaClient): Promise<void> {
         const site = await prisma.siteSetting.findUnique({ where: { id: 1 } });
         if (
           site &&
-          HAS_39_RE.test(
+          (HAS_39_RE.test(
             `${site.brandTitle} ${site.heroTitle} ${site.tickerText} ${site.promoTitle}`
-          )
+          ) ||
+            site.brandLogoUrl === "/images/event-logo.svg" ||
+            site.heroLogoUrl === "/images/event-logo.svg")
         ) {
           await migrateDatabase39To35(prisma);
         }

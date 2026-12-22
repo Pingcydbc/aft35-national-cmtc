@@ -167,13 +167,13 @@ export function CompetitionsClient({
             onClick={() => setSelectedType(tile.key)}
             className={`rounded-2xl p-5 text-left border transition-all ${
               selectedType === tile.key
-                ? "bg-gradient-to-br from-[#05163f] via-[#154cc2] to-[#0284c7] text-white border-[#38bdf8]/50 shadow-[0_14px_30px_-14px_rgba(14,165,233,0.5)]"
-                : "bg-white text-[#05163f] border-[#dbeafe] hover:border-[#38bdf8] hover:bg-[#f5faff]"
+                ? "bg-gradient-to-br from-[var(--brand-900)] via-[var(--brand-700)] to-[var(--brand-500)] text-white border-[var(--accent-400)]/50 shadow-[0_14px_30px_-14px_rgba(14,165,233,0.5)]"
+                : "bg-white text-[var(--brand-900)] border-[var(--border-subtle)] hover:border-[var(--accent-400)] hover:bg-[var(--bg-tint-50)]"
             }`}
           >
             <div
               className={`font-head font-bold text-3xl ${
-                selectedType === tile.key ? "text-[#67e8f9]" : "text-[#1d4ed8]"
+                selectedType === tile.key ? "text-[var(--accent-300)]" : "text-[var(--brand-600)]"
               }`}
             >
               <CountUp target={tile.count} duration={700} />
@@ -185,8 +185,8 @@ export function CompetitionsClient({
 
       {/* Summary Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm">
-          <h2 className="font-head font-semibold text-base text-[#0a2463] mb-4">
+        <div className="rounded-2xl bg-white border border-[var(--border-subtle)] p-5 shadow-sm">
+          <h2 className="font-head font-semibold text-base text-[var(--brand-900)] mb-4">
             จำนวนรายการแข่งขันแยกตามสนามแข่งขัน
           </h2>
           <div className="space-y-3">
@@ -194,13 +194,13 @@ export function CompetitionsClient({
               <div key={v.name} className="space-y-1">
                 <div className="flex justify-between text-xs font-medium text-[#1f2433]">
                   <span>{v.name}</span>
-                  <span className="font-bold text-[#1d4ed8]">
+                  <span className="font-bold text-[var(--brand-600)]">
                     {v.count} รายการ
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#e0f2fe] overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[var(--bg-tint-100)] overflow-hidden">
                   <div
-                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#22d3ee]"
+                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[var(--brand-800)] via-[var(--brand-600)] to-[var(--accent-300)]"
                     style={{ width: `${v.pct}%` }}
                   />
                 </div>
@@ -209,8 +209,8 @@ export function CompetitionsClient({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm">
-          <h2 className="font-head font-semibold text-base text-[#0a2463] mb-4">
+        <div className="rounded-2xl bg-white border border-[var(--border-subtle)] p-5 shadow-sm">
+          <h2 className="font-head font-semibold text-base text-[var(--brand-900)] mb-4">
             จำนวนรายการแข่งขันแยกตามวันแข่งขัน
           </h2>
           <div className="space-y-3">
@@ -218,13 +218,13 @@ export function CompetitionsClient({
               <div key={d.date} className="space-y-1">
                 <div className="flex justify-between text-xs font-medium text-[#1f2433]">
                   <span>{d.date}</span>
-                  <span className="font-bold text-[#0284c7]">
+                  <span className="font-bold text-[var(--brand-500)]">
                     {d.count} รายการ
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#e0f2fe] overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[var(--bg-tint-100)] overflow-hidden">
                   <div
-                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#0284c7] to-[#22d3ee]"
+                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[var(--brand-500)] to-[var(--accent-300)]"
                     style={{ width: `${d.pct}%` }}
                   />
                 </div>
@@ -235,22 +235,22 @@ export function CompetitionsClient({
       </div>
 
       {/* Filter Bar */}
-      <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="rounded-2xl bg-[var(--bg-tint-50)] border border-[var(--border-subtle)] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="relative">
-          <Search className="w-4 h-4 text-[#677089] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="ค้นหาชื่อทักษะ / รหัส / สนาม..."
-            className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-9 pr-3 py-2 text-sm"
+            className="w-full rounded-[10px] border border-[var(--border-subtle)] bg-white pl-9 pr-3 py-2 text-sm"
           />
         </div>
 
         <select
           value={selectedVenue}
           onChange={(e) => setSelectedVenue(e.target.value)}
-          className="rounded-[10px] border border-[#dbeafe] bg-white px-3 py-2 text-sm"
+          className="rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm"
         >
           <option value="ALL">ทุกสนามแข่งขัน</option>
           {venues.map((v) => (
@@ -263,7 +263,7 @@ export function CompetitionsClient({
         <select
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
-          className="rounded-[10px] border border-[#dbeafe] bg-white px-3 py-2 text-sm"
+          className="rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm"
         >
           <option value="ALL">ทุกวันแข่งขัน</option>
           {dates.map((d) => (
@@ -276,7 +276,7 @@ export function CompetitionsClient({
         <select
           value={selectedGroup}
           onChange={(e) => setSelectedGroup(e.target.value)}
-          className="rounded-[10px] border border-[#dbeafe] bg-white px-3 py-2 text-sm"
+          className="rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm"
         >
           <option value="ALL">ทุกกลุ่มวิชา</option>
           {groups.map((g) => (
@@ -288,17 +288,17 @@ export function CompetitionsClient({
       </div>
 
       {/* Results Count */}
-      <div className="text-sm text-[#677089]">
-        แสดง <strong className="text-[#0a2463]">{filtered.length}</strong>{" "}
+      <div className="text-sm text-[var(--muted)]">
+        แสดง <strong className="text-[var(--brand-900)]">{filtered.length}</strong>{" "}
         รายการ จากทั้งหมด {competitions.length} รายการ
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl bg-white border border-[#dbeafe] shadow-sm overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[var(--border-subtle)] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-gradient-to-r from-[#041234] via-[#0f3896] to-[#0284c7] text-white font-head">
+              <tr className="bg-gradient-to-r from-[var(--brand-950)] via-[var(--brand-800)] to-[var(--brand-500)] text-white font-head">
                 <th className="py-3.5 px-4">รายการแข่งขัน</th>
                 <th className="py-3.5 px-4">ประเภท</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">ระดับ</th>
@@ -307,40 +307,40 @@ export function CompetitionsClient({
                 <th className="py-3.5 px-4 text-right">รายละเอียด</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#dbeafe]">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               {filtered.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
-                    className="py-10 text-center text-[#677089]"
+                    className="py-10 text-center text-[var(--muted)]"
                   >
                     ไม่พบรายการแข่งขันที่ตรงกับเงื่อนไข
                   </td>
                 </tr>
               ) : (
                 filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#f0f9ff]/60">
+                  <tr key={item.id} className="hover:bg-[var(--bg-tint-50)]/60">
                     <td className="py-3.5 px-4">
-                      <div className="text-xs font-mono text-[#0284c7] font-semibold">
+                      <div className="text-xs font-mono text-[var(--brand-500)] font-semibold">
                         {item.code} · {item.subjectGroup}
                       </div>
-                      <div className="font-semibold text-[#0a2463]">
+                      <div className="font-semibold text-[var(--brand-900)]">
                         {item.title}
                       </div>
                       {item.attachmentUrl && (
                         <div className="mt-1">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#e0f2fe] text-[#0369a1] px-2 py-0.5 text-[11px] font-semibold">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-tint-100)] text-[var(--accent-600)] px-2 py-0.5 text-[11px] font-semibold">
                             <Paperclip className="w-3 h-3" />
                             มีไฟล์เกณฑ์/เอกสารแนบ
                           </span>
                         </div>
                       )}
-                      <div className="text-xs text-[#677089] sm:hidden mt-0.5">
+                      <div className="text-xs text-[var(--muted)] sm:hidden mt-0.5">
                         {item.competitionDate} · {item.venue.shortName}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="inline-block rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap">
+                      <span className="inline-block rounded-full bg-[var(--bg-tint-100)] text-[var(--brand-600)] px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap">
                         {COMPETITION_TYPE_LABELS[item.type]}
                       </span>
                     </td>
@@ -351,10 +351,10 @@ export function CompetitionsClient({
                       {item.competitionDate}
                     </td>
                     <td className="py-3.5 px-4 hidden lg:table-cell">
-                      <div className="font-medium text-[#0a2463]">
+                      <div className="font-medium text-[var(--brand-900)]">
                         {item.venue.name}
                       </div>
-                      <div className="text-xs text-[#677089]">
+                      <div className="text-xs text-[var(--muted)]">
                         {item.coordinatorName} ({item.coordinatorPhone})
                       </div>
                     </td>
@@ -362,7 +362,7 @@ export function CompetitionsClient({
                       <button
                         type="button"
                         onClick={() => setDetailItem(item)}
-                        className="inline-flex items-center gap-1 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white px-3 py-1.5 text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 rounded-[10px] border border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--brand-600)] hover:text-white px-3 py-1.5 text-xs font-semibold transition-colors"
                       >
                         <Info className="w-3.5 h-3.5" />
                         ดูข้อมูล
@@ -381,16 +381,16 @@ export function CompetitionsClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="animate-fade-in fixed inset-0 z-50 bg-[#0a2463]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="animate-fade-in fixed inset-0 z-50 bg-[var(--brand-900)]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setDetailItem(null)}
         >
           <div
-            className="animate-scale-in w-full max-w-2xl rounded-2xl bg-white border border-[#dbeafe] shadow-2xl overflow-hidden"
+            className="animate-scale-in w-full max-w-2xl rounded-2xl bg-white border border-[var(--border-subtle)] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-gradient-to-r from-[#041234] via-[#0f3896] to-[#0284c7] text-white px-6 py-4 flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[var(--brand-950)] via-[var(--brand-800)] to-[var(--brand-500)] text-white px-6 py-4 flex items-start justify-between gap-4">
               <div>
-                <div className="text-xs text-[#7dd3fc] font-semibold">
+                <div className="text-xs text-[var(--accent-300)] font-semibold">
                   {detailItem.code} · {COMPETITION_TYPE_LABELS[detailItem.type]} ·{" "}
                   {detailItem.level}
                 </div>
@@ -410,30 +410,30 @@ export function CompetitionsClient({
             <div className="p-6 space-y-5 text-sm">
               {/* 3-Step Timeline */}
               <div>
-                <div className="font-head font-semibold text-[#0a2463] mb-2">
+                <div className="font-head font-semibold text-[var(--brand-900)] mb-2">
                   กำหนดการประจำวันแข่งขัน ({detailItem.competitionDate})
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="rounded-xl bg-[#f0f9ff] p-3">
-                    <div className="text-xs text-[#677089]">1. รายงานตัว</div>
-                    <div className="font-semibold text-[#0a2463] mt-0.5 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#0284c7]" />
+                  <div className="rounded-xl bg-[var(--bg-tint-50)] p-3">
+                    <div className="text-xs text-[var(--muted)]">1. รายงานตัว</div>
+                    <div className="font-semibold text-[var(--brand-900)] mt-0.5 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[var(--brand-500)]" />
                       {detailItem.registrationTime}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#f0f9ff] p-3">
-                    <div className="text-xs text-[#677089]">2. ชี้แจงกติกา</div>
-                    <div className="font-semibold text-[#0a2463] mt-0.5 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#0284c7]" />
+                  <div className="rounded-xl bg-[var(--bg-tint-50)] p-3">
+                    <div className="text-xs text-[var(--muted)]">2. ชี้แจงกติกา</div>
+                    <div className="font-semibold text-[var(--brand-900)] mt-0.5 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[var(--brand-500)]" />
                       {detailItem.briefingTime}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#e0f2fe] p-3 border border-[#38bdf8]/40">
-                    <div className="text-xs text-[#0369a1] font-semibold">
+                  <div className="rounded-xl bg-[var(--bg-tint-100)] p-3 border border-[var(--accent-400)]/40">
+                    <div className="text-xs text-[var(--accent-600)] font-semibold">
                       3. เวลาแข่งขัน
                     </div>
-                    <div className="font-semibold text-[#0a2463] mt-0.5 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                    <div className="font-semibold text-[var(--brand-900)] mt-0.5 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[var(--brand-600)]" />
                       {detailItem.competitionTime}
                     </div>
                   </div>
@@ -441,15 +441,15 @@ export function CompetitionsClient({
               </div>
 
               {/* Venue & Room */}
-              <div className="rounded-xl border border-[#dbeafe] p-4 space-y-2">
+              <div className="rounded-xl border border-[var(--border-subtle)] p-4 space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-xs text-[#677089]">สนามแข่งขัน & ห้องสอบ</div>
-                    <div className="font-semibold text-[#0a2463] flex items-center gap-1.5 mt-0.5">
-                      <MapPin className="w-4 h-4 text-[#0284c7]" />
+                    <div className="text-xs text-[var(--muted)]">สนามแข่งขัน & ห้องสอบ</div>
+                    <div className="font-semibold text-[var(--brand-900)] flex items-center gap-1.5 mt-0.5">
+                      <MapPin className="w-4 h-4 text-[var(--brand-500)]" />
                       {detailItem.venue.name}
                     </div>
-                    <div className="text-xs text-[#677089] mt-0.5">
+                    <div className="text-xs text-[var(--muted)] mt-0.5">
                       {detailItem.room}
                     </div>
                   </div>
@@ -457,7 +457,7 @@ export function CompetitionsClient({
                     href={detailItem.venue.mapUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-[#e0f2fe] text-[#1d4ed8] px-3 py-1.5 text-xs font-semibold hover:bg-[#1d4ed8] hover:text-white transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-[var(--bg-tint-100)] text-[var(--brand-600)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--brand-600)] hover:text-white transition-colors"
                   >
                     แผนที่ <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -466,23 +466,23 @@ export function CompetitionsClient({
 
               {/* Coordinators */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-xl border border-[#dbeafe] p-3.5">
-                  <div className="text-xs text-[#677089]">ผู้ประสานงานสนาม</div>
-                  <div className="font-semibold text-[#0a2463] mt-1 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-[#1d4ed8]" />
+                <div className="rounded-xl border border-[var(--border-subtle)] p-3.5">
+                  <div className="text-xs text-[var(--muted)]">ผู้ประสานงานสนาม</div>
+                  <div className="font-semibold text-[var(--brand-900)] mt-1 flex items-center gap-1.5">
+                    <User className="w-4 h-4 text-[var(--brand-600)]" />
                     {detailItem.coordinatorName}
                   </div>
                   <a
                     href={`tel:${detailItem.coordinatorPhone.replace(/[^0-9]/g, "")}`}
-                    className="text-xs text-[#0284c7] font-semibold inline-flex items-center gap-1 mt-1"
+                    className="text-xs text-[var(--brand-500)] font-semibold inline-flex items-center gap-1 mt-1"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     {detailItem.coordinatorPhone}
                   </a>
                 </div>
-                <div className="rounded-xl border border-[#dbeafe] p-3.5">
-                  <div className="text-xs text-[#677089]">ประธานกรรมการดำเนินงาน</div>
-                  <div className="font-semibold text-[#0a2463] mt-1">
+                <div className="rounded-xl border border-[var(--border-subtle)] p-3.5">
+                  <div className="text-xs text-[var(--muted)]">ประธานกรรมการดำเนินงาน</div>
+                  <div className="font-semibold text-[var(--brand-900)] mt-1">
                     {detailItem.committeeChair}
                   </div>
                 </div>

@@ -41,6 +41,8 @@ async function main() {
     update: {
       brandTitle: DEFAULT_SITE_SETTING.brandTitle,
       brandSubtitle: DEFAULT_SITE_SETTING.brandSubtitle,
+      brandLogoUrl: DEFAULT_SITE_SETTING.brandLogoUrl,
+      heroLogoUrl: DEFAULT_SITE_SETTING.heroLogoUrl,
       heroTitle: DEFAULT_SITE_SETTING.heroTitle,
       heroSubtitle: DEFAULT_SITE_SETTING.heroSubtitle,
       motto: DEFAULT_SITE_SETTING.motto,

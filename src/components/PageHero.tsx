@@ -30,12 +30,12 @@ export function PageHero({
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-[#a5f3fc] transition-colors"
+                    className="hover:text-[var(--accent-200)] transition-colors"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[#bae6fd] font-medium">
+                  <span className="text-[var(--accent-200)] font-medium">
                     {crumb.label}
                   </span>
                 )}
@@ -45,7 +45,7 @@ export function PageHero({
         </nav>
 
         <h1 className="animate-fade-up-1 font-head font-semibold text-2xl sm:text-3xl md:text-4xl text-white flex items-center gap-3">
-          {icon && <span className="animate-scale-in text-[#22d3ee] shrink-0">{icon}</span>}
+          {icon && <span className="animate-scale-in text-[var(--accent-300)] shrink-0">{icon}</span>}
           <span>{title}</span>
         </h1>
         {subtitle && (
