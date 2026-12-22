@@ -2,6 +2,7 @@ import { AdminForm } from "@/components/AdminForm";
 import { LogoField } from "@/components/LogoField";
 import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
+  syncDatabaseTo35Action,
   updateInfoPageAction,
   updateSiteSettingsAction,
 } from "@/app/admin/actions";
@@ -27,6 +28,28 @@ export default async function AdminPagesSettingsPage() {
             ปรับแก้ข้อมูลหลักของเว็บไซต์ ชื่องาน เจ้าภาพ วันที่จัดงาน แถบประกาศ และหน้าข้อมูลเพิ่มเติม
           </p>
         </div>
+
+        <AdminForm
+          action={syncDatabaseTo35Action}
+          confirmMessage="ยืนยันปรับข้อความ 'ครั้งที่ 39' เป็น 'ครั้งที่ 35' ในฐานข้อมูลทั้งหมด (ตั้งค่าเว็บ ข่าว กำหนดการ เอกสาร อัลบั้ม สนาม และหน้าข้อมูลเพิ่มเติม)?"
+          successMessage="อัปเดตข้อความในฐานข้อมูลทั้งหมดเป็น ครั้งที่ 35 และล้างแคชเรียบร้อยแล้ว"
+          className="rounded-2xl bg-gradient-to-r from-[#eff8ff] to-[#e0f2fe] border border-[#38bdf8]/60 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div>
+            <h2 className="font-head font-semibold text-base text-[#05163f]">
+              อัปเดตข้อมูลเก่าในฐานข้อมูลจาก &ldquo;ครั้งที่ 39&rdquo; เป็น &ldquo;ครั้งที่ 35&rdquo;
+            </h2>
+            <p className="text-xs text-[#556987] mt-0.5">
+              ใช้ปุ่มนี้หากหน้าเว็บจริงยังดึงข้อความ &ldquo;ครั้งที่ 39&rdquo; ที่บันทึกไว้เดิมจากฐานข้อมูล (ไม่ลบรายการแข่งขันหรือไฟล์ที่อัปโหลดไว้)
+            </p>
+          </div>
+          <button
+            type="submit"
+            className="shrink-0 rounded-[10px] bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#0284c7] hover:from-[#071e52] hover:to-[#0369a1] text-white font-semibold px-4 py-2 text-xs sm:text-sm shadow-sm"
+          >
+            อัปเดตฐานข้อมูลเป็น ครั้งที่ 35
+          </button>
+        </AdminForm>
 
         <AdminForm
           action={updateSiteSettingsAction}

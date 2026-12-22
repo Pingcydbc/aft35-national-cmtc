@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { ensureMigrated35 } from "./migrate-35";
 import { prisma } from "./prisma";
 
 export const DEFAULT_SITE_SETTING = {
@@ -42,10 +43,11 @@ export const DEFAULT_SITE_SETTING = {
 
 const fetchSiteSettingsCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     const setting = await prisma.siteSetting.findUnique({ where: { id: 1 } });
     return setting ?? DEFAULT_SITE_SETTING;
   },
-  ["site-settings"],
+  ["site-settings-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 

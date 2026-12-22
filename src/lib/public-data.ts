@@ -1,8 +1,10 @@
 import { unstable_cache } from "next/cache";
+import { ensureMigrated35 } from "./migrate-35";
 import { prisma } from "./prisma";
 
 const fetchHomeDataCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     const [
       news,
       highlights,
@@ -50,7 +52,7 @@ const fetchHomeDataCached = unstable_cache(
       dbOnline: true,
     };
   },
-  ["home-data"],
+  ["home-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -73,6 +75,7 @@ export async function getHomeDataCached() {
 
 const fetchCompetitionsDataCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     const [competitions, venues] = await Promise.all([
       prisma.competition.findMany({
         include: {
@@ -89,7 +92,7 @@ const fetchCompetitionsDataCached = unstable_cache(
     ]);
     return { competitions, venues };
   },
-  ["competitions-data"],
+  ["competitions-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -103,6 +106,7 @@ export async function getCompetitionsDataCached() {
 
 const fetchVenuesDataCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     return prisma.venue.findMany({
       include: {
         competitions: {
@@ -119,7 +123,7 @@ const fetchVenuesDataCached = unstable_cache(
       orderBy: { id: "asc" },
     });
   },
-  ["venues-data"],
+  ["venues-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -133,11 +137,12 @@ export async function getVenuesDataCached() {
 
 const fetchScheduleDataCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     return prisma.scheduleItem.findMany({
       orderBy: [{ dayIndex: "asc" }, { sortOrder: "asc" }],
     });
   },
-  ["schedule-data"],
+  ["schedule-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -155,7 +160,7 @@ const fetchAccommodationDataCached = unstable_cache(
       orderBy: [{ area: "asc" }, { minPrice: "asc" }],
     });
   },
-  ["accommodation-data"],
+  ["accommodation-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -169,12 +174,13 @@ export async function getAccommodationDataCached() {
 
 const fetchGalleryAlbumsCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     return prisma.album.findMany({
       include: { _count: { select: { photos: true } } },
       orderBy: { id: "asc" },
     });
   },
-  ["gallery-albums"],
+  ["gallery-albums-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -188,6 +194,7 @@ export async function getGalleryAlbumsCached() {
 
 const fetchContactDataCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     const [coordinators, competitions] = await Promise.all([
       prisma.coordinator.findMany({ orderBy: { sortOrder: "asc" } }),
       prisma.competition.findMany({
@@ -197,7 +204,7 @@ const fetchContactDataCached = unstable_cache(
     ]);
     return { coordinators, competitions };
   },
-  ["contact-data"],
+  ["contact-data-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -211,11 +218,12 @@ export async function getContactDataCached() {
 
 const fetchAllNewsCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     return prisma.news.findMany({
       orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
     });
   },
-  ["all-news"],
+  ["all-news-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 
@@ -229,11 +237,12 @@ export async function getAllNewsCached() {
 
 const fetchAllDocumentsCached = unstable_cache(
   async () => {
+    await ensureMigrated35(prisma);
     return prisma.documentItem.findMany({
       orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
     });
   },
-  ["all-documents"],
+  ["all-documents-v35"],
   { revalidate: 300, tags: ["site-data"] }
 );
 

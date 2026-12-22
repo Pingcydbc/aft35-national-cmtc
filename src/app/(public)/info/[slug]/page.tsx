@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { AttachmentBox } from "@/components/AttachmentBox";
+import { ensureMigrated35 } from "@/lib/migrate-35";
 import { prisma } from "@/lib/prisma";
 import { formatThaiDate } from "@/lib/labels";
 
@@ -22,6 +23,8 @@ export default async function InfoSlugPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  await ensureMigrated35(prisma);
 
   const page = await prisma.infoPage
     .findUnique({ where: { slug } })

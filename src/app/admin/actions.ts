@@ -9,6 +9,7 @@ import {
   ScheduleCategory,
 } from "@prisma/client";
 import { getAdminSession } from "@/lib/auth";
+import { migrateDatabase39To35 } from "@/lib/migrate-35";
 import { prisma } from "@/lib/prisma";
 
 async function requireAdmin() {
@@ -552,6 +553,18 @@ export async function updateInfoPageAction(formData: FormData) {
   revalidateTag("site-data");
   revalidatePath(`/info/${slug}`);
   revalidatePath("/admin/pages");
+}
+
+export async function syncDatabaseTo35Action() {
+  await requireAdmin();
+  await migrateDatabase39To35(prisma);
+  revalidatePublicAll();
+  revalidatePath("/gallery");
+  revalidatePath("/admin/pages");
+  revalidatePath("/admin/news");
+  revalidatePath("/admin/schedule");
+  revalidatePath("/admin/documents");
+  revalidatePath("/admin/venues");
 }
 
 // --- CONTACT MESSAGES ---
