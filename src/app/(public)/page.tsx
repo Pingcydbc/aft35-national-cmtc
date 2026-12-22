@@ -78,7 +78,7 @@ export default async function HomePage() {
                 {s.hostName}
               </span>
 
-              <h1 className="animate-fade-up-1 font-head font-semibold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight drop-shadow-sm">
+              <h1 className="animate-fade-up-1 font-head font-semibold text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-white via-[#eef8ff] to-[#a5f3fc] bg-clip-text text-transparent leading-tight drop-shadow-sm">
                 {s.heroTitle}
               </h1>
 
@@ -92,24 +92,30 @@ export default async function HomePage() {
 
               {/* 3 Metadata Tiles */}
               <div className="animate-fade-up-3 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors">
+                <div className="rounded-xl bg-white/12 hover:bg-white/18 backdrop-blur-md border border-white/25 px-3.5 py-2.5 shadow-[0_8px_20px_-10px_rgba(2,12,43,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors">
                   <div className="text-[11px] text-[#bae6fd]">วันที่จัดงาน</div>
-                  <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <Calendar className="w-4 h-4 text-[#22d3ee]" />
+                  <div className="font-head font-semibold text-sm text-white flex items-center gap-2 mt-1">
+                    <span className="w-6 h-6 rounded-lg bg-[#0ea5e9]/30 border border-[#67e8f9]/40 flex items-center justify-center shrink-0">
+                      <Calendar className="w-3.5 h-3.5 text-[#67e8f9]" />
+                    </span>
                     {s.dateRangeText}
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors">
+                <div className="rounded-xl bg-white/12 hover:bg-white/18 backdrop-blur-md border border-white/25 px-3.5 py-2.5 shadow-[0_8px_20px_-10px_rgba(2,12,43,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors">
                   <div className="text-[11px] text-[#bae6fd]">สนามหลัก</div>
-                  <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <MapPin className="w-4 h-4 text-[#22d3ee]" />
+                  <div className="font-head font-semibold text-sm text-white flex items-center gap-2 mt-1">
+                    <span className="w-6 h-6 rounded-lg bg-[#0ea5e9]/30 border border-[#67e8f9]/40 flex items-center justify-center shrink-0">
+                      <MapPin className="w-3.5 h-3.5 text-[#67e8f9]" />
+                    </span>
                     {s.mainVenue}
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors">
+                <div className="rounded-xl bg-white/12 hover:bg-white/18 backdrop-blur-md border border-white/25 px-3.5 py-2.5 shadow-[0_8px_20px_-10px_rgba(2,12,43,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors">
                   <div className="text-[11px] text-[#bae6fd]">พิธีเปิด</div>
-                  <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <Award className="w-4 h-4 text-[#22d3ee]" />
+                  <div className="font-head font-semibold text-sm text-white flex items-center gap-2 mt-1">
+                    <span className="w-6 h-6 rounded-lg bg-[#0ea5e9]/30 border border-[#67e8f9]/40 flex items-center justify-center shrink-0">
+                      <Award className="w-3.5 h-3.5 text-[#67e8f9]" />
+                    </span>
                     {s.openingVenue}
                   </div>
                 </div>
@@ -161,13 +167,13 @@ export default async function HomePage() {
                 />
 
                 {/* Floating Stat Badges */}
-                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-white/95 backdrop-blur-md text-[#05163f] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[#bae6fd]">
+                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-gradient-to-r from-white to-[#e0f2fe] text-[#05163f] px-3.5 py-1.5 text-xs font-bold shadow-[0_10px_25px_-6px_rgba(34,211,238,0.45)] ring-1 ring-[#7dd3fc]">
                   {data.competitions.length || 75} รายการแข่งขัน
                 </div>
-                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-white/95 backdrop-blur-md text-[#05163f] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[#bae6fd]">
+                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-gradient-to-r from-white to-[#e0f2fe] text-[#05163f] px-3.5 py-1.5 text-xs font-bold shadow-[0_10px_25px_-6px_rgba(34,211,238,0.45)] ring-1 ring-[#7dd3fc]">
                   {data.venues.length || 9} สนามแข่งขัน
                 </div>
-                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#67e8f9] text-[#041234] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-gradient-to-r from-[#22d3ee] via-[#38bdf8] to-[#7dd3fc] text-[#041234] px-3.5 py-1.5 text-xs font-bold shadow-[0_10px_25px_-6px_rgba(34,211,238,0.65)]">
                   5 วันจัดงาน
                 </div>
               </div>
@@ -186,6 +192,8 @@ export default async function HomePage() {
               sub: "ดาวน์โหลดคู่มือ",
               icon: BookOpen,
               highlight: true,
+              topAccent: "",
+              iconBg: "",
             },
             {
               href: "/schedule",
@@ -193,6 +201,8 @@ export default async function HomePage() {
               sub: "ตารางเวลาทุกวัน",
               icon: Calendar,
               highlight: false,
+              topAccent: "border-t-[3px] border-t-[#0ea5e9]",
+              iconBg: "bg-gradient-to-br from-[#0ea5e9] to-[#0284c7] text-white shadow-md shadow-sky-500/25",
             },
             {
               href: "/competitions",
@@ -200,6 +210,8 @@ export default async function HomePage() {
               sub: "ค้นหาและกรองทักษะ",
               icon: Trophy,
               highlight: false,
+              topAccent: "border-t-[3px] border-t-[#2563eb]",
+              iconBg: "bg-gradient-to-br from-[#3b82f6] to-[#1d4ed8] text-white shadow-md shadow-blue-500/25",
             },
             {
               href: "/venues",
@@ -207,6 +219,8 @@ export default async function HomePage() {
               sub: `พิกัด ${data.venues.length || 9} สนาม`,
               icon: MapPin,
               highlight: false,
+              topAccent: "border-t-[3px] border-t-[#06b6d4]",
+              iconBg: "bg-gradient-to-br from-[#22d3ee] to-[#0891b2] text-white shadow-md shadow-cyan-500/25",
             },
             {
               href: "/accommodation",
@@ -214,6 +228,8 @@ export default async function HomePage() {
               sub: "โรงแรมใน จ.เชียงใหม่",
               icon: BedDouble,
               highlight: false,
+              topAccent: "border-t-[3px] border-t-[#4f46e5]",
+              iconBg: "bg-gradient-to-br from-[#6366f1] to-[#2563eb] text-white shadow-md shadow-indigo-500/25",
             },
             {
               href: "/news?category=RESULT",
@@ -221,6 +237,8 @@ export default async function HomePage() {
               sub: "ประกาศและข่าวสาร",
               icon: ClipboardList,
               highlight: false,
+              topAccent: "border-t-[3px] border-t-[#0284c7]",
+              iconBg: "bg-gradient-to-br from-[#0284c7] to-[#0f3896] text-white shadow-md shadow-sky-800/25",
             },
           ].map((item, idx) => {
             const Icon = item.icon;
@@ -230,14 +248,14 @@ export default async function HomePage() {
                 href={item.href}
                 style={{ animationDelay: `${idx * 60}ms` }}
                 className={`animate-fade-up card-lift group rounded-2xl p-4 shadow-[0_14px_34px_-16px_rgba(5,22,63,0.28)] border flex flex-col items-center text-center ${item.highlight
-                  ? "btn-shine bg-gradient-to-br from-[#071e52] via-[#154cc2] to-[#0ea5e9] border-[#38bdf8]/50 text-white shadow-[0_18px_36px_-14px_rgba(14,165,233,0.5)]"
-                  : "bg-white/95 backdrop-blur-sm border-[#dbeafe] text-[#05163f] hover:border-[#38bdf8] hover:bg-gradient-to-b hover:from-white hover:to-[#eff8ff]"
+                  ? "btn-shine bg-gradient-to-br from-[#031238] via-[#154cc2] to-[#06b6d4] border-[#38bdf8]/60 text-white shadow-[0_18px_38px_-12px_rgba(6,182,212,0.55)]"
+                  : `bg-white border-[#dbeafe] ${item.topAccent} text-[#05163f] hover:border-[#38bdf8] hover:bg-gradient-to-b hover:from-white hover:to-[#eff8ff]`
                   }`}
               >
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 ${item.highlight
-                    ? "bg-white/15 backdrop-blur-sm text-[#a5f3fc] ring-1 ring-white/25"
-                    : "bg-gradient-to-br from-[#e0f2fe] to-[#bae6fd] text-[#0f3896] group-hover:from-[#1d4ed8] group-hover:to-[#0ea5e9] group-hover:text-white"
+                    ? "bg-white/15 backdrop-blur-sm text-[#a5f3fc] ring-1 ring-white/30"
+                    : item.iconBg
                     }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -246,7 +264,7 @@ export default async function HomePage() {
                   {item.title}
                 </div>
                 <div
-                  className={`text-xs mt-0.5 ${item.highlight ? "text-[#bae6fd]" : "text-[#556987]"
+                  className={`text-xs mt-0.5 ${item.highlight ? "text-[#cffafe]" : "text-[#556987]"
                     }`}
                 >
                   {item.sub}
@@ -260,7 +278,7 @@ export default async function HomePage() {
       {/* Section 3: Souvenir Promo Split Card */}
       <section className="max-w-7xl mx-auto px-4 pt-12">
         <Reveal>
-          <div className="card-lift rounded-[22px] bg-white border border-[#dbeafe] shadow-[0_10px_30px_-14px_rgba(14,165,233,0.2)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div className="card-lift rounded-[22px] bg-white border border-[#bae6fd] shadow-[0_14px_34px_-16px_rgba(14,165,233,0.24)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
           <div className="md:col-span-4 lg:col-span-3 weave bg-[radial-gradient(circle_at_30%_25%,#0ea5e9_0%,#103582_50%,#041234_100%)] flex items-center justify-center p-4">
             <img
               src="/images/promo-skillwear.svg"
@@ -268,7 +286,7 @@ export default async function HomePage() {
               className="relative z-10 w-full max-w-[220px] rounded-xl shadow-2xl"
             />
           </div>
-          <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-white via-white to-[#f5faff]">
+          <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-white via-[#f8fbff] to-[#e0f2fe]/65">
             <span className="eyebrow">{s.promoEyebrow}</span>
             <h2 className="font-head font-semibold text-xl sm:text-2xl text-[#05163f] mt-1.5">
               {s.promoTitle}
@@ -633,15 +651,16 @@ export default async function HomePage() {
 
         {/* Stat Band */}
         <Reveal delay={120}>
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-gradient-to-r from-white via-[#f5faff] to-white border border-[#bae6fd] divide-y md:divide-y-0 md:divide-x divide-[#dbeafe] shadow-[0_8px_24px_-12px_rgba(14,165,233,0.18)]">
+          <div className="mt-6 relative overflow-hidden grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-white border border-[#bae6fd] divide-y md:divide-y-0 md:divide-x divide-[#dbeafe] shadow-[0_12px_28px_-14px_rgba(14,165,233,0.22)]">
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#05163f] via-[#1d4ed8] to-[#06b6d4] absolute top-0 left-0 right-0" />
             {[
               { num: data.competitions.length || 75, label: "รายการแข่งขันในระบบ" },
               { num: data.venues.length || 9, label: "สนามแข่งขันหลัก" },
               { num: 5, label: "วันจัดงาน" },
               { num: data.accommodations.length || 8, label: "ที่พักแนะนำในระบบ" },
             ].map((stat, idx) => (
-              <div key={idx} className="p-5 text-center">
-                <div className="font-head font-bold text-2xl sm:text-3xl bg-gradient-to-r from-[#05163f] via-[#1d4ed8] to-[#0284c7] bg-clip-text text-transparent">
+              <div key={idx} className="p-5 text-center hover:bg-[#f0f9ff]/70 transition-colors">
+                <div className="font-head font-bold text-2xl sm:text-3xl bg-gradient-to-r from-[#05163f] via-[#1d4ed8] to-[#06b6d4] bg-clip-text text-transparent">
                   <CountUp target={stat.num} />
                 </div>
                 <div className="text-xs sm:text-sm text-[#556987] mt-0.5">
@@ -695,13 +714,15 @@ export default async function HomePage() {
               <Reveal key={a.area} delay={idx * 60}>
                 <Link
                   href={`/accommodation?area=${encodeURIComponent(a.area)}`}
-                  className="card-lift block rounded-2xl bg-white/95 backdrop-blur-sm border border-[#bae6fd] hover:border-[#0ea5e9] p-4 shadow-[0_10px_24px_-14px_rgba(14,165,233,0.22)]"
+                  className="card-lift block rounded-2xl bg-white border border-[#bae6fd] border-t-[3px] border-t-[#0ea5e9] hover:border-[#0284c7] p-4 shadow-[0_12px_26px_-14px_rgba(14,165,233,0.24)]"
                 >
-                  <div className="flex items-center gap-2 text-[#0f3896] font-head font-semibold">
-                    <MapPin className="w-4 h-4 text-[#0ea5e9]" />
+                  <div className="flex items-center gap-2 text-[#05163f] font-head font-semibold">
+                    <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0ea5e9] to-[#1d4ed8] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <MapPin className="w-3.5 h-3.5" />
+                    </span>
                     <span>{a.area}</span>
                   </div>
-                  <div className="mt-2 text-sm text-[#0f172a]">
+                  <div className="mt-2.5 text-sm text-[#0f172a]">
                     <strong>{a.count}</strong> แห่ง
                   </div>
                   <div className="text-xs text-[#556987]">

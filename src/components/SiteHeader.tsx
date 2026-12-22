@@ -82,11 +82,12 @@ export function SiteHeader({
 
       {/* Sticky Main Navbar */}
       <nav
-        className={`sticky top-0 z-40 w-full transition-all duration-200 backdrop-blur-md border-b ${scrolled
-          ? "bg-white/95 shadow-md border-[#dbeafe] py-2"
-          : "bg-white/95 border-[#dbeafe]/70 py-3"
+        className={`sticky top-0 z-40 w-full transition-all duration-200 backdrop-blur-xl border-b ${scrolled
+          ? "bg-white/92 shadow-[0_8px_28px_-12px_rgba(14,165,233,0.28)] border-[#bae6fd] py-2"
+          : "bg-white/92 border-[#dbeafe] py-3"
           }`}
       >
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#041234] via-[#1d4ed8] to-[#22d3ee] absolute top-0 left-0 right-0" />
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 min-w-0 group">
@@ -266,8 +267,8 @@ function NavLink({
     <Link
       href={href}
       className={`relative px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${active
-        ? "text-[#05163f] font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-gradient-to-r after:from-[#1d4ed8] after:to-[#22d3ee] after:rounded-full"
-        : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#f0f9ff]"
+        ? "text-[#05163f] bg-[#e0f2fe]/75 font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-gradient-to-r after:from-[#1d4ed8] after:to-[#22d3ee] after:rounded-full"
+        : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#eff8ff]"
         }`}
     >
       {children}

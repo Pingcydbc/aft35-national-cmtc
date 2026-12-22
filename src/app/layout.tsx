@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" className={`${prompt.variable} ${sarabun.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#1f2433] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#f4f8ff] text-[#0f172a] antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#38bdf8] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0a2463]"
