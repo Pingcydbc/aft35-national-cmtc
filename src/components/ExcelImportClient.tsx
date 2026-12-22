@@ -105,17 +105,17 @@ export function ExcelImportClient({
   return (
     <div className="space-y-6">
       {/* Current DB Summary + Export */}
-      <div className="rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="text-sm text-[#1f2433]">
           ข้อมูลปัจจุบันในระบบ:{" "}
-          <strong className="text-[#450a0a]">{currentCompCount}</strong>{" "}
+          <strong className="text-[#0a2463]">{currentCompCount}</strong>{" "}
           รายการแข่งขัน ·{" "}
-          <strong className="text-[#450a0a]">{currentVenueCount}</strong>{" "}
+          <strong className="text-[#0a2463]">{currentVenueCount}</strong>{" "}
           สนามแข่งขัน
         </div>
         <a
           href="/api/admin/export-excel"
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] font-semibold px-4 py-2 text-xs sm:text-sm"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-4 py-2 text-xs sm:text-sm"
         >
           <Download className="w-4 h-4" />
           ดาวน์โหลดข้อมูลปัจจุบันเป็น Excel (.xlsx)
@@ -123,13 +123,13 @@ export function ExcelImportClient({
       </div>
 
       {/* Upload Box */}
-      <div className="rounded-2xl bg-white border border-[#e6e3d9] p-6 shadow-sm space-y-5">
+      <div className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#fdf4e1] text-[#c98d16] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#e0f2fe] text-[#0284c7] flex items-center justify-center shrink-0">
             <FileSpreadsheet className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-head font-semibold text-lg text-[#450a0a]">
+            <h2 className="font-head font-semibold text-lg text-[#0a2463]">
               อัปโหลดไฟล์ Excel ตารางสถานที่และรายการแข่งขัน
             </h2>
             <p className="text-xs text-[#677089] mt-0.5">
@@ -156,8 +156,8 @@ export function ExcelImportClient({
           }}
           className={`block rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
             dragging
-              ? "border-[#991b1b] bg-[#fee2e2]/40"
-              : "border-[#cbd5e1] hover:border-[#991b1b] bg-[#f8fafc]"
+              ? "border-[#1d4ed8] bg-[#e0f2fe]/50"
+              : "border-[#cbd5e1] hover:border-[#1d4ed8] bg-[#f8fafc]"
           }`}
         >
           <input
@@ -171,8 +171,8 @@ export function ExcelImportClient({
               if (f) void handlePreview(f);
             }}
           />
-          <Upload className="w-8 h-8 text-[#991b1b] mx-auto mb-2" />
-          <div className="font-semibold text-sm text-[#450a0a]">
+          <Upload className="w-8 h-8 text-[#1d4ed8] mx-auto mb-2" />
+          <div className="font-semibold text-sm text-[#0a2463]">
             {file ? file.name : "คลิกเพื่อเลือก หรือลากไฟล์ Excel (.xlsx / .xls) มาวางที่นี่"}
           </div>
           <div className="text-xs text-[#677089] mt-1">
@@ -184,8 +184,8 @@ export function ExcelImportClient({
 
         {/* Options */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-          <div className="rounded-xl border border-[#e6e3d9] p-4 space-y-2">
-            <div className="text-xs font-semibold text-[#450a0a]">
+          <div className="rounded-xl border border-[#dbeafe] p-4 space-y-2">
+            <div className="text-xs font-semibold text-[#0a2463]">
               รูปแบบการนำเข้าข้อมูล
             </div>
             <label className="flex items-start gap-2 text-xs text-[#1f2433] cursor-pointer">
@@ -218,8 +218,8 @@ export function ExcelImportClient({
             </label>
           </div>
 
-          <div className="rounded-xl border border-[#e6e3d9] p-4 space-y-2">
-            <div className="text-xs font-semibold text-[#450a0a]">
+          <div className="rounded-xl border border-[#dbeafe] p-4 space-y-2">
+            <div className="text-xs font-semibold text-[#0a2463]">
               การอัปเดตข้อความหน้าแรก
             </div>
             <label className="flex items-start gap-2 text-xs text-[#1f2433] cursor-pointer">
@@ -242,7 +242,7 @@ export function ExcelImportClient({
             type="button"
             disabled={loading}
             onClick={() => void handlePreview()}
-            className="inline-flex items-center gap-2 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] disabled:opacity-50 font-semibold px-4 py-2 text-sm"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] disabled:opacity-50 font-semibold px-4 py-2 text-sm"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             ตรวจสอบไฟล์อีกครั้ง
@@ -253,7 +253,7 @@ export function ExcelImportClient({
               type="button"
               disabled={loading}
               onClick={() => void handleImport()}
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] disabled:opacity-50 font-semibold px-5 py-2 text-sm shadow-sm"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white disabled:opacity-50 font-semibold px-5 py-2 text-sm shadow-sm"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -286,13 +286,13 @@ export function ExcelImportClient({
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/competitions"
-                className="text-xs font-semibold text-[#991b1b] underline"
+                className="text-xs font-semibold text-[#1d4ed8] underline"
               >
                 ดูหน้าสาธารณะ: รายการแข่งขัน →
               </Link>
               <Link
                 href="/venues"
-                className="text-xs font-semibold text-[#991b1b] underline"
+                className="text-xs font-semibold text-[#1d4ed8] underline"
               >
                 ดูหน้าสาธารณะ: สนามแข่งขัน →
               </Link>
@@ -303,10 +303,10 @@ export function ExcelImportClient({
 
       {/* Preview Table */}
       {preview && (
-        <div className="rounded-2xl bg-white border border-[#e6e3d9] p-6 shadow-sm space-y-5">
+        <div className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-head font-semibold text-lg text-[#450a0a]">
+              <h3 className="font-head font-semibold text-lg text-[#0a2463]">
                 ตัวอย่างข้อมูลที่อ่านได้จากชีต &ldquo;{preview.sheetName}&rdquo;
               </h3>
               {preview.meta.eventTitle && (
@@ -316,7 +316,7 @@ export function ExcelImportClient({
                 </p>
               )}
             </div>
-            <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-3 py-1 text-xs font-semibold">
+            <span className="rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-3 py-1 text-xs font-semibold">
               {preview.format === "HIERARCHICAL_NATIONAL"
                 ? "รูปแบบตาราง อวท. ระดับชาติ"
                 : "รูปแบบตารางแบน"}
@@ -333,10 +333,10 @@ export function ExcelImportClient({
             ].map((s) => (
               <div
                 key={s.label}
-                className="rounded-xl bg-[#fef2f2] border border-[#e6e3d9] p-3"
+                className="rounded-xl bg-[#f0f9ff] border border-[#dbeafe] p-3"
               >
                 <div className="text-[11px] text-[#677089]">{s.label}</div>
-                <div className="font-head font-bold text-xl text-[#450a0a]">
+                <div className="font-head font-bold text-xl text-[#0a2463]">
                   {s.val}
                 </div>
               </div>
@@ -349,9 +349,9 @@ export function ExcelImportClient({
             </div>
           )}
 
-          <div className="overflow-x-auto max-h-[460px] overflow-y-auto border border-[#e6e3d9] rounded-xl">
+          <div className="overflow-x-auto max-h-[460px] overflow-y-auto border border-[#dbeafe] rounded-xl">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 bg-[#450a0a] text-white font-head">
+              <thead className="sticky top-0 bg-[#0a2463] text-white font-head">
                 <tr>
                   <th className="py-2.5 px-3">รหัส</th>
                   <th className="py-2.5 px-3">รายการแข่งขัน</th>
@@ -361,13 +361,13 @@ export function ExcelImportClient({
                   <th className="py-2.5 px-3">ผู้ประสานงาน</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e6e3d9]">
+              <tbody className="divide-y divide-[#dbeafe]">
                 {preview.competitions.map((c) => (
-                  <tr key={c.code} className="hover:bg-[#fef2f2]/60">
-                    <td className="py-2 px-3 font-mono font-bold text-[#c98d16] whitespace-nowrap">
+                  <tr key={c.code} className="hover:bg-[#f0f9ff]/60">
+                    <td className="py-2 px-3 font-mono font-bold text-[#0284c7] whitespace-nowrap">
                       {c.code}
                     </td>
-                    <td className="py-2 px-3 font-medium text-[#450a0a]">
+                    <td className="py-2 px-3 font-medium text-[#0a2463]">
                       {c.title}
                     </td>
                     <td className="py-2 px-3 whitespace-nowrap">
@@ -375,7 +375,7 @@ export function ExcelImportClient({
                     </td>
                     <td className="py-2 px-3 text-[#677089]">{c.subjectGroup}</td>
                     <td className="py-2 px-3">
-                      <div className="font-medium text-[#450a0a]">
+                      <div className="font-medium text-[#0a2463]">
                         {c.venueName}
                       </div>
                       <div className="text-[11px] text-[#677089]">{c.room}</div>

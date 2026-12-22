@@ -50,14 +50,14 @@ export default async function NewsPage({
 
       <section className="max-w-7xl mx-auto px-4 py-10 space-y-8">
         {/* Filter Bar */}
-        <div className="rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             <Link
               href={query ? `/news?q=${encodeURIComponent(query)}` : "/news"}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 !activeCat
-                  ? "bg-[#450a0a] text-white"
-                  : "bg-white text-[#1f2433] border border-[#e6e3d9] hover:border-[#991b1b]"
+                  ? "bg-[#0a2463] text-white"
+                  : "bg-white text-[#1f2433] border border-[#dbeafe] hover:border-[#1d4ed8]"
               }`}
             >
               ทั้งหมด ({totalCount})
@@ -74,8 +74,8 @@ export default async function NewsPage({
                 }`}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   activeCat === cat
-                    ? "bg-[#450a0a] text-white"
-                    : "bg-white text-[#1f2433] border border-[#e6e3d9] hover:border-[#991b1b]"
+                    ? "bg-[#0a2463] text-white"
+                    : "bg-white text-[#1f2433] border border-[#dbeafe] hover:border-[#1d4ed8]"
                 }`}
               >
                 {NEWS_CATEGORY_LABELS[cat]} ({counts[cat] || 0})
@@ -94,12 +94,12 @@ export default async function NewsPage({
                 name="q"
                 defaultValue={query}
                 placeholder="ค้นหาข่าว..."
-                className="w-full rounded-[10px] border border-[#e6e3d9] bg-white pl-9 pr-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-9 pr-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-4 py-2 text-sm"
+              className="rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-4 py-2 text-sm"
             >
               ค้นหา
             </button>
@@ -108,7 +108,7 @@ export default async function NewsPage({
 
         {/* Grid */}
         {allNews.length === 0 ? (
-          <div className="rounded-2xl border border-[#e6e3d9] bg-white p-12 text-center text-[#677089]">
+          <div className="rounded-2xl border border-[#dbeafe] bg-white p-12 text-center text-[#677089]">
             ไม่พบข่าวประชาสัมพันธ์ในหมวดหมู่หรือคำค้นหานี้
           </div>
         ) : (
@@ -116,9 +116,9 @@ export default async function NewsPage({
             {allNews.map((item) => (
               <article
                 key={item.id}
-                className="group rounded-2xl bg-white border border-[#e6e3d9] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
+                className="group rounded-2xl bg-white border border-[#dbeafe] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
               >
-                <Link href={`/news/${item.id}`} className="block aspect-video bg-[#fee2e2] overflow-hidden">
+                <Link href={`/news/${item.id}`} className="block aspect-video bg-[#e0f2fe] overflow-hidden">
                   <img
                     src={item.coverImage || "/images/news-1.svg"}
                     alt={item.title}
@@ -128,29 +128,29 @@ export default async function NewsPage({
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-2.5 py-0.5 text-xs font-semibold">
+                      <span className="rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-2.5 py-0.5 text-xs font-semibold">
                         {NEWS_CATEGORY_LABELS[item.category]}
                       </span>
                       {item.isFeatured && (
-                        <span className="rounded-full bg-[#fdf4e1] text-[#c98d16] px-2.5 py-0.5 text-xs font-semibold">
+                        <span className="rounded-full bg-[#e0f2fe] text-[#0369a1] px-2.5 py-0.5 text-xs font-semibold">
                           ข่าวเด่น
                         </span>
                       )}
                       {item.attachmentUrl && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] px-2.5 py-0.5 text-xs font-semibold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f0f9ff] text-[#1d4ed8] border border-[#bae6fd] px-2.5 py-0.5 text-xs font-semibold">
                           <Paperclip className="w-3 h-3" />
                           มีไฟล์แนบ
                         </span>
                       )}
                     </div>
-                    <h2 className="font-head font-semibold text-lg text-[#450a0a] group-hover:text-[#991b1b] line-clamp-2">
+                    <h2 className="font-head font-semibold text-lg text-[#0a2463] group-hover:text-[#1d4ed8] line-clamp-2">
                       <Link href={`/news/${item.id}`}>{item.title}</Link>
                     </h2>
                     <p className="mt-2 text-sm text-[#677089] line-clamp-3">
                       {item.excerpt}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#e6e3d9] flex items-center justify-between text-xs text-[#677089]">
+                  <div className="mt-4 pt-3 border-t border-[#dbeafe] flex items-center justify-between text-xs text-[#677089]">
                     <span>{formatThaiDate(item.publishedAt)}</span>
                     <span className="inline-flex items-center gap-1">
                       <Eye className="w-3.5 h-3.5" /> {item.views}

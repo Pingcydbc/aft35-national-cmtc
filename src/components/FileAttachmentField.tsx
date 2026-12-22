@@ -76,18 +76,18 @@ export function FileAttachmentField({
 
   return (
     <div
-      className={`rounded-xl border border-[#e6e3d9] bg-[#fef2f2]/40 ${
+      className={`rounded-xl border border-[#dbeafe] bg-[#f0f9ff]/50 ${
         compact ? "p-3 space-y-2" : "p-4 space-y-3"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#450a0a]">
-          <Paperclip className="w-3.5 h-3.5 text-[#991b1b]" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0a2463]">
+          <Paperclip className="w-3.5 h-3.5 text-[#1d4ed8]" />
           <span>{label}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer transition-colors">
+          <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer transition-colors">
             {uploading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
@@ -109,7 +109,7 @@ export function FileAttachmentField({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-[10px] border border-[#991b1b] bg-white text-[#991b1b] hover:bg-[#fee2e2] font-semibold px-2.5 py-1.5 text-xs"
+                className="inline-flex items-center gap-1 rounded-[10px] border border-[#1d4ed8] bg-white text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-2.5 py-1.5 text-xs"
               >
                 <ExternalLink className="w-3 h-3" />
                 เปิดดูไฟล์
@@ -160,7 +160,7 @@ export function FileAttachmentField({
                 value={fileName}
                 onChange={(e) => setFileName(e.target.value)}
                 placeholder="เช่น เกณฑ์การแข่งขัน.pdf"
-                className="w-full rounded-[10px] border border-[#e6e3d9] bg-white pl-8 pr-2.5 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-8 pr-2.5 py-1.5 text-xs"
               />
             </div>
           </div>
@@ -175,7 +175,7 @@ export function FileAttachmentField({
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="/api/files/... หรือ https://drive.google.com/..."
-            className="w-full rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-1.5 text-xs font-mono"
+            className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs font-mono"
           />
         </div>
 
@@ -189,7 +189,7 @@ export function FileAttachmentField({
                 name="fileType"
                 value={fileType}
                 onChange={(e) => setFileType(e.target.value)}
-                className="w-full rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs"
               />
             </div>
             <div>
@@ -200,7 +200,7 @@ export function FileAttachmentField({
                 name="fileSize"
                 value={fileSize}
                 onChange={(e) => setFileSize(e.target.value)}
-                className="w-full rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs"
               />
             </div>
           </>

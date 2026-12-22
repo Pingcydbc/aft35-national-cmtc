@@ -73,8 +73,8 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Hero Left */}
             <div className="lg:col-span-7 space-y-5">
-              <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 border border-[#e3a72f]/40 px-4 py-1 text-xs sm:text-sm font-medium text-[#f7d37e]">
-                <Sparkles className="w-4 h-4 text-[#e3a72f]" />
+              <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 border border-[#7dd3fc]/40 px-4 py-1 text-xs sm:text-sm font-medium text-[#bae6fd]">
+                <Sparkles className="w-4 h-4 text-[#38bdf8]" />
                 {s.hostName}
               </span>
 
@@ -86,7 +86,7 @@ export default async function HomePage() {
                 {s.heroSubtitle}
               </p>
 
-              <p className="animate-fade-up-2 text-[#f7d37e] italic text-sm sm:text-base border-l-2 border-[#e3a72f] pl-3">
+              <p className="animate-fade-up-2 text-[#bae6fd] italic text-sm sm:text-base border-l-2 border-[#38bdf8] pl-3">
                 {s.motto}
               </p>
 
@@ -95,21 +95,21 @@ export default async function HomePage() {
                 <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">วันที่จัดงาน</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <Calendar className="w-4 h-4 text-[#e3a72f]" />
+                    <Calendar className="w-4 h-4 text-[#38bdf8]" />
                     {s.dateRangeText}
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">สนามหลัก</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <MapPin className="w-4 h-4 text-[#e3a72f]" />
+                    <MapPin className="w-4 h-4 text-[#38bdf8]" />
                     {s.mainVenue}
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2.5 transition-colors">
                   <div className="text-[11px] text-white/70">พิธีเปิด</div>
                   <div className="font-head font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                    <Award className="w-4 h-4 text-[#e3a72f]" />
+                    <Award className="w-4 h-4 text-[#38bdf8]" />
                     {s.openingVenue}
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default async function HomePage() {
               <div className="animate-fade-up-4 flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/competitions"
-                  className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-5 py-2.5 text-sm sm:text-base shadow-md hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+                  className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#0a2463] font-semibold px-5 py-2.5 text-sm sm:text-base shadow-md hover:-translate-y-0.5 active:scale-[0.98] transition-all"
                 >
                   <Trophy className="w-4 h-4" />
                   รายการแข่งขัน
@@ -151,23 +151,23 @@ export default async function HomePage() {
             <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative animate-scale-in">
               <div className="relative w-[330px] h-[330px] flex items-center justify-center">
                 <div className="orbit-spin-reverse absolute inset-0 rounded-full border border-dashed border-white/20" />
-                <div className="orbit-spin absolute inset-4 rounded-full border border-dashed border-[#e3a72f]/55" />
-                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[#e3a72f]/20 blur-xl" />
+                <div className="orbit-spin absolute inset-4 rounded-full border border-dashed border-[#7dd3fc]/55" />
+                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[#38bdf8]/25 blur-xl" />
 
                 <img
                   src={s.heroLogoUrl || "/images/event-logo.svg"}
                   alt={s.brandTitle}
-                  className="animate-float-slow relative z-10 w-52 h-52 rounded-full object-cover shadow-2xl border-4 border-[#e3a72f]/70"
+                  className="animate-float-slow relative z-10 w-52 h-52 rounded-full object-cover shadow-2xl border-4 border-[#7dd3fc]/70"
                 />
 
                 {/* Floating Stat Badges */}
-                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-white text-[#0a2463] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   {data.competitions.length || 75} รายการแข่งขัน
                 </div>
-                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-white text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-white text-[#0a2463] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   {data.venues.length || 9} สนามแข่งขัน
                 </div>
-                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-[#e3a72f] text-[#450a0a] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-[#38bdf8] text-[#0a2463] px-3.5 py-1.5 text-xs font-bold shadow-lg">
                   5 วันจัดงาน
                 </div>
               </div>
@@ -229,15 +229,15 @@ export default async function HomePage() {
                 key={item.href}
                 href={item.href}
                 style={{ animationDelay: `${idx * 60}ms` }}
-                className={`animate-fade-up card-lift group rounded-2xl p-4 shadow-[0_14px_34px_-16px_rgba(69,10,10,0.28)] border flex flex-col items-center text-center ${item.highlight
-                  ? "btn-shine bg-gradient-to-br from-[#f0bb4c] to-[#d9971a] border-[#c98d16] text-[#450a0a]"
-                  : "bg-white border-[#e6e3d9] text-[#450a0a] hover:border-[#991b1b]/30"
+                className={`animate-fade-up card-lift group rounded-2xl p-4 shadow-[0_14px_34px_-16px_rgba(10,36,99,0.28)] border flex flex-col items-center text-center ${item.highlight
+                  ? "btn-shine bg-gradient-to-br from-[#0284c7] to-[#1d4ed8] border-[#0369a1] text-white"
+                  : "bg-white border-[#dbeafe] text-[#0a2463] hover:border-[#1d4ed8]/30"
                   }`}
               >
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${item.highlight
-                    ? "bg-[#450a0a] text-[#e3a72f]"
-                    : "bg-[#fee2e2] text-[#991b1b] group-hover:bg-[#991b1b] group-hover:text-white"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#e0f2fe] text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white"
                     }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -246,7 +246,7 @@ export default async function HomePage() {
                   {item.title}
                 </div>
                 <div
-                  className={`text-xs mt-0.5 ${item.highlight ? "text-[#450a0a]/80" : "text-[#677089]"
+                  className={`text-xs mt-0.5 ${item.highlight ? "text-[#e0f2fe]" : "text-[#677089]"
                     }`}
                 >
                   {item.sub}
@@ -260,8 +260,8 @@ export default async function HomePage() {
       {/* Section 3: Souvenir Promo Split Card */}
       <section className="max-w-7xl mx-auto px-4 pt-12">
         <Reveal>
-          <div className="card-lift rounded-[22px] bg-white border border-[#e6e3d9] shadow-[0_4px_16px_rgba(69,10,10,0.07)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-4 lg:col-span-3 bg-[#450a0a] flex items-center justify-center p-4">
+          <div className="card-lift rounded-[22px] bg-white border border-[#dbeafe] shadow-[0_4px_16px_rgba(10,36,99,0.07)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-span-4 lg:col-span-3 bg-[#0a2463] flex items-center justify-center p-4">
             <img
               src="/images/promo-skillwear.svg"
               alt={s.promoTitle}
@@ -270,7 +270,7 @@ export default async function HomePage() {
           </div>
           <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-center">
             <span className="eyebrow">{s.promoEyebrow}</span>
-            <h2 className="font-head font-semibold text-xl sm:text-2xl text-[#450a0a] mt-1.5">
+            <h2 className="font-head font-semibold text-xl sm:text-2xl text-[#0a2463] mt-1.5">
               {s.promoTitle}
             </h2>
             <ul className="mt-4 space-y-2">
@@ -279,7 +279,7 @@ export default async function HomePage() {
                   key={i}
                   className="flex items-start gap-2.5 text-sm sm:text-base text-[#1f2433]"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-[#1c9a83] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" />
                   <span>{line}</span>
                 </li>
               ))}
@@ -287,14 +287,14 @@ export default async function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={s.promoOrderUrl}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-5 py-2.5 text-sm transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-5 py-2.5 text-sm transition-colors"
               >
                 ดูรายละเอียดและตารางไซส์
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] font-semibold px-5 py-2.5 text-sm transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-5 py-2.5 text-sm transition-colors"
               >
                 สอบถามฝ่ายของที่ระลึก
               </Link>
@@ -309,13 +309,13 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="eyebrow">อัปเดตล่าสุด</span>
-            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#450a0a] mt-1">
+            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#0a2463] mt-1">
               ข่าวประชาสัมพันธ์
             </h2>
           </div>
           <Link
             href="/news"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             ดูข่าวทั้งหมด
             <ArrowRight className="w-4 h-4" />
@@ -323,7 +323,7 @@ export default async function HomePage() {
         </div>
 
         {!data.dbOnline ? (
-          <div className="rounded-2xl border border-dashed border-[#e3a72f] bg-[#fdf4e1]/60 p-6 text-sm text-[#450a0a]">
+          <div className="rounded-2xl border border-dashed border-[#38bdf8] bg-[#f0f9ff] p-6 text-sm text-[#0a2463]">
             ยังไม่ได้เชื่อมต่อฐานข้อมูล PostgreSQL — รัน{" "}
             <code className="font-mono bg-white px-2 py-0.5 rounded">
               docker compose up -d && npm run db:push && npm run db:seed
@@ -334,10 +334,10 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Featured Dark Card */}
             {featuredNews && (
-              <article className="lg:col-span-7 weave hero-wash rounded-2xl p-6 sm:p-8 text-white flex flex-col justify-between min-h-[360px] shadow-[0_14px_34px_-16px_rgba(69,10,10,0.35)]">
+              <article className="lg:col-span-7 weave hero-wash rounded-2xl p-6 sm:p-8 text-white flex flex-col justify-between min-h-[360px] shadow-[0_14px_34px_-16px_rgba(10,36,99,0.35)]">
                 <div className="relative z-10 space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#e3a72f] text-[#450a0a] px-3 py-0.5 text-xs font-bold">
+                    <span className="rounded-full bg-[#38bdf8] text-[#0a2463] px-3 py-0.5 text-xs font-bold">
                       ข่าวเด่น
                     </span>
                     <span className="rounded-full bg-white/15 px-3 py-0.5 text-xs font-medium">
@@ -347,7 +347,7 @@ export default async function HomePage() {
                   <h3 className="font-head font-semibold text-2xl sm:text-3xl leading-snug">
                     <Link
                       href={`/news/${featuredNews.id}`}
-                      className="hover:text-[#f7d37e] transition-colors"
+                      className="hover:text-[#7dd3fc] transition-colors"
                     >
                       {featuredNews.title}
                     </Link>
@@ -360,7 +360,7 @@ export default async function HomePage() {
                 <div className="relative z-10 pt-6 flex items-center justify-between text-xs sm:text-sm text-white/75 border-t border-white/15 mt-6">
                   <span>{formatThaiDate(featuredNews.publishedAt)}</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-[#e3a72f]" />
+                    <Eye className="w-4 h-4 text-[#38bdf8]" />
                     {featuredNews.views} ครั้ง
                   </span>
                 </div>
@@ -373,19 +373,19 @@ export default async function HomePage() {
                 <Link
                   key={item.id}
                   href={`/news/${item.id}`}
-                  className="group flex gap-3.5 rounded-2xl bg-white border border-[#e6e3d9] p-3 hover:border-[#991b1b]/40 hover:shadow-md transition-all"
+                  className="group flex gap-3.5 rounded-2xl bg-white border border-[#dbeafe] p-3 hover:border-[#1d4ed8]/40 hover:shadow-md transition-all"
                 >
                   <img
                     src={item.coverImage || "/images/news-1.svg"}
                     alt={item.title}
-                    className="w-28 h-20 rounded-xl object-cover shrink-0 bg-[#fee2e2]"
+                    className="w-28 h-20 rounded-xl object-cover shrink-0 bg-[#e0f2fe]"
                   />
                   <div className="min-w-0 flex flex-col justify-between">
                     <div>
-                      <span className="inline-block rounded-full bg-[#fee2e2] text-[#991b1b] px-2.5 py-0.5 text-[11px] font-semibold">
+                      <span className="inline-block rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-2.5 py-0.5 text-[11px] font-semibold">
                         {NEWS_CATEGORY_LABELS[item.category]}
                       </span>
-                      <h4 className="font-head font-semibold text-sm text-[#450a0a] mt-1 line-clamp-2 group-hover:text-[#991b1b]">
+                      <h4 className="font-head font-semibold text-sm text-[#0a2463] mt-1 line-clamp-2 group-hover:text-[#1d4ed8]">
                         {item.title}
                       </h4>
                     </div>
@@ -401,7 +401,7 @@ export default async function HomePage() {
       </section>
 
       {/* Section 5: Important Documents & Highlight Schedule */}
-      <section className="bg-[#f7f5ef] border-y border-[#e6e3d9] py-14">
+      <section className="bg-[#f0f7ff] border-y border-[#dbeafe] py-14">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Documents Card */}
           <div className="lg:col-span-7 weave hero-wash rounded-[22px] p-6 sm:p-8 text-white flex flex-col justify-between">
@@ -410,11 +410,11 @@ export default async function HomePage() {
                 <img
                   src="/images/hotels-cover.svg"
                   alt="เอกสารสำคัญ"
-                  className="w-40 rounded-xl shadow-2xl -rotate-3 border-2 border-[#e3a72f]/40"
+                  className="w-40 rounded-xl shadow-2xl -rotate-3 border-2 border-[#7dd3fc]/40"
                 />
               </div>
               <div className="sm:col-span-8 space-y-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f7d37e]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#bae6fd]">
                   <FileText className="w-4 h-4" />
                   เอกสารสำคัญและสูจิบัตร
                 </span>
@@ -429,7 +429,7 @@ export default async function HomePage() {
                   {primaryDoc ? (
                     <a
                       href={`/api/documents/${primaryDoc.id}/download`}
-                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
+                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#0a2463] font-semibold px-4 py-2 text-sm"
                     >
                       <Download className="w-4 h-4" />
                       ดาวน์โหลด ({primaryDoc.fileType} · {primaryDoc.fileSize})
@@ -437,7 +437,7 @@ export default async function HomePage() {
                   ) : (
                     <Link
                       href="/documents"
-                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
+                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#0a2463] font-semibold px-4 py-2 text-sm"
                     >
                       <Download className="w-4 h-4" />
                       เปิดศูนย์ดาวน์โหลด
@@ -482,7 +482,7 @@ export default async function HomePage() {
                     href="/documents"
                     className="rounded-xl bg-white/10 hover:bg-white/15 p-3 text-xs transition-colors"
                   >
-                    <span className="inline-block rounded bg-[#e3a72f] text-[#450a0a] font-bold px-1.5 py-0.5 text-[10px]">
+                    <span className="inline-block rounded bg-[#38bdf8] text-[#0a2463] font-bold px-1.5 py-0.5 text-[10px]">
                       {doc.fileType}
                     </span>
                     <div className="mt-1.5 font-medium text-white line-clamp-2">
@@ -495,15 +495,15 @@ export default async function HomePage() {
           </div>
 
           {/* Right: Highlight Schedule */}
-          <div className="lg:col-span-5 rounded-[22px] bg-white border border-[#e6e3d9] p-6 flex flex-col justify-between shadow-sm">
+          <div className="lg:col-span-5 rounded-[22px] bg-white border border-[#dbeafe] p-6 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-head font-semibold text-xl text-[#450a0a]">
+                <h2 className="font-head font-semibold text-xl text-[#0a2463]">
                   กิจกรรมไฮไลต์
                 </h2>
                 <Link
                   href="/schedule"
-                  className="text-sm font-semibold text-[#991b1b] hover:text-[#c98d16] inline-flex items-center gap-1"
+                  className="text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7] inline-flex items-center gap-1"
                 >
                   ทั้งหมด <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -512,10 +512,10 @@ export default async function HomePage() {
                 {data.highlights.map((item) => (
                   <div
                     key={item.id}
-                    className="flex gap-3.5 items-start rounded-xl border border-[#e6e3d9] p-3.5 bg-[#f7f5ef]/60"
+                    className="flex gap-3.5 items-start rounded-xl border border-[#dbeafe] p-3.5 bg-[#f0f7ff]/60"
                   >
-                    <div className="shrink-0 w-16 rounded-lg bg-[#450a0a] text-white text-center py-2 px-1">
-                      <div className="text-[11px] text-[#f7d37e] font-semibold">
+                    <div className="shrink-0 w-16 rounded-lg bg-[#0a2463] text-white text-center py-2 px-1">
+                      <div className="text-[11px] text-[#7dd3fc] font-semibold">
                         {item.dayLabel.split("·")[0]}
                       </div>
                       <div className="text-xs font-bold mt-0.5">
@@ -523,7 +523,7 @@ export default async function HomePage() {
                       </div>
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-head font-semibold text-sm text-[#450a0a]">
+                      <h3 className="font-head font-semibold text-sm text-[#0a2463]">
                         {item.title}
                       </h3>
                       <div className="text-xs text-[#677089] mt-1">
@@ -537,7 +537,7 @@ export default async function HomePage() {
 
             <Link
               href="/schedule"
-              className="mt-5 inline-flex items-center justify-center gap-2 w-full rounded-[10px] border-[1.5px] border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] font-semibold py-2.5 text-sm transition-colors"
+              className="mt-5 inline-flex items-center justify-center gap-2 w-full rounded-[10px] border-[1.5px] border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold py-2.5 text-sm transition-colors"
             >
               <Calendar className="w-4 h-4" />
               ดูกำหนดการตลอดทั้ง 5 วัน
@@ -551,13 +551,13 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="eyebrow">การแข่งขันทักษะ</span>
-            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#450a0a] mt-1">
+            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#0a2463] mt-1">
               ประเภทการแข่งขันทักษะ
             </h2>
           </div>
           <Link
             href="/competitions"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             ดูรายการทั้งหมด <ArrowRight className="w-4 h-4" />
           </Link>
@@ -567,7 +567,7 @@ export default async function HomePage() {
           <Reveal delay={0}>
             <Link
               href="/competitions?type=PROFESSIONAL"
-              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#991b1b] to-[#dc2626] text-white p-6 shadow-md"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0a2463] to-[#1d4ed8] text-white p-6 shadow-md"
             >
               <Wrench className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
               <div className="text-3xl font-head font-bold">
@@ -579,7 +579,7 @@ export default async function HomePage() {
               <p className="text-xs text-white/80 mt-1">
                 กลุ่มอุตสาหกรรม บริหารธุรกิจ ไอที คหกรรม
               </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#f7d37e] group-hover:gap-2 transition-all">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#7dd3fc] group-hover:gap-2 transition-all">
                 ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -588,7 +588,7 @@ export default async function HomePage() {
           <Reveal delay={100}>
             <Link
               href="/competitions?type=BASIC"
-              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d5f52] to-[#1c9a83] text-white p-6 shadow-md"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e40af] to-[#0284c7] text-white p-6 shadow-md"
             >
               <Layers className="absolute -right-4 -bottom-4 w-28 h-28 text-white/10 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12" />
               <div className="text-3xl font-head font-bold">
@@ -600,7 +600,7 @@ export default async function HomePage() {
               <p className="text-xs text-white/80 mt-1">
                 สุนทรพจน์ ภาษาอังกฤษ ดนตรีและการขับร้อง
               </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#fdf4e1] group-hover:gap-2 transition-all">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#bae6fd] group-hover:gap-2 transition-all">
                 ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -609,7 +609,7 @@ export default async function HomePage() {
           <Reveal delay={200}>
             <Link
               href="/competitions?type=SHORT_COURSE"
-              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#a8580f] to-[#e3a72f] text-white p-6 shadow-md"
+              className="card-lift block group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0369a1] to-[#0ea5e9] text-white p-6 shadow-md"
             >
               <Sparkles className="absolute -right-4 -bottom-4 w-28 h-28 text-white/15 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12" />
               <div className="text-3xl font-head font-bold">
@@ -621,7 +621,7 @@ export default async function HomePage() {
               <p className="text-xs text-white/90 mt-1">
                 วิชาชีพระยะสั้น หัตถกรรมและบริการสร้างสรรค์
               </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#450a0a] group-hover:gap-2 transition-all">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#e0f2fe] group-hover:gap-2 transition-all">
                 ดูรายการ <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -630,7 +630,7 @@ export default async function HomePage() {
 
         {/* Stat Band */}
         <Reveal delay={120}>
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-white border border-[#e6e3d9] divide-y md:divide-y-0 md:divide-x divide-[#e6e3d9] shadow-sm">
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-white border border-[#dbeafe] divide-y md:divide-y-0 md:divide-x divide-[#dbeafe] shadow-sm">
             {[
               { num: data.competitions.length || 75, label: "รายการแข่งขันในระบบ" },
               { num: data.venues.length || 9, label: "สนามแข่งขันหลัก" },
@@ -638,7 +638,7 @@ export default async function HomePage() {
               { num: data.accommodations.length || 8, label: "ที่พักแนะนำในระบบ" },
             ].map((stat, idx) => (
               <div key={idx} className="p-5 text-center">
-                <div className="font-head font-bold text-2xl sm:text-3xl text-[#450a0a]">
+                <div className="font-head font-bold text-2xl sm:text-3xl text-[#0a2463]">
                   <CountUp target={stat.num} />
                 </div>
                 <div className="text-xs sm:text-sm text-[#677089] mt-0.5">
@@ -656,11 +656,11 @@ export default async function HomePage() {
               <Link
                 key={v.id}
                 href={`/competitions?venue=${v.id}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white border border-[#e6e3d9] hover:border-[#991b1b] hover:-translate-y-0.5 px-4 py-2 text-sm text-[#450a0a] shadow-sm transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-[#dbeafe] hover:border-[#1d4ed8] hover:-translate-y-0.5 px-4 py-2 text-sm text-[#0a2463] shadow-sm transition-all"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#c98d16]" />
+                <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
                 <span>{v.name}</span>
-                <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-2 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-2 py-0.5 text-xs font-bold">
                   {v._count.competitions}
                 </span>
               </Link>
@@ -670,18 +670,18 @@ export default async function HomePage() {
       </section>
 
       {/* Section 7: Accommodation by Area */}
-      <section className="bg-[#fef2f2] border-y border-[#e6e3d9] py-14">
+      <section className="bg-[#f0f9ff] border-y border-[#dbeafe] py-14">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               <span className="eyebrow">ที่พักจังหวัดเชียงใหม่</span>
-              <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#450a0a] mt-1">
+              <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#0a2463] mt-1">
                 ที่พักแยกตามโซนพื้นที่
               </h2>
             </div>
             <Link
               href="/accommodation"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
             >
               ดูรายชื่อที่พักทั้งหมด <ArrowRight className="w-4 h-4" />
             </Link>
@@ -692,10 +692,10 @@ export default async function HomePage() {
               <Reveal key={a.area} delay={idx * 60}>
                 <Link
                   href={`/accommodation?area=${encodeURIComponent(a.area)}`}
-                  className="card-lift block rounded-2xl bg-white border border-[#e6e3d9] hover:border-[#991b1b]/40 p-4 shadow-sm"
+                  className="card-lift block rounded-2xl bg-white border border-[#dbeafe] hover:border-[#1d4ed8]/40 p-4 shadow-sm"
                 >
-                  <div className="flex items-center gap-2 text-[#991b1b] font-head font-semibold">
-                    <MapPin className="w-4 h-4 text-[#e3a72f]" />
+                  <div className="flex items-center gap-2 text-[#1d4ed8] font-head font-semibold">
+                    <MapPin className="w-4 h-4 text-[#0ea5e9]" />
                     <span>{a.area}</span>
                   </div>
                   <div className="mt-2 text-sm text-[#1f2433]">
@@ -716,13 +716,13 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <span className="eyebrow">ประมวลภาพ</span>
-            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#450a0a] mt-1">
+            <h2 className="font-head font-semibold text-2xl sm:text-3xl text-[#0a2463] mt-1">
               ภาพกิจกรรม
             </h2>
           </div>
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             ดูอัลบั้มทั้งหมด <ArrowRight className="w-4 h-4" />
           </Link>

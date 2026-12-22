@@ -19,7 +19,7 @@ export default async function GalleryPage() {
 
       <section className="max-w-7xl mx-auto px-4 py-10">
         {albums.length === 0 ? (
-          <div className="rounded-2xl border border-[#e6e3d9] bg-white p-12 text-center text-[#677089]">
+          <div className="rounded-2xl border border-[#dbeafe] bg-white p-12 text-center text-[#677089]">
             ยังไม่มีอัลบั้มภาพกิจกรรม
           </div>
         ) : (
@@ -28,23 +28,23 @@ export default async function GalleryPage() {
               <Link
                 key={album.id}
                 href={`/gallery/${album.id}`}
-                className="group rounded-2xl bg-white border border-[#e6e3d9] overflow-hidden shadow-sm hover:shadow-md transition-all"
+                className="group rounded-2xl bg-white border border-[#dbeafe] overflow-hidden shadow-sm hover:shadow-md transition-all"
               >
-                <div className="aspect-[16/10] bg-[#fee2e2] relative overflow-hidden">
+                <div className="aspect-[16/10] bg-[#e0f2fe] relative overflow-hidden">
                   <img
                     src={album.coverUrl}
                     alt={album.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-3 right-3 rounded-full bg-[#450a0a]/85 text-white px-3 py-1 text-xs font-semibold">
+                  <span className="absolute top-3 right-3 rounded-full bg-[#0a2463]/85 text-white px-3 py-1 text-xs font-semibold">
                     {album._count.photos} ภาพ
                   </span>
                 </div>
                 <div className="p-5">
-                  <span className="inline-block rounded-full bg-[#fdf4e1] text-[#c98d16] px-2.5 py-0.5 text-xs font-semibold">
+                  <span className="inline-block rounded-full bg-[#e0f2fe] text-[#0369a1] px-2.5 py-0.5 text-xs font-semibold">
                     {album.category}
                   </span>
-                  <h2 className="font-head font-semibold text-lg text-[#450a0a] mt-2 group-hover:text-[#991b1b]">
+                  <h2 className="font-head font-semibold text-lg text-[#0a2463] mt-2 group-hover:text-[#1d4ed8]">
                     {album.title}
                   </h2>
                   <div className="text-xs text-[#677089] mt-2 inline-flex items-center gap-1">

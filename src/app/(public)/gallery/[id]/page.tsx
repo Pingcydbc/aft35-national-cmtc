@@ -41,7 +41,7 @@ export default async function GalleryAlbumPage({
         <div className="pt-4">
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             <ArrowLeft className="w-4 h-4" />
             อัลบั้มทั้งหมด

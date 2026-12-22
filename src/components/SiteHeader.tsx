@@ -55,25 +55,25 @@ export function SiteHeader({
       <div
         role="region"
         aria-label="ประกาศสำคัญ"
-        className="bg-[#450a0a] text-white/90 border-b border-white/10 min-h-[40px] flex items-center"
+        className="bg-[#0a2463] text-white/90 border-b border-white/10 min-h-[40px] flex items-center"
       >
         <div className="max-w-7xl mx-auto px-4 w-full flex items-center gap-3 overflow-hidden py-1.5 text-sm">
-          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#e3a72f] px-3 py-0.5 text-xs font-bold text-[#450a0a]">
+          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#38bdf8] px-3 py-0.5 text-xs font-bold text-[#0a2463]">
             <Megaphone className="w-3.5 h-3.5" />
             {tickerLabel}
           </span>
           <div className="flex-1 overflow-hidden">
             <Link
               href={tickerUrl || "/documents"}
-              className="ticker-track hover:text-[#f7d37e] transition-colors whitespace-nowrap"
+              className="ticker-track hover:text-[#7dd3fc] transition-colors whitespace-nowrap"
             >
               <span className="pr-16 inline-flex items-center gap-2">
                 {tickerText}
-                <ArrowRight className="w-3.5 h-3.5 text-[#e3a72f]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8]" />
               </span>
               <span className="pr-16 inline-flex items-center gap-2" aria-hidden="true">
                 {tickerText}
-                <ArrowRight className="w-3.5 h-3.5 text-[#e3a72f]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8]" />
               </span>
             </Link>
           </div>
@@ -83,8 +83,8 @@ export function SiteHeader({
       {/* Sticky Main Navbar */}
       <nav
         className={`sticky top-0 z-40 w-full transition-all duration-200 backdrop-blur-md border-b ${scrolled
-          ? "bg-white/95 shadow-md border-[#e6e3d9] py-2"
-          : "bg-white/95 border-[#e6e3d9]/70 py-3"
+          ? "bg-white/95 shadow-md border-[#dbeafe] py-2"
+          : "bg-white/95 border-[#dbeafe]/70 py-3"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-4">
@@ -97,7 +97,7 @@ export function SiteHeader({
                 }`}
             />
             <div className="min-w-0">
-              <div className="font-head font-bold text-[#450a0a] text-base sm:text-lg leading-tight truncate group-hover:text-[#991b1b]">
+              <div className="font-head font-bold text-[#0a2463] text-base sm:text-lg leading-tight truncate group-hover:text-[#1d4ed8]">
                 {brandTitle}
               </div>
               <div className="hidden sm:block text-xs text-[#677089] truncate max-w-[240px]">
@@ -130,8 +130,8 @@ export function SiteHeader({
                   setOpenDropdown(openDropdown === "comp" ? null : "comp")
                 }
                 className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${isActive("/competitions") || isActive("/venues")
-                  ? "text-[#450a0a] font-semibold bg-[#fee2e2]/60"
-                  : "text-[#1f2433] hover:text-[#991b1b] hover:bg-[#fef2f2]"
+                  ? "text-[#0a2463] font-semibold bg-[#e0f2fe]/70"
+                  : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#f0f9ff]"
                   }`}
               >
                 การแข่งขัน
@@ -139,7 +139,7 @@ export function SiteHeader({
               </button>
               {openDropdown === "comp" && (
                 <div className="absolute left-0 top-full pt-1 w-52 z-50">
-                  <div className="rounded-xl bg-white shadow-xl border border-[#e6e3d9] py-1.5">
+                  <div className="rounded-xl bg-white shadow-xl border border-[#dbeafe] py-1.5">
                     <DropdownLink href="/competitions">รายการแข่งขัน</DropdownLink>
                     <DropdownLink href="/venues">สนามแข่งขัน</DropdownLink>
                   </div>
@@ -166,8 +166,8 @@ export function SiteHeader({
                   setOpenDropdown(openDropdown === "more" ? null : "more")
                 }
                 className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${isActive("/gallery") || isActive("/info")
-                  ? "text-[#450a0a] font-semibold bg-[#fee2e2]/60"
-                  : "text-[#1f2433] hover:text-[#991b1b] hover:bg-[#fef2f2]"
+                  ? "text-[#0a2463] font-semibold bg-[#e0f2fe]/70"
+                  : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#f0f9ff]"
                   }`}
               >
                 ข้อมูลเพิ่มเติม
@@ -175,7 +175,7 @@ export function SiteHeader({
               </button>
               {openDropdown === "more" && (
                 <div className="absolute right-0 top-full pt-1 w-64 z-50">
-                  <div className="rounded-xl bg-white shadow-xl border border-[#e6e3d9] py-1.5">
+                  <div className="rounded-xl bg-white shadow-xl border border-[#dbeafe] py-1.5">
                     <DropdownLink href="/gallery">ภาพกิจกรรม</DropdownLink>
                     <DropdownLink href="/info/about">เกี่ยวกับการจัดงาน</DropdownLink>
                     <DropdownLink href="/info/souvenir-shirt">
@@ -197,7 +197,7 @@ export function SiteHeader({
 
             <Link
               href="/contact"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm shadow-sm transition-colors"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold px-4 py-2 text-sm shadow-sm transition-colors"
             >
               <Phone className="w-4 h-4" />
               ติดต่อ
@@ -210,7 +210,7 @@ export function SiteHeader({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="เปิด/ปิดเมนู"
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#e6e3d9] text-[#450a0a] hover:bg-[#fef2f2]"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#dbeafe] text-[#0a2463] hover:bg-[#f0f9ff]"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -218,7 +218,7 @@ export function SiteHeader({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[#e6e3d9] bg-white px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
+          <div className="lg:hidden border-t border-[#dbeafe] bg-white px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
             <MobileLink href="/">หน้าแรก</MobileLink>
             <MobileLink href="/news">ข่าวสาร</MobileLink>
             <MobileLink href="/schedule">กำหนดการ</MobileLink>
@@ -240,7 +240,7 @@ export function SiteHeader({
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2 w-full rounded-[10px] bg-[#e3a72f] text-[#450a0a] font-semibold py-2.5"
+                className="flex items-center justify-center gap-2 w-full rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold py-2.5"
               >
                 <Phone className="w-4 h-4" />
                 ติดต่อผู้ประสานงาน
@@ -266,8 +266,8 @@ function NavLink({
     <Link
       href={href}
       className={`relative px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${active
-        ? "text-[#450a0a] font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-[#e3a72f] after:rounded-full"
-        : "text-[#1f2433] hover:text-[#991b1b] hover:bg-[#fef2f2]"
+        ? "text-[#0a2463] font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-[#0284c7] after:rounded-full"
+        : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#f0f9ff]"
         }`}
     >
       {children}
@@ -285,7 +285,7 @@ function DropdownLink({
   return (
     <Link
       href={href}
-      className="block px-4 py-2 text-sm text-[#1f2433] hover:bg-[#fef2f2] hover:text-[#991b1b] transition-colors"
+      className="block px-4 py-2 text-sm text-[#1f2433] hover:bg-[#f0f9ff] hover:text-[#1d4ed8] transition-colors"
     >
       {children}
     </Link>
@@ -302,7 +302,7 @@ function MobileLink({
   return (
     <Link
       href={href}
-      className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1f2433] hover:bg-[#fef2f2] hover:text-[#991b1b]"
+      className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1f2433] hover:bg-[#f0f9ff] hover:text-[#1d4ed8]"
     >
       {children}
     </Link>

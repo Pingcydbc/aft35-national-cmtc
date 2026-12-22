@@ -78,9 +78,9 @@ export function AccommodationClient({
         ].map((st, idx) => (
           <div
             key={idx}
-            className="rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm"
+            className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm"
           >
-            <div className="font-head font-bold text-2xl sm:text-3xl text-[#991b1b]">
+            <div className="font-head font-bold text-2xl sm:text-3xl text-[#1d4ed8]">
               {st.num}
             </div>
             <div className="text-xs sm:text-sm text-[#677089] mt-1">
@@ -91,7 +91,7 @@ export function AccommodationClient({
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] p-4 space-y-4">
+      <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {[
@@ -115,8 +115,8 @@ export function AccommodationClient({
                 type="button"
                 onClick={() => setSelectedType(pill.key)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${selectedType === pill.key
-                  ? "bg-[#450a0a] text-white"
-                  : "bg-white text-[#1f2433] border border-[#e6e3d9]"
+                  ? "bg-[#0a2463] text-white"
+                  : "bg-white text-[#1f2433] border border-[#dbeafe]"
                   }`}
               >
                 {pill.label}
@@ -125,7 +125,7 @@ export function AccommodationClient({
           </div>
           <Link
             href="/info/travel"
-            className="text-xs font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             ข้อมูลการเดินทางมาจังหวัดเชียงใหม่ →
           </Link>
@@ -139,13 +139,13 @@ export function AccommodationClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ค้นหาชื่อที่พักหรือที่อยู่..."
-              className="w-full rounded-[10px] border border-[#e6e3d9] bg-white pl-9 pr-3 py-2 text-sm"
+              className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-9 pr-3 py-2 text-sm"
             />
           </div>
           <select
             value={selectedArea}
             onChange={(e) => setSelectedArea(e.target.value)}
-            className="rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-2 text-sm"
+            className="rounded-[10px] border border-[#dbeafe] bg-white px-3 py-2 text-sm"
           >
             <option value="ALL">ทุกโซนพื้นที่</option>
             {areas.map((a) => (
@@ -157,7 +157,7 @@ export function AccommodationClient({
           <select
             value={maxBudget}
             onChange={(e) => setMaxBudget(e.target.value)}
-            className="rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-2 text-sm"
+            className="rounded-[10px] border border-[#dbeafe] bg-white px-3 py-2 text-sm"
           >
             <option value="ALL">ทุกระดับราคา</option>
             <option value="500">ไม่เกิน 500 บาท</option>
@@ -168,11 +168,11 @@ export function AccommodationClient({
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl bg-white border border-[#e6e3d9] shadow-sm overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[#dbeafe] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#450a0a] text-white font-head">
+              <tr className="bg-[#0a2463] text-white font-head">
                 <th className="py-3.5 px-4 w-12">#</th>
                 <th className="py-3.5 px-4">ชื่อที่พัก</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">โซน / ที่ตั้ง</th>
@@ -181,7 +181,7 @@ export function AccommodationClient({
                 <th className="py-3.5 px-4 text-right">แผนที่</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e6e3d9]">
+            <tbody className="divide-y divide-[#dbeafe]">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-10 text-center text-[#677089]">
@@ -190,13 +190,13 @@ export function AccommodationClient({
                 </tr>
               ) : (
                 filtered.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-[#fef2f2]/60">
+                  <tr key={item.id} className="hover:bg-[#f0f9ff]/60">
                     <td className="py-3.5 px-4 text-[#677089]">{idx + 1}</td>
                     <td className="py-3.5 px-4">
-                      <span className="inline-block rounded-full bg-[#fee2e2] text-[#991b1b] px-2 py-0.5 text-[11px] font-semibold mb-1">
+                      <span className="inline-block rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-2 py-0.5 text-[11px] font-semibold mb-1">
                         {ACCOMMODATION_TYPE_LABELS[item.type]}
                       </span>
-                      <div className="font-semibold text-[#450a0a]">
+                      <div className="font-semibold text-[#0a2463]">
                         {item.name}
                       </div>
                       {item.distanceNote && (
@@ -206,20 +206,20 @@ export function AccommodationClient({
                       )}
                     </td>
                     <td className="py-3.5 px-4 hidden md:table-cell">
-                      <div className="font-medium text-[#450a0a] flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#c98d16]" />
+                      <div className="font-medium text-[#0a2463] flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
                         {item.area}
                       </div>
                       <div className="text-xs text-[#677089]">{item.address}</div>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-[#991b1b] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-semibold text-[#1d4ed8] whitespace-nowrap">
                       {item.minPrice.toLocaleString("th-TH")} -{" "}
                       {item.maxPrice.toLocaleString("th-TH")}
                     </td>
                     <td className="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap">
                       <a
                         href={`tel:${item.phone.replace(/[^0-9]/g, "")}`}
-                        className="inline-flex items-center gap-1 text-[#991b1b] hover:text-[#c98d16] font-medium"
+                        className="inline-flex items-center gap-1 text-[#1d4ed8] hover:text-[#0284c7] font-medium"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         {item.phone}
@@ -230,7 +230,7 @@ export function AccommodationClient({
                         href={item.mapUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#991b1b] hover:text-white px-3 py-1.5 text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white px-3 py-1.5 text-xs font-semibold transition-colors"
                       >
                         แผนที่ <ExternalLink className="w-3.5 h-3.5" />
                       </a>

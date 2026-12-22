@@ -44,7 +44,7 @@ export function SiteFooter({
   }, []);
 
   return (
-    <footer className="mt-auto bg-[#450a0a] text-white/85 relative">
+    <footer className="mt-auto bg-[#0a2463] text-white/85 relative">
       <div className="footer-band" />
 
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -55,20 +55,20 @@ export function SiteFooter({
               <img
                 src={brandLogoUrl || "/images/event-logo.svg"}
                 alt={brandTitle}
-                className="w-12 h-12 rounded-full object-cover border border-[#e3a72f]/40"
+                className="w-12 h-12 rounded-full object-cover border border-[#7dd3fc]/40"
               />
               <div>
                 <div className="font-head font-bold text-lg text-white">
                   {brandTitle}
                 </div>
-                <div className="text-sm text-[#f7d37e]">{hostName}</div>
+                <div className="text-sm text-[#7dd3fc]">{hostName}</div>
               </div>
             </div>
             <p className="text-sm text-white/75 leading-relaxed">
               การประชุมวิชาการองค์การนักวิชาชีพในอนาคตแห่งประเทศไทย (อวท.)
-              ระดับชาติ ครั้งที่ 39 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
+              ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
             </p>
-            <div className="inline-flex items-center gap-2 text-sm text-[#f7d37e]">
+            <div className="inline-flex items-center gap-2 text-sm text-[#7dd3fc]">
               <Calendar className="w-4 h-4" />
               <span>{dateRangeText} · วิทยาลัยเทคนิคเชียงใหม่</span>
             </div>
@@ -91,9 +91,9 @@ export function SiteFooter({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#e3a72f] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#7dd3fc] transition-colors"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#e3a72f]" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#38bdf8]" />
                     {item.label}
                   </Link>
                 </li>
@@ -107,25 +107,25 @@ export function SiteFooter({
               ติดต่อวิทยาลัยเทคนิคเชียงใหม่
             </h3>
             <div className="flex items-start gap-2.5 text-sm text-white/80">
-              <MapPin className="w-4 h-4 text-[#e3a72f] shrink-0 mt-1" />
+              <MapPin className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
               <span>{contactOrg}</span>
             </div>
             <div className="flex items-center gap-2.5 text-sm">
-              <Phone className="w-4 h-4 text-[#e3a72f] shrink-0" />
+              <Phone className="w-4 h-4 text-[#38bdf8] shrink-0" />
               <a
                 href={`tel:${contactPhone.replace(/[^0-9]/g, "")}`}
-                className="text-white/85 hover:text-[#e3a72f] transition-colors"
+                className="text-white/85 hover:text-[#7dd3fc] transition-colors"
               >
                 {contactPhone}
               </a>
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-white/70">
               <span className="inline-flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#e3a72f]" />
+                <Users className="w-4 h-4 text-[#38bdf8]" />
                 วันนี้ <strong className="text-white">{visitorToday}</strong>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <BarChart3 className="w-4 h-4 text-[#e3a72f]" />
+                <BarChart3 className="w-4 h-4 text-[#38bdf8]" />
                 ทั้งหมด{" "}
                 <strong className="text-white">
                   {visitorTotal.toLocaleString("th-TH")}
@@ -140,7 +140,7 @@ export function SiteFooter({
           <p>© 2569 งานศูนย์ดิจิทัลและสื่อสารองค์กร · วิทยาลัยเทคนิคเชียงใหม่</p>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#e3a72f] transition-colors"
+            className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#7dd3fc] transition-colors"
           >
             <Lock className="w-3.5 h-3.5" />
             สำหรับเจ้าหน้าที่ (Admin)
@@ -154,7 +154,7 @@ export function SiteFooter({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="กลับขึ้นด้านบน"
-          className="fixed bottom-16 right-5 z-30 w-11 h-11 rounded-full bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] shadow-lg flex items-center justify-center transition-transform hover:-translate-y-0.5"
+          className="fixed bottom-16 right-5 z-30 w-11 h-11 rounded-full bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#0a2463] shadow-lg flex items-center justify-center transition-transform hover:-translate-y-0.5"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

@@ -17,12 +17,12 @@ export default async function AdminMessagesPage() {
 
   return (
     <div className="space-y-6">
-        <h1 className="font-head font-bold text-2xl text-[#450a0a]">
+        <h1 className="font-head font-bold text-2xl text-[#0a2463]">
           ข้อความติดต่อจากหน้าเว็บ
         </h1>
 
         {messages.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#e6e3d9] p-10 text-center text-[#677089]">
+          <div className="rounded-2xl bg-white border border-[#dbeafe] p-10 text-center text-[#677089]">
             ยังไม่มีข้อความติดต่อเข้ามา
           </div>
         ) : (
@@ -31,17 +31,17 @@ export default async function AdminMessagesPage() {
               <div
                 key={m.id}
                 className={`rounded-2xl bg-white border p-5 shadow-sm space-y-2 ${
-                  m.isRead ? "border-[#e6e3d9]" : "border-[#e3a72f]"
+                  m.isRead ? "border-[#dbeafe]" : "border-[#38bdf8]"
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="font-head font-semibold text-base text-[#450a0a]">
+                      <h2 className="font-head font-semibold text-base text-[#0a2463]">
                         {m.subject}
                       </h2>
                       {!m.isRead && (
-                        <span className="rounded-full bg-[#e3a72f] text-[#450a0a] px-2.5 py-0.5 text-[11px] font-bold">
+                        <span className="rounded-full bg-[#38bdf8] text-[#0a2463] px-2.5 py-0.5 text-[11px] font-bold">
                           ยังไม่อ่าน
                         </span>
                       )}
@@ -57,7 +57,7 @@ export default async function AdminMessagesPage() {
                   </div>
                 </div>
 
-                <p className="text-sm text-[#1f2433] whitespace-pre-line pt-2 border-t border-[#e6e3d9]">
+                <p className="text-sm text-[#1f2433] whitespace-pre-line pt-2 border-t border-[#dbeafe]">
                   {m.message}
                 </p>
 
@@ -70,7 +70,7 @@ export default async function AdminMessagesPage() {
                       <input type="hidden" name="id" value={m.id} />
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#fee2e2] text-[#991b1b] hover:bg-[#991b1b] hover:text-white px-3 py-1.5 text-xs font-semibold"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#e0f2fe] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white px-3 py-1.5 text-xs font-semibold"
                       >
                         <Check className="w-3.5 h-3.5" /> ทำเครื่องหมายว่าอ่านแล้ว
                       </button>

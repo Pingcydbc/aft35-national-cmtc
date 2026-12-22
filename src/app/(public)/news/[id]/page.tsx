@@ -43,29 +43,29 @@ export default async function NewsDetailPage({
       />
 
       <section className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <article className="lg:col-span-8 bg-white rounded-2xl border border-[#e6e3d9] p-6 sm:p-8 shadow-sm">
+        <article className="lg:col-span-8 bg-white rounded-2xl border border-[#dbeafe] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-full bg-[#fee2e2] text-[#991b1b] px-3 py-0.5 text-xs font-semibold">
+            <span className="rounded-full bg-[#e0f2fe] text-[#1d4ed8] px-3 py-0.5 text-xs font-semibold">
               {NEWS_CATEGORY_LABELS[item.category]}
             </span>
             {item.isFeatured && (
-              <span className="rounded-full bg-[#fdf4e1] text-[#c98d16] px-3 py-0.5 text-xs font-semibold">
+              <span className="rounded-full bg-[#e0f2fe] text-[#0369a1] px-3 py-0.5 text-xs font-semibold">
                 ข่าวเด่น
               </span>
             )}
           </div>
 
-          <h2 className="font-head font-bold text-2xl sm:text-3xl text-[#450a0a]">
+          <h2 className="font-head font-bold text-2xl sm:text-3xl text-[#0a2463]">
             {item.title}
           </h2>
 
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#677089] pb-5 border-b border-[#e6e3d9]">
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#677089] pb-5 border-b border-[#dbeafe]">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#c98d16]" />
+              <Calendar className="w-4 h-4 text-[#0284c7]" />
               {formatThaiDate(item.publishedAt)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Eye className="w-4 h-4 text-[#991b1b]" />
+              <Eye className="w-4 h-4 text-[#1d4ed8]" />
               อ่าน {item.views + 1} ครั้ง
             </span>
           </div>
@@ -74,7 +74,7 @@ export default async function NewsDetailPage({
             <img
               src={item.coverImage}
               alt={item.title}
-              className="mt-6 w-full rounded-xl border border-[#e6e3d9] max-h-[380px] object-cover"
+              className="mt-6 w-full rounded-xl border border-[#dbeafe] max-h-[380px] object-cover"
             />
           )}
 
@@ -92,10 +92,10 @@ export default async function NewsDetailPage({
             </div>
           )}
 
-          <div className="mt-8 pt-5 border-t border-[#e6e3d9] flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8 pt-5 border-t border-[#dbeafe] flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/news"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#991b1b] hover:text-[#c98d16]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
             >
               <ArrowLeft className="w-4 h-4" />
               กลับหน้ารวมข่าวสาร
@@ -104,16 +104,16 @@ export default async function NewsDetailPage({
         </article>
 
         <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] p-5">
-            <h3 className="font-head font-semibold text-lg text-[#450a0a] mb-4">
+          <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-5">
+            <h3 className="font-head font-semibold text-lg text-[#0a2463] mb-4">
               ข่าวล่าสุด
             </h3>
             <ul className="space-y-3">
               {recentNews.map((n) => (
-                <li key={n.id} className="border-b border-[#e6e3d9] pb-3 last:border-none last:pb-0">
+                <li key={n.id} className="border-b border-[#dbeafe] pb-3 last:border-none last:pb-0">
                   <Link
                     href={`/news/${n.id}`}
-                    className="font-medium text-sm text-[#450a0a] hover:text-[#991b1b] line-clamp-2"
+                    className="font-medium text-sm text-[#0a2463] hover:text-[#1d4ed8] line-clamp-2"
                   >
                     {n.title}
                   </Link>

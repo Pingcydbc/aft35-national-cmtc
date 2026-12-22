@@ -81,10 +81,10 @@ export function LogoField({
   }
 
   return (
-    <div className="rounded-xl border border-[#e6e3d9] bg-[#fef2f2]/40 p-4 space-y-3">
+    <div className="rounded-xl border border-[#dbeafe] bg-[#f0f9ff]/50 p-4 space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         {/* Live Circular Preview */}
-        <div className="w-20 h-20 rounded-full bg-[#450a0a] border-2 border-[#e3a72f] overflow-hidden shrink-0 flex items-center justify-center shadow">
+        <div className="w-20 h-20 rounded-full bg-[#0a2463] border-2 border-[#38bdf8] overflow-hidden shrink-0 flex items-center justify-center shadow">
           <img
             src={value || DEFAULT_LOGO}
             alt={label}
@@ -94,12 +94,12 @@ export function LogoField({
 
         <div className="flex-1 space-y-2 min-w-0">
           <div>
-            <div className="text-xs font-semibold text-[#450a0a]">{label}</div>
+            <div className="text-xs font-semibold text-[#0a2463]">{label}</div>
             <div className="text-[11px] text-[#677089]">{hint}</div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               เลือกรูปจากเครื่อง (PNG/JPG/SVG)
               <input
@@ -116,7 +116,7 @@ export function LogoField({
                 setValue(DEFAULT_LOGO);
                 setError(null);
               }}
-              className="inline-flex items-center gap-1 rounded-[10px] border border-[#e6e3d9] bg-white hover:bg-gray-50 text-[#450a0a] font-medium px-3 py-1.5 text-xs"
+              className="inline-flex items-center gap-1 rounded-[10px] border border-[#dbeafe] bg-white hover:bg-gray-50 text-[#0a2463] font-medium px-3 py-1.5 text-xs"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               ใช้รูปเริ่มต้น
@@ -134,7 +134,7 @@ export function LogoField({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="/images/event-logo.svg หรือ https://..."
-          className="w-full rounded-[10px] border border-[#e6e3d9] bg-white px-3 py-1.5 text-xs font-mono"
+          className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs font-mono"
         />
       </div>
 

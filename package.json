@@ -11,6 +11,7 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "npx tsx prisma/seed.ts",
+    "db:update-35": "tsx prisma/update-to-35.ts",
     "db:studio": "prisma studio"
   },
   "dependencies": {

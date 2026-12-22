@@ -18,15 +18,15 @@ const sarabun = Sarabun({
 
 export const metadata: Metadata = {
   title: {
-    default: "อวท. ระดับชาติ ครั้งที่ 39 | วิทยาลัยเทคนิคเชียงใหม่",
+    default: "อวท. ระดับชาติ ครั้งที่ 35 | วิทยาลัยเทคนิคเชียงใหม่",
     template: "%s | วิทยาลัยเทคนิคเชียงใหม่",
   },
   description:
-    "เว็บไซต์ประชาสัมพันธ์การประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 39 การแข่งขันทักษะวิชาชีพ ทักษะพื้นฐาน และทักษะระยะสั้น โดย วิทยาลัยเทคนิคเชียงใหม่",
+    "เว็บไซต์ประชาสัมพันธ์การประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35 การแข่งขันทักษะวิชาชีพ ทักษะพื้นฐาน และทักษะระยะสั้น โดย วิทยาลัยเทคนิคเชียงใหม่",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#450a0a",
+  themeColor: "#0a2463",
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-[#1f2433] antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#e3a72f] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#450a0a]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#38bdf8] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0a2463]"
         >
           ข้ามไปยังเนื้อหาหลัก
         </a>

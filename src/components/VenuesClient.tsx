@@ -31,26 +31,26 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
         return (
           <div
             key={venue.id}
-            className="card-lift group rounded-2xl bg-white border border-[#e6e3d9] shadow-sm overflow-hidden flex flex-col"
+            className="card-lift group rounded-2xl bg-white border border-[#dbeafe] shadow-sm overflow-hidden flex flex-col"
           >
-            <div className="aspect-[16/9] bg-[#fee2e2] relative overflow-hidden">
+            <div className="aspect-[16/9] bg-[#e0f2fe] relative overflow-hidden">
               <img
                 src={venue.imageUrl || "/images/venue-tech.svg"}
                 alt={venue.name}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute top-3 right-3 rounded-full bg-[#e3a72f] text-[#450a0a] font-bold px-3 py-1 text-xs shadow">
+              <span className="absolute top-3 right-3 rounded-full bg-[#38bdf8] text-[#0a2463] font-bold px-3 py-1 text-xs shadow">
                 {venue.competitions.length} รายการแข่งขัน
               </span>
             </div>
 
             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <h2 className="font-head font-semibold text-xl text-[#450a0a]">
+                <h2 className="font-head font-semibold text-xl text-[#0a2463]">
                   {venue.name}
                 </h2>
                 <p className="text-xs text-[#677089] flex items-center gap-1 mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#c98d16] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#0284c7] shrink-0" />
                   {venue.address}
                 </p>
                 {venue.description && (
@@ -65,7 +65,7 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
                   href={venue.mapUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white px-3.5 py-2 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white px-3.5 py-2 text-xs font-semibold"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   นำทาง
@@ -73,7 +73,7 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
                 <button
                   type="button"
                   onClick={() => setExpandedId(isOpen ? null : venue.id)}
-                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-3.5 py-2 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] px-3.5 py-2 text-xs font-semibold"
                 >
                   <ListChecks className="w-3.5 h-3.5" />
                   รายการแข่งขัน ({venue.competitions.length})
@@ -85,7 +85,7 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
                 </button>
                 <Link
                   href={`/competitions?venue=${venue.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#fdf4e1] text-[#c98d16] hover:bg-[#e3a72f] hover:text-[#450a0a] px-3.5 py-2 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#e0f2fe] text-[#0369a1] hover:bg-[#38bdf8] hover:text-[#0a2463] px-3.5 py-2 text-xs font-semibold transition-colors"
                 >
                   ตารางแข่งขัน
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -93,7 +93,7 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
               </div>
 
               {isOpen && (
-                <div className="pt-3 border-t border-[#e6e3d9] space-y-2">
+                <div className="pt-3 border-t border-[#dbeafe] space-y-2">
                   {venue.competitions.length === 0 ? (
                     <p className="text-xs text-[#677089]">
                       ยังไม่มีรายการแข่งขันในสนามนี้
@@ -102,9 +102,9 @@ export function VenuesClient({ venues }: { venues: VenueWithCompetitions[] }) {
                     venue.competitions.map((comp) => (
                       <div
                         key={comp.id}
-                        className="rounded-xl bg-[#fef2f2] p-3 text-xs"
+                        className="rounded-xl bg-[#f0f9ff] p-3 text-xs"
                       >
-                        <div className="font-semibold text-[#450a0a]">
+                        <div className="font-semibold text-[#0a2463]">
                           {comp.code} · {comp.title}
                         </div>
                         <div className="text-[#677089] mt-0.5">

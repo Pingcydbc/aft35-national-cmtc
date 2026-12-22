@@ -51,14 +51,14 @@ export default async function DocumentsPage({
 
       <section className="max-w-7xl mx-auto px-4 py-10 space-y-8">
         {/* Filter Bar */}
-        <div className="rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             <Link
               href={query ? `/documents?q=${encodeURIComponent(query)}` : "/documents"}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 !activeCat
-                  ? "bg-[#450a0a] text-white"
-                  : "bg-white text-[#1f2433] border border-[#e6e3d9] hover:border-[#991b1b]"
+                  ? "bg-[#0a2463] text-white"
+                  : "bg-white text-[#1f2433] border border-[#dbeafe] hover:border-[#1d4ed8]"
               }`}
             >
               ทั้งหมด ({totalCount})
@@ -75,8 +75,8 @@ export default async function DocumentsPage({
                 }`}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   activeCat === cat
-                    ? "bg-[#450a0a] text-white"
-                    : "bg-white text-[#1f2433] border border-[#e6e3d9] hover:border-[#991b1b]"
+                    ? "bg-[#0a2463] text-white"
+                    : "bg-white text-[#1f2433] border border-[#dbeafe] hover:border-[#1d4ed8]"
                 }`}
               >
                 {DOCUMENT_CATEGORY_LABELS[cat]} ({counts[cat] || 0})
@@ -95,12 +95,12 @@ export default async function DocumentsPage({
                 name="q"
                 defaultValue={query}
                 placeholder="ค้นหาเอกสาร..."
-                className="w-full rounded-[10px] border border-[#e6e3d9] bg-white pl-9 pr-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-9 pr-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="rounded-[10px] bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold px-4 py-2 text-sm"
+              className="rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-4 py-2 text-sm"
             >
               ค้นหา
             </button>
@@ -109,7 +109,7 @@ export default async function DocumentsPage({
 
         {/* Stacked Document Cards */}
         {docs.length === 0 ? (
-          <div className="rounded-2xl border border-[#e6e3d9] bg-white p-12 text-center text-[#677089]">
+          <div className="rounded-2xl border border-[#dbeafe] bg-white p-12 text-center text-[#677089]">
             ไม่พบเอกสารในหมวดหมู่นี้
           </div>
         ) : (
@@ -117,25 +117,25 @@ export default async function DocumentsPage({
             {docs.map((doc) => (
               <div
                 key={doc.id}
-                className="rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#fee2e2] text-[#991b1b] flex flex-col items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#e0f2fe] text-[#1d4ed8] flex flex-col items-center justify-center shrink-0">
                     <FileText className="w-5 h-5" />
                     <span className="text-[10px] font-bold">{doc.fileType}</span>
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="rounded-full bg-[#fef2f2] text-[#991b1b] px-2.5 py-0.5 text-xs font-semibold">
+                      <span className="rounded-full bg-[#f0f9ff] text-[#1d4ed8] px-2.5 py-0.5 text-xs font-semibold">
                         {DOCUMENT_CATEGORY_LABELS[doc.category]}
                       </span>
                       {doc.isFeatured && (
-                        <span className="rounded-full bg-[#fdf4e1] text-[#c98d16] px-2.5 py-0.5 text-xs font-semibold">
+                        <span className="rounded-full bg-[#e0f2fe] text-[#0369a1] px-2.5 py-0.5 text-xs font-semibold">
                           แนะนำ
                         </span>
                       )}
                     </div>
-                    <h2 className="font-head font-semibold text-lg text-[#450a0a]">
+                    <h2 className="font-head font-semibold text-lg text-[#0a2463]">
                       {doc.title}
                     </h2>
                     <p className="text-sm text-[#677089] mt-0.5">
@@ -155,7 +155,7 @@ export default async function DocumentsPage({
                       href={doc.fileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-4 py-2 text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] px-4 py-2 text-xs font-semibold"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       เปิดดู
@@ -163,7 +163,7 @@ export default async function DocumentsPage({
                   ) : (
                     <Link
                       href={doc.fileUrl}
-                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-4 py-2 text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] px-4 py-2 text-xs font-semibold"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       เปิดดู
@@ -171,7 +171,7 @@ export default async function DocumentsPage({
                   )}
                   <a
                     href={`/api/documents/${doc.id}/download`}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] px-4 py-2 text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white px-4 py-2 text-xs font-semibold"
                   >
                     <Download className="w-3.5 h-3.5" />
                     ดาวน์โหลด

@@ -52,7 +52,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-8">
         <div>
-          <h1 className="font-head font-bold text-2xl text-[#450a0a]">
+          <h1 className="font-head font-bold text-2xl text-[#0a2463]">
             ภาพรวมระบบจัดการเว็บไซต์
           </h1>
           <p className="text-sm text-[#677089]">
@@ -67,15 +67,15 @@ export default async function AdminDashboardPage() {
               <Link
                 key={c.href}
                 href={c.href}
-                className="rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm hover:border-[#991b1b] transition-colors flex items-center justify-between"
+                className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm hover:border-[#1d4ed8] transition-colors flex items-center justify-between"
               >
                 <div>
                   <div className="text-xs text-[#677089]">{c.label}</div>
-                  <div className="font-head font-bold text-2xl text-[#450a0a] mt-1">
+                  <div className="font-head font-bold text-2xl text-[#0a2463] mt-1">
                     {c.count}
                   </div>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#fee2e2] text-[#991b1b] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#e0f2fe] text-[#1d4ed8] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
               </Link>
@@ -83,14 +83,14 @@ export default async function AdminDashboardPage() {
           })}
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#e6e3d9] p-6 shadow-sm">
+        <div className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-head font-semibold text-lg text-[#450a0a]">
+            <h2 className="font-head font-semibold text-lg text-[#0a2463]">
               ข้อความติดต่อล่าสุด
             </h2>
             <Link
               href="/admin/messages"
-              className="text-xs font-semibold text-[#991b1b] hover:text-[#c98d16]"
+              className="text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
             >
               ดูทั้งหมด →
             </Link>
@@ -98,17 +98,17 @@ export default async function AdminDashboardPage() {
           {recentMessages.length === 0 ? (
             <p className="text-sm text-[#677089]">ยังไม่มีข้อความติดต่อ</p>
           ) : (
-            <div className="divide-y divide-[#e6e3d9]">
+            <div className="divide-y divide-[#dbeafe]">
               {recentMessages.map((m) => (
                 <div
                   key={m.id}
                   className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
                 >
                   <div>
-                    <div className="font-semibold text-[#450a0a]">
+                    <div className="font-semibold text-[#0a2463]">
                       {m.subject}{" "}
                       {!m.isRead && (
-                        <span className="ml-1 rounded-full bg-[#e3a72f] text-[#450a0a] px-2 py-0.5 text-[10px] font-bold">
+                        <span className="ml-1 rounded-full bg-[#38bdf8] text-[#0a2463] px-2 py-0.5 text-[10px] font-bold">
                           ใหม่
                         </span>
                       )}

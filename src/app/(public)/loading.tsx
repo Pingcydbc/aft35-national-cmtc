@@ -2,11 +2,11 @@ export default function PublicLoading() {
   return (
     <div className="min-h-[60vh]">
       {/* Top progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-[#fee2e2] overflow-hidden pointer-events-none">
-        <div className="h-full w-1/3 bg-[#e3a72f] animate-pulse rounded-r-full" />
+      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-[#e0f2fe] overflow-hidden pointer-events-none">
+        <div className="h-full w-1/3 bg-[#38bdf8] animate-pulse rounded-r-full" />
       </div>
 
-      {/* Matching crimson hero placeholder so page never flashes blank white */}
+      {/* Matching blue-sky hero placeholder so page never flashes blank white */}
       <section className="weave hero-wash py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-4 space-y-3">
           <div className="h-4 w-40 rounded bg-white/15 animate-pulse" />
@@ -20,11 +20,11 @@ export default function PublicLoading() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-36 rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] animate-pulse"
+              className="h-36 rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] animate-pulse"
             />
           ))}
         </div>
-        <div className="h-48 rounded-2xl bg-[#fef2f2]/60 border border-[#e6e3d9] animate-pulse" />
+        <div className="h-48 rounded-2xl bg-[#f0f9ff]/60 border border-[#dbeafe] animate-pulse" />
       </section>
     </div>
   );

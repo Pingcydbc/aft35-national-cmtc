@@ -38,16 +38,16 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen weave hero-wash flex items-center justify-center p-4">
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[#e6e3d9] p-6 sm:p-8 space-y-6">
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[#dbeafe] p-6 sm:p-8 space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#450a0a] text-[#e3a72f] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-[#0a2463] text-[#38bdf8] flex items-center justify-center mx-auto">
             <Lock className="w-6 h-6" />
           </div>
-          <h1 className="font-head font-bold text-2xl text-[#450a0a]">
+          <h1 className="font-head font-bold text-2xl text-[#0a2463]">
             ระบบจัดการหลังบ้าน (Admin)
           </h1>
           <p className="text-xs text-[#677089]">
-            อวท. ระดับชาติ ครั้งที่ 39 · วิทยาลัยเทคนิคเชียงใหม่
+            อวท. ระดับชาติ ครั้งที่ 35 · วิทยาลัยเทคนิคเชียงใหม่
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#450a0a] mb-1">
+            <label className="block text-xs font-semibold text-[#0a2463] mb-1">
               อีเมลเจ้าหน้าที่
             </label>
             <input
@@ -67,11 +67,11 @@ export default function AdminLoginPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
+              className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#450a0a] mb-1">
+            <label className="block text-xs font-semibold text-[#0a2463] mb-1">
               รหัสผ่าน
             </label>
             <input
@@ -80,21 +80,21 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="กรอกรหัสผ่าน..."
-              className="w-full rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
+              className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] disabled:opacity-60 text-[#450a0a] font-semibold py-2.5 text-sm"
+            className="w-full rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] disabled:opacity-60 text-white font-semibold py-2.5 text-sm"
           >
             {loading ? "กำลังตรวจสอบ..." : "เข้าสู่ระบบ"}
           </button>
         </form>
 
-        <div className="rounded-xl bg-[#fef2f2] border border-[#e6e3d9] p-3 text-xs text-[#677089]">
-          <div className="font-semibold text-[#450a0a]">บัญชีทดสอบ (จาก Seed):</div>
+        <div className="rounded-xl bg-[#f0f9ff] border border-[#dbeafe] p-3 text-xs text-[#677089]">
+          <div className="font-semibold text-[#0a2463]">บัญชีทดสอบ (จาก Seed):</div>
           <div>Email: admin@aft39-national.local</div>
           <div>Password: Admin@1234</div>
         </div>
@@ -102,7 +102,7 @@ export default function AdminLoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#991b1b] hover:text-[#c98d16]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             กลับหน้าเว็บไซต์หลัก

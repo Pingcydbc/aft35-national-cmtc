@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --indigo: #991b1b;
-  --indigo-700: #7f1d1d;
-  --indigo-900: #450a0a;
-  --indigo-100: #fee2e2;
-  --indigo-50: #fef2f2;
-  --gold: #e3a72f;
-  --gold-600: #c98d16;
-  --gold-100: #fdf4e1;
-  --paper: #fdf8f6;
-  --line: #ebdada;
+  --indigo: #1d4ed8;
+  --indigo-700: #153e90;
+  --indigo-900: #0a2463;
+  --indigo-100: #e0f2fe;
+  --indigo-50: #f0f9ff;
+  --gold: #38bdf8;
+  --gold-600: #0284c7;
+  --gold-100: #e0f2fe;
+  --paper: #f8fbff;
+  --line: #bae6fd;
   --ink: #1f2433;
-  --muted: #6b5e5e;
-  --shadow: 0 14px 34px -16px rgba(69, 10, 10, 0.34);
-  --shadow-sm: 0 4px 16px rgba(69, 10, 10, 0.08);
+  --muted: #5b6b82;
+  --shadow: 0 14px 34px -16px rgba(10, 36, 99, 0.34);
+  --shadow-sm: 0 4px 16px rgba(10, 36, 99, 0.08);
 }
 
 html {
@@ -48,7 +48,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Crimson Red & Gold diagonal weave pattern */
+/* Royal Blue & Sky Blue diagonal weave pattern */
 .weave {
   position: relative;
   overflow: hidden;
@@ -62,15 +62,15 @@ textarea:focus-visible {
   opacity: 0.14;
   background-image: repeating-linear-gradient(
       45deg,
-      rgba(227, 167, 47, 0.45) 0,
-      rgba(227, 167, 47, 0.45) 1px,
+      rgba(125, 211, 252, 0.45) 0,
+      rgba(125, 211, 252, 0.45) 1px,
       transparent 1px,
       transparent 18px
     ),
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.3) 0,
-      rgba(255, 255, 255, 0.3) 1px,
+      rgba(255, 255, 255, 0.32) 0,
+      rgba(255, 255, 255, 0.32) 1px,
       transparent 1px,
       transparent 18px
     );
@@ -79,15 +79,15 @@ textarea:focus-visible {
 .hero-wash {
   background: radial-gradient(
       circle at 80% 35%,
-      rgba(227, 167, 47, 0.18),
+      rgba(56, 189, 248, 0.24),
       transparent 52%
     ),
     radial-gradient(
       circle at 18% 80%,
-      rgba(220, 38, 38, 0.36),
+      rgba(14, 165, 233, 0.34),
       transparent 55%
     ),
-    linear-gradient(135deg, #450a0a 0%, #7f1d1d 58%, #991b1b 100%);
+    linear-gradient(135deg, #0a2463 0%, #153e90 55%, #0284c7 100%);
 }
 
 /* Top announcement marquee */
@@ -310,20 +310,20 @@ textarea:focus-visible {
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 34px -16px rgba(69, 10, 10, 0.26);
+  box-shadow: 0 18px 34px -16px rgba(10, 36, 99, 0.26);
 }
 
-/* Footer geometric crimson-gold woven band */
+/* Footer geometric blue-sky-white woven band */
 .footer-band {
   height: 12px;
   background-image: repeating-linear-gradient(
     90deg,
-    #e3a72f 0 18px,
-    #450a0a 18px 24px,
+    #38bdf8 0 18px,
+    #0a2463 18px 24px,
     #ffffff 24px 28px,
-    #991b1b 28px 42px,
-    #e3a72f 42px 54px,
-    #450a0a 54px 60px
+    #1d4ed8 28px 42px,
+    #7dd3fc 42px 54px,
+    #0a2463 54px 60px
   );
 }
 

@@ -18,10 +18,10 @@ export interface ScheduleItemDto {
 }
 
 const CAT_BADGE_CLASS: Record<keyof typeof SCHEDULE_CATEGORY_LABELS, string> = {
-  CEREMONY: "bg-[#450a0a] text-[#f7d37e]",
-  COMPETITION: "bg-[#fee2e2] text-[#991b1b]",
-  MEETING: "bg-[#fdf4e1] text-[#c98d16]",
-  ACTIVITY: "bg-[#0d5f52]/10 text-[#0d5f52]",
+  CEREMONY: "bg-[#0a2463] text-[#7dd3fc]",
+  COMPETITION: "bg-[#e0f2fe] text-[#1d4ed8]",
+  MEETING: "bg-[#dbeafe] text-[#0369a1]",
+  ACTIVITY: "bg-[#0ea5e9]/15 text-[#0369a1]",
   OTHER: "bg-gray-100 text-gray-700",
 };
 
@@ -46,7 +46,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
   return (
     <div className="space-y-8">
       {/* Legend + Print */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#fef2f2] border border-[#e6e3d9] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#f0f9ff] border border-[#dbeafe] p-4">
         <div className="flex flex-wrap items-center gap-2">
           {(
             Object.keys(SCHEDULE_CATEGORY_LABELS) as Array<
@@ -64,7 +64,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] font-semibold px-4 py-2 text-sm"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-4 py-2 text-sm"
         >
           <Printer className="w-4 h-4" />
           พิมพ์กำหนดการ
@@ -80,13 +80,13 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
             onClick={() => setActiveDay(d.dayIndex)}
             className={`rounded-xl p-3 text-left border transition-all ${
               activeDay === d.dayIndex
-                ? "bg-[#450a0a] text-white border-[#450a0a] shadow-md"
-                : "bg-white text-[#450a0a] border-[#e6e3d9] hover:border-[#991b1b]/40"
+                ? "bg-[#0a2463] text-white border-[#0a2463] shadow-md"
+                : "bg-white text-[#0a2463] border-[#dbeafe] hover:border-[#1d4ed8]/40"
             }`}
           >
             <div
               className={`text-xs font-semibold ${
-                activeDay === d.dayIndex ? "text-[#f7d37e]" : "text-[#c98d16]"
+                activeDay === d.dayIndex ? "text-[#7dd3fc]" : "text-[#0284c7]"
               }`}
             >
               {d.dayLabel}
@@ -98,7 +98,7 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
 
       {/* Timeline */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[#e6e3d9] bg-white p-10 text-center text-[#677089]">
+        <div className="rounded-2xl border border-[#dbeafe] bg-white p-10 text-center text-[#677089]">
           ยังไม่มีข้อมูลกำหนดการในระบบ
         </div>
       ) : (
@@ -107,12 +107,12 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
             <div
               key={item.id}
               style={{ animationDelay: `${idx * 60}ms` }}
-              className="animate-fade-up card-lift rounded-2xl bg-white border border-[#e6e3d9] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="animate-fade-up card-lift rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#991b1b]">
-                    <Clock className="w-4 h-4 text-[#c98d16]" />
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1d4ed8]">
+                    <Clock className="w-4 h-4 text-[#0284c7]" />
                     {item.timeRange}
                   </span>
                   <span
@@ -123,22 +123,22 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
                     {SCHEDULE_CATEGORY_LABELS[item.category]}
                   </span>
                   {item.isHighlight && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#fdf4e1] text-[#c98d16] px-2.5 py-0.5 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e0f2fe] text-[#0369a1] px-2.5 py-0.5 text-xs font-semibold">
                       <Star className="w-3 h-3 fill-current" /> ไฮไลต์
                     </span>
                   )}
                 </div>
-                <h3 className="font-head font-semibold text-lg text-[#450a0a]">
+                <h3 className="font-head font-semibold text-lg text-[#0a2463]">
                   {item.title}
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#677089]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#c98d16]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
                     {item.venueName}
                   </span>
                   {item.room && (
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#991b1b]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       {item.room}
                     </span>
                   )}
