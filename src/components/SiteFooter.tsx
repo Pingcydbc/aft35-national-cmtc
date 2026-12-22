@@ -44,7 +44,7 @@ export function SiteFooter({
   }, []);
 
   return (
-    <footer className="mt-auto bg-[#0a2463] text-white/85 relative">
+    <footer className="mt-auto bg-gradient-to-b from-[#05163f] to-[#030c26] text-white/85 relative">
       <div className="footer-band" />
 
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -154,7 +154,7 @@ export function SiteFooter({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="กลับขึ้นด้านบน"
-          className="fixed bottom-16 right-5 z-30 w-11 h-11 rounded-full bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#0a2463] shadow-lg flex items-center justify-center transition-transform hover:-translate-y-0.5"
+          className="fixed bottom-16 right-5 z-30 w-11 h-11 rounded-full bg-gradient-to-br from-[#38bdf8] to-[#0ea5e9] hover:from-[#7dd3fc] hover:to-[#38bdf8] text-[#041234] shadow-[0_8px_20px_-4px_rgba(14,165,233,0.6)] flex items-center justify-center transition-transform hover:-translate-y-0.5"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

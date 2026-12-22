@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
-  <rect width="800" height="450" fill="#153e90"/>
-  <rect x="60" y="70" width="680" height="310" rx="22" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
-  <text x="400" y="210" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="30" font-weight="700">วิทยาลัยเทคนิคเชียงใหม่</text>
+  <defs>
+    <linearGradient id="ov" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041234"/>
+      <stop offset="55%" stop-color="#153e90"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ov)"/>
+  <circle cx="670" cy="90" r="150" fill="#22d3ee" opacity="0.18"/>
+  <rect x="60" y="70" width="680" height="310" rx="22" fill="rgba(255,255,255,0.09)" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="400" y="210" text-anchor="middle" fill="#a5f3fc" font-family="sans-serif" font-size="30" font-weight="700">วิทยาลัยเทคนิคเชียงใหม่</text>
   <text x="400" y="255" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20">เจ้าภาพการประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35</text>
 </svg>

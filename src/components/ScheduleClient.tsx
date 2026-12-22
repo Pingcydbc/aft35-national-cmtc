@@ -18,10 +18,10 @@ export interface ScheduleItemDto {
 }
 
 const CAT_BADGE_CLASS: Record<keyof typeof SCHEDULE_CATEGORY_LABELS, string> = {
-  CEREMONY: "bg-[#0a2463] text-[#7dd3fc]",
-  COMPETITION: "bg-[#e0f2fe] text-[#1d4ed8]",
+  CEREMONY: "bg-gradient-to-r from-[#05163f] to-[#154cc2] text-[#a5f3fc]",
+  COMPETITION: "bg-[#e0f2fe] text-[#0f3896]",
   MEETING: "bg-[#dbeafe] text-[#0369a1]",
-  ACTIVITY: "bg-[#0ea5e9]/15 text-[#0369a1]",
+  ACTIVITY: "bg-[#cffafe] text-[#0e7490]",
   OTHER: "bg-gray-100 text-gray-700",
 };
 
@@ -80,8 +80,8 @@ export function ScheduleClient({ items }: { items: ScheduleItemDto[] }) {
             onClick={() => setActiveDay(d.dayIndex)}
             className={`rounded-xl p-3 text-left border transition-all ${
               activeDay === d.dayIndex
-                ? "bg-[#0a2463] text-white border-[#0a2463] shadow-md"
-                : "bg-white text-[#0a2463] border-[#dbeafe] hover:border-[#1d4ed8]/40"
+                ? "bg-gradient-to-br from-[#05163f] via-[#154cc2] to-[#0284c7] text-white border-[#38bdf8]/50 shadow-[0_12px_24px_-12px_rgba(14,165,233,0.5)]"
+                : "bg-white text-[#05163f] border-[#dbeafe] hover:border-[#38bdf8] hover:bg-[#f5faff]"
             }`}
           >
             <div

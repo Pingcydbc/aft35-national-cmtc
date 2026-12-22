@@ -78,9 +78,9 @@ export function AccommodationClient({
         ].map((st, idx) => (
           <div
             key={idx}
-            className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm"
+            className="rounded-2xl bg-gradient-to-b from-white to-[#f5faff] border border-[#dbeafe] p-5 shadow-sm"
           >
-            <div className="font-head font-bold text-2xl sm:text-3xl text-[#1d4ed8]">
+            <div className="font-head font-bold text-2xl sm:text-3xl bg-gradient-to-r from-[#05163f] via-[#1d4ed8] to-[#0284c7] bg-clip-text text-transparent">
               {st.num}
             </div>
             <div className="text-xs sm:text-sm text-[#677089] mt-1">
@@ -115,8 +115,8 @@ export function AccommodationClient({
                 type="button"
                 onClick={() => setSelectedType(pill.key)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${selectedType === pill.key
-                  ? "bg-[#0a2463] text-white"
-                  : "bg-white text-[#1f2433] border border-[#dbeafe]"
+                  ? "bg-gradient-to-r from-[#05163f] to-[#154cc2] text-white shadow-sm"
+                  : "bg-white text-[#1f2433] border border-[#dbeafe] hover:border-[#38bdf8]"
                   }`}
               >
                 {pill.label}
@@ -172,7 +172,7 @@ export function AccommodationClient({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#0a2463] text-white font-head">
+              <tr className="bg-gradient-to-r from-[#041234] via-[#0f3896] to-[#0284c7] text-white font-head">
                 <th className="py-3.5 px-4 w-12">#</th>
                 <th className="py-3.5 px-4">ชื่อที่พัก</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">โซน / ที่ตั้ง</th>

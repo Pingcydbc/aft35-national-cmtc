@@ -1,11 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
-  <rect width="400" height="520" rx="20" fill="#0a2463"/>
-  <circle cx="200" cy="210" r="150" fill="#1d4ed8" opacity="0.65"/>
-  <path d="M135 120 L165 100 L235 100 L265 120 L305 165 L270 200 L255 185 L255 340 L145 340 L145 185 L130 200 L95 165 Z" fill="#153e90" stroke="#7dd3fc" stroke-width="4"/>
-  <path d="M168 100 Q200 132 232 100" stroke="#7dd3fc" stroke-width="5" fill="none"/>
-  <circle cx="230" cy="195" r="22" fill="#7dd3fc" opacity="0.95"/>
-  <text x="230" y="200" text-anchor="middle" fill="#0a2463" font-family="sans-serif" font-size="14" font-weight="800">35</text>
-  <rect x="40" y="380" width="320" height="92" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(125,211,252,0.45)"/>
-  <text x="200" y="418" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="700">เสื้อโปโลอัตลักษณ์ &amp; เข็มที่ระลึก</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#041234"/>
+      <stop offset="55%" stop-color="#0f3896"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0a2463"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="520" rx="20" fill="url(#bg)"/>
+  <circle cx="200" cy="210" r="155" fill="#38bdf8" opacity="0.16"/>
+  <circle cx="200" cy="210" r="115" fill="#0ea5e9" opacity="0.18"/>
+  <path d="M135 120 L165 100 L235 100 L265 120 L305 165 L270 200 L255 185 L255 340 L145 340 L145 185 L130 200 L95 165 Z" fill="url(#shirt)" stroke="url(#cyan)" stroke-width="4"/>
+  <path d="M168 100 Q200 132 232 100" stroke="url(#cyan)" stroke-width="5" fill="none"/>
+  <circle cx="230" cy="195" r="22" fill="url(#cyan)"/>
+  <text x="230" y="200" text-anchor="middle" fill="#041234" font-family="sans-serif" font-size="14" font-weight="800">35</text>
+  <rect x="40" y="380" width="320" height="92" rx="14" fill="rgba(255,255,255,0.1)" stroke="rgba(165,243,252,0.45)"/>
+  <text x="200" y="418" text-anchor="middle" fill="#a5f3fc" font-family="sans-serif" font-size="18" font-weight="700">เสื้อโปโลอัตลักษณ์ &amp; เข็มที่ระลึก</text>
   <text x="200" y="446" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14">อวท. ระดับชาติ ครั้งที่ 35</text>
 </svg>

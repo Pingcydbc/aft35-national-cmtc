@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
-  <rect width="600" height="360" fill="#1e40af"/>
-  <text x="300" y="170" text-anchor="middle" fill="#bae6fd" font-family="sans-serif" font-size="24" font-weight="700">สถานศึกษาเครือข่ายเชียงใหม่</text>
+  <defs>
+    <linearGradient id="vs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#vs)"/>
+  <circle cx="130" cy="80" r="95" fill="#38bdf8" opacity="0.2"/>
+  <text x="300" y="170" text-anchor="middle" fill="#a5f3fc" font-family="sans-serif" font-size="24" font-weight="700">สถานศึกษาเครือข่ายเชียงใหม่</text>
   <text x="300" y="210" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16">สนามแข่งขันทักษะพื้นฐานภาษาไทย-ดนตรี</text>
 </svg>

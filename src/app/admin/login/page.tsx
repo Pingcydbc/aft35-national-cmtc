@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen weave hero-wash flex items-center justify-center p-4">
       <div className="relative z-10 w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[#dbeafe] p-6 sm:p-8 space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#0a2463] text-[#38bdf8] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#05163f] via-[#154cc2] to-[#0ea5e9] text-[#a5f3fc] flex items-center justify-center mx-auto shadow-md shadow-sky-500/25">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="font-head font-bold text-2xl text-[#0a2463]">
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] disabled:opacity-60 text-white font-semibold py-2.5 text-sm"
+            className="btn-shine w-full rounded-[10px] bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#0284c7] hover:from-[#071e52] hover:to-[#0369a1] disabled:opacity-60 text-white font-semibold py-2.5 text-sm shadow-md shadow-sky-900/20"
           >
             {loading ? "กำลังตรวจสอบ..." : "เข้าสู่ระบบ"}
           </button>

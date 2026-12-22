@@ -167,13 +167,13 @@ export function CompetitionsClient({
             onClick={() => setSelectedType(tile.key)}
             className={`rounded-2xl p-5 text-left border transition-all ${
               selectedType === tile.key
-                ? "bg-[#0a2463] text-white border-[#0a2463] shadow-lg"
-                : "bg-white text-[#0a2463] border-[#dbeafe] hover:border-[#1d4ed8]/40"
+                ? "bg-gradient-to-br from-[#05163f] via-[#154cc2] to-[#0284c7] text-white border-[#38bdf8]/50 shadow-[0_14px_30px_-14px_rgba(14,165,233,0.5)]"
+                : "bg-white text-[#05163f] border-[#dbeafe] hover:border-[#38bdf8] hover:bg-[#f5faff]"
             }`}
           >
             <div
               className={`font-head font-bold text-3xl ${
-                selectedType === tile.key ? "text-[#38bdf8]" : "text-[#1d4ed8]"
+                selectedType === tile.key ? "text-[#67e8f9]" : "text-[#1d4ed8]"
               }`}
             >
               <CountUp target={tile.count} duration={700} />
@@ -200,7 +200,7 @@ export function CompetitionsClient({
                 </div>
                 <div className="h-2.5 rounded-full bg-[#e0f2fe] overflow-hidden">
                   <div
-                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#1d4ed8] to-[#38bdf8]"
+                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#22d3ee]"
                     style={{ width: `${v.pct}%` }}
                   />
                 </div>
@@ -224,7 +224,7 @@ export function CompetitionsClient({
                 </div>
                 <div className="h-2.5 rounded-full bg-[#e0f2fe] overflow-hidden">
                   <div
-                    className="animate-bar-grow h-full rounded-full bg-[#0ea5e9]"
+                    className="animate-bar-grow h-full rounded-full bg-gradient-to-r from-[#0284c7] to-[#22d3ee]"
                     style={{ width: `${d.pct}%` }}
                   />
                 </div>
@@ -298,7 +298,7 @@ export function CompetitionsClient({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#0a2463] text-white font-head">
+              <tr className="bg-gradient-to-r from-[#041234] via-[#0f3896] to-[#0284c7] text-white font-head">
                 <th className="py-3.5 px-4">รายการแข่งขัน</th>
                 <th className="py-3.5 px-4">ประเภท</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">ระดับ</th>
@@ -388,7 +388,7 @@ export function CompetitionsClient({
             className="animate-scale-in w-full max-w-2xl rounded-2xl bg-white border border-[#dbeafe] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#0a2463] text-white px-6 py-4 flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#041234] via-[#0f3896] to-[#0284c7] text-white px-6 py-4 flex items-start justify-between gap-4">
               <div>
                 <div className="text-xs text-[#7dd3fc] font-semibold">
                   {detailItem.code} · {COMPETITION_TYPE_LABELS[detailItem.type]} ·{" "}

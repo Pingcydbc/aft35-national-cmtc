@@ -55,25 +55,25 @@ export function SiteHeader({
       <div
         role="region"
         aria-label="ประกาศสำคัญ"
-        className="bg-[#0a2463] text-white/90 border-b border-white/10 min-h-[40px] flex items-center"
+        className="bg-gradient-to-r from-[#041234] via-[#092363] to-[#041234] text-white/90 border-b border-white/10 min-h-[40px] flex items-center"
       >
         <div className="max-w-7xl mx-auto px-4 w-full flex items-center gap-3 overflow-hidden py-1.5 text-sm">
-          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#38bdf8] px-3 py-0.5 text-xs font-bold text-[#0a2463]">
+          <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#67e8f9] px-3 py-0.5 text-xs font-bold text-[#041234] shadow-sm">
             <Megaphone className="w-3.5 h-3.5" />
             {tickerLabel}
           </span>
           <div className="flex-1 overflow-hidden">
             <Link
               href={tickerUrl || "/documents"}
-              className="ticker-track hover:text-[#7dd3fc] transition-colors whitespace-nowrap"
+              className="ticker-track hover:text-[#a5f3fc] transition-colors whitespace-nowrap"
             >
               <span className="pr-16 inline-flex items-center gap-2">
                 {tickerText}
-                <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#22d3ee]" />
               </span>
               <span className="pr-16 inline-flex items-center gap-2" aria-hidden="true">
                 {tickerText}
-                <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#22d3ee]" />
               </span>
             </Link>
           </div>
@@ -197,7 +197,7 @@ export function SiteHeader({
 
             <Link
               href="/contact"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold px-4 py-2 text-sm shadow-sm transition-colors"
+              className="btn-shine ml-2 inline-flex items-center gap-1.5 rounded-[10px] bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#0284c7] hover:from-[#071e52] hover:to-[#0369a1] text-white font-semibold px-4 py-2 text-sm shadow-sm shadow-sky-900/20 transition-all"
             >
               <Phone className="w-4 h-4" />
               ติดต่อ
@@ -240,7 +240,7 @@ export function SiteHeader({
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2 w-full rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold py-2.5"
+                className="flex items-center justify-center gap-2 w-full rounded-[10px] bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#0284c7] text-white font-semibold py-2.5"
               >
                 <Phone className="w-4 h-4" />
                 ติดต่อผู้ประสานงาน
@@ -266,7 +266,7 @@ function NavLink({
     <Link
       href={href}
       className={`relative px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${active
-        ? "text-[#0a2463] font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-[#0284c7] after:rounded-full"
+        ? "text-[#05163f] font-semibold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-gradient-to-r after:from-[#1d4ed8] after:to-[#22d3ee] after:rounded-full"
         : "text-[#1f2433] hover:text-[#1d4ed8] hover:bg-[#f0f9ff]"
         }`}
     >
