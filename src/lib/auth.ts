@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 
-const COOKIE_NAME = "aft38_admin_session";
+const COOKIE_NAME = "aft39_admin_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export interface AdminSessionPayload {
@@ -15,7 +15,7 @@ export interface AdminSessionPayload {
 function getSecret(): string {
   return (
     process.env.ADMIN_SESSION_SECRET ||
-    "aft38-north-fallback-dev-secret-change-in-prod"
+    "aft39-national-fallback-dev-secret-change-in-prod"
   );
 }
 

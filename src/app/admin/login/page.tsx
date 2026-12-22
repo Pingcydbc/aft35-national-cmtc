@@ -7,7 +7,7 @@ import { ArrowLeft, Lock } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@aft38-north.local");
+  const [email, setEmail] = useState("admin@aft39-national.local");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
             ระบบจัดการหลังบ้าน (Admin)
           </h1>
           <p className="text-xs text-[#677089]">
-            อวท. ระดับชาติ ครั้งที่ 35 · วิทยาลัยเทคนิคเชียงใหม่
+            อวท. ระดับชาติ ครั้งที่ 39 · วิทยาลัยเทคนิคเชียงใหม่
           </p>
         </div>
 
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
 
         <div className="rounded-xl bg-[#fef2f2] border border-[#e6e3d9] p-3 text-xs text-[#677089]">
           <div className="font-semibold text-[#450a0a]">บัญชีทดสอบ (จาก Seed):</div>
-          <div>Email: admin@aft38-north.local</div>
+          <div>Email: admin@aft39-national.local</div>
           <div>Password: Admin@1234</div>
         </div>
 

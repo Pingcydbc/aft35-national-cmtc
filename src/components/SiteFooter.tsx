@@ -66,7 +66,7 @@ export function SiteFooter({
             </div>
             <p className="text-sm text-white/75 leading-relaxed">
               การประชุมวิชาการองค์การนักวิชาชีพในอนาคตแห่งประเทศไทย (อวท.)
-              ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
+              ระดับชาติ ครั้งที่ 39 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
             </p>
             <div className="inline-flex items-center gap-2 text-sm text-[#f7d37e]">
               <Calendar className="w-4 h-4" />

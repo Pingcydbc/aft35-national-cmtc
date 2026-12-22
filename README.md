@@ -1,6 +1,6 @@
-# AFT35 National Portal — วิทยาลัยเทคนิคเชียงใหม่ (Next.js + PostgreSQL + Prisma)
+# AFT39 National Portal — วิทยาลัยเทคนิคเชียงใหม่ (Next.js + PostgreSQL + Prisma)
 
-เว็บพอร์ทัลประชาสัมพันธ์และการจัดการแข่งขันทักษะวิชาชีพ อวท. ระดับชาติ ครั้งที่ 35 (8 - 12 กุมภาพันธ์ 2570 ณ จังหวัดเชียงใหม่) โดย **วิทยาลัยเทคนิคเชียงใหม่** · งานศูนย์ดิจิทัลและสื่อสารองค์กร
+เว็บพอร์ทัลประชาสัมพันธ์และการจัดการแข่งขันทักษะวิชาชีพ อวท. ระดับชาติ ครั้งที่ 39 (8 - 12 กุมภาพันธ์ 2570 ณ จังหวัดเชียงใหม่) โดย **วิทยาลัยเทคนิคเชียงใหม่** · งานศูนย์ดิจิทัลและสื่อสารองค์กร
 
 สร้างด้วย **Next.js 15 (App Router + TypeScript)**, **Tailwind CSS v4**, **Prisma ORM**, **PostgreSQL** และ **SheetJS (`xlsx`)**
 
@@ -32,5 +32,5 @@
    npm run start
    ```
    เปิดเว็บได้ที่ `http://localhost:3000` และเข้าสู่ระบบ Admin ได้ที่ `http://localhost:3000/admin/login`
-   - Email: `admin@aft35-national.local` (หรือ `admin@aft38-north.local`)
+   - Email: `admin@aft39-national.local` (หรือ `admin@aft38-north.local`)
    - Password: `Admin@1234` (กรุณาเปลี่ยนก่อนขึ้น Production)
