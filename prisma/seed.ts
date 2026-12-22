@@ -12,28 +12,41 @@ const NATIONAL_EXCEL_PATH =
 async function main() {
   console.log("Seeding aft35_national database...");
 
-  // 1. Admin Users
-  const passwordHash = await bcrypt.hash("Admin@1234", 10);
+  // 1. Admin Users (uses ADMIN_EMAIL / ADMIN_PASSWORD from env when configured)
+  const adminEmail = (
+    process.env.ADMIN_EMAIL || "admin@aft39-national.local"
+  )
+    .trim()
+    .toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || "Admin@1234";
+  const adminName = (
+    process.env.ADMIN_NAME || "ผู้ดูแลระบบ วิทยาลัยเทคนิคเชียงใหม่"
+  ).trim();
+  const passwordHash = await bcrypt.hash(adminPassword, 10);
+
   await prisma.adminUser.upsert({
-    where: { email: "admin@aft38-north.local" },
-    update: { passwordHash, name: "ผู้ดูแลระบบ วิทยาลัยเทคนิคเชียงใหม่" },
+    where: { email: adminEmail },
+    update: { passwordHash, name: adminName },
     create: {
-      email: "admin@aft38-north.local",
-      name: "ผู้ดูแลระบบ วิทยาลัยเทคนิคเชียงใหม่",
+      email: adminEmail,
+      name: adminName,
       passwordHash,
       role: "ADMIN",
     },
   });
-  await prisma.adminUser.upsert({
-    where: { email: "admin@aft39-national.local" },
-    update: { passwordHash, name: "ผู้ดูแลระบบ วิทยาลัยเทคนิคเชียงใหม่" },
-    create: {
-      email: "admin@aft39-national.local",
-      name: "ผู้ดูแลระบบ วิทยาลัยเทคนิคเชียงใหม่",
-      passwordHash,
-      role: "ADMIN",
-    },
-  });
+
+  if (!process.env.ADMIN_EMAIL) {
+    await prisma.adminUser.upsert({
+      where: { email: "admin@aft38-north.local" },
+      update: { passwordHash, name: adminName },
+      create: {
+        email: "admin@aft38-north.local",
+        name: adminName,
+        passwordHash,
+        role: "ADMIN",
+      },
+    });
+  }
 
   // 2. Site Settings (National Level 35th, Chiang Mai)
   await prisma.siteSetting.upsert({

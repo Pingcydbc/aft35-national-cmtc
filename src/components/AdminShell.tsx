@@ -16,6 +16,7 @@ import {
   Newspaper,
   Trophy,
 } from "lucide-react";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "ภาพรวมระบบ", icon: LayoutDashboard },
@@ -46,11 +47,11 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f8ff] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[var(--bg-canvas)] flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="lg:w-64 bg-gradient-to-b from-[#041234] via-[#092363] to-[#0b2f7a] text-white flex flex-col shrink-0">
+      <aside className="lg:w-64 bg-gradient-to-b from-[var(--brand-950)] via-[var(--brand-900)] to-[var(--brand-800)] text-white flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10">
-          <div className="font-head font-bold text-base text-[#a5f3fc]">
+          <div className="font-head font-bold text-base text-[var(--accent-200)]">
             CMTC Digital · Admin
           </div>
           <div className="text-xs text-white/70 mt-0.5 truncate">{adminName}</div>
@@ -68,7 +69,7 @@ export function AdminShell({
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${active
-                  ? "bg-gradient-to-r from-[#38bdf8] to-[#67e8f9] text-[#041234] font-semibold shadow-sm"
+                  ? "bg-gradient-to-r from-[var(--accent-400)] to-[var(--accent-300)] text-[var(--brand-950)] font-semibold shadow-sm"
                   : "text-white/80 hover:bg-white/10 hover:text-white"
                   }`}
               >
@@ -79,7 +80,11 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10 space-y-1.5">
+        <div className="p-3 border-t border-white/10 space-y-2">
+          <div className="px-2 pb-1 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-white/70">โทนสี</span>
+            <ThemeSwitcher compact />
+          </div>
           <Link
             href="/"
             className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs text-white/80 hover:bg-white/10"

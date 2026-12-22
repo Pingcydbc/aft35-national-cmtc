@@ -3,9 +3,11 @@ import { LogoField } from "@/components/LogoField";
 import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   syncDatabaseTo35Action,
+  updateAdminAccountAction,
   updateInfoPageAction,
   updateSiteSettingsAction,
 } from "@/app/admin/actions";
+import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettingsSafe } from "@/lib/settings";
 
@@ -13,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPagesSettingsPage() {
 
-  const [settings, pages] = await Promise.all([
+  const [session, settings, pages] = await Promise.all([
+    getAdminSession(),
     getSiteSettingsSafe(),
     prisma.infoPage.findMany({ orderBy: { id: "asc" } }).catch(() => []),
   ]);
@@ -21,10 +24,10 @@ export default async function AdminPagesSettingsPage() {
   return (
     <div className="space-y-8">
         <div>
-          <h1 className="font-head font-bold text-2xl text-[#0a2463]">
+          <h1 className="font-head font-bold text-2xl text-[var(--brand-900)]">
             ตั้งค่าเว็บไซต์ & เนื้อหา CMS
           </h1>
-          <p className="text-sm text-[#677089]">
+          <p className="text-sm text-[var(--muted)]">
             ปรับแก้ข้อมูลหลักของเว็บไซต์ ชื่องาน เจ้าภาพ วันที่จัดงาน แถบประกาศ และหน้าข้อมูลเพิ่มเติม
           </p>
         </div>
@@ -33,19 +36,19 @@ export default async function AdminPagesSettingsPage() {
           action={syncDatabaseTo35Action}
           confirmMessage="ยืนยันปรับข้อความ 'ครั้งที่ 39' เป็น 'ครั้งที่ 35' ในฐานข้อมูลทั้งหมด (ตั้งค่าเว็บ ข่าว กำหนดการ เอกสาร อัลบั้ม สนาม และหน้าข้อมูลเพิ่มเติม)?"
           successMessage="อัปเดตข้อความในฐานข้อมูลทั้งหมดเป็น ครั้งที่ 35 และล้างแคชเรียบร้อยแล้ว"
-          className="rounded-2xl bg-gradient-to-r from-[#eff8ff] to-[#e0f2fe] border border-[#38bdf8]/60 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="rounded-2xl bg-gradient-to-r from-[var(--bg-tint-50)] to-[var(--bg-tint-100)] border border-[var(--accent-400)]/60 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
-            <h2 className="font-head font-semibold text-base text-[#05163f]">
+            <h2 className="font-head font-semibold text-base text-[var(--brand-900)]">
               อัปเดตข้อมูลเก่าในฐานข้อมูลจาก &ldquo;ครั้งที่ 39&rdquo; เป็น &ldquo;ครั้งที่ 35&rdquo;
             </h2>
-            <p className="text-xs text-[#556987] mt-0.5">
+            <p className="text-xs text-[var(--muted)] mt-0.5">
               ใช้ปุ่มนี้หากหน้าเว็บจริงยังดึงข้อความ &ldquo;ครั้งที่ 39&rdquo; ที่บันทึกไว้เดิมจากฐานข้อมูล (ไม่ลบรายการแข่งขันหรือไฟล์ที่อัปโหลดไว้)
             </p>
           </div>
           <button
             type="submit"
-            className="shrink-0 rounded-[10px] bg-gradient-to-r from-[#0f3896] via-[#1d4ed8] to-[#0284c7] hover:from-[#071e52] hover:to-[#0369a1] text-white font-semibold px-4 py-2 text-xs sm:text-sm shadow-sm"
+            className="shrink-0 rounded-[10px] bg-gradient-to-r from-[var(--brand-800)] via-[var(--brand-600)] to-[var(--brand-500)] hover:opacity-95 text-white font-semibold px-4 py-2 text-xs sm:text-sm shadow-sm"
           >
             อัปเดตฐานข้อมูลเป็น ครั้งที่ 35
           </button>
@@ -54,9 +57,9 @@ export default async function AdminPagesSettingsPage() {
         <AdminForm
           action={updateSiteSettingsAction}
           successMessage="บันทึกการตั้งค่าเว็บไซต์เรียบร้อยแล้ว"
-          className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-5"
+          className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-5"
         >
-          <h2 className="font-head font-semibold text-lg text-[#0a2463]">
+          <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
             ข้อมูลหลักของเว็บไซต์ (Site Settings)
           </h2>
 
@@ -83,7 +86,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="brandTitle"
                 defaultValue={settings.brandTitle}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -93,7 +96,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="brandSubtitle"
                 defaultValue={settings.brandSubtitle}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -103,7 +106,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="heroTitle"
                 defaultValue={settings.heroTitle}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -113,7 +116,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="heroSubtitle"
                 defaultValue={settings.heroSubtitle}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -123,7 +126,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="motto"
                 defaultValue={settings.motto}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -131,7 +134,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="hostName"
                 defaultValue={settings.hostName}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -139,7 +142,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="dateRangeText"
                 defaultValue={settings.dateRangeText}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -147,7 +150,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="mainVenue"
                 defaultValue={settings.mainVenue}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -155,7 +158,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="openingVenue"
                 defaultValue={settings.openingVenue}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -165,14 +168,14 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="statusBadge"
                 defaultValue={settings.statusBadge}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
           </div>
 
-          <hr className="border-[#dbeafe]" />
+          <hr className="border-[var(--border-subtle)]" />
 
-          <h3 className="font-head font-semibold text-base text-[#0a2463]">
+          <h3 className="font-head font-semibold text-base text-[var(--brand-900)]">
             แถบประกาศวิ่งด้านบน (Announcement Ticker)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -181,7 +184,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="tickerLabel"
                 defaultValue={settings.tickerLabel}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -189,7 +192,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="tickerUrl"
                 defaultValue={settings.tickerUrl}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-3">
@@ -197,14 +200,14 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="tickerText"
                 defaultValue={settings.tickerText}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
           </div>
 
-          <hr className="border-[#dbeafe]" />
+          <hr className="border-[var(--border-subtle)]" />
 
-          <h3 className="font-head font-semibold text-base text-[#0a2463]">
+          <h3 className="font-head font-semibold text-base text-[var(--brand-900)]">
             ประชาสัมพันธ์ของที่ระลึก & ข้อมูลติดต่อเจ้าภาพ
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -213,7 +216,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="promoEyebrow"
                 defaultValue={settings.promoEyebrow}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -221,7 +224,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="promoOrderUrl"
                 defaultValue={settings.promoOrderUrl}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -229,7 +232,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="promoTitle"
                 defaultValue={settings.promoTitle}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -240,7 +243,7 @@ export default async function AdminPagesSettingsPage() {
                 name="promoChecklist"
                 rows={4}
                 defaultValue={settings.promoChecklist.join("\n")}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -248,7 +251,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="contactOrg"
                 defaultValue={settings.contactOrg}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -256,7 +259,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="contactPhone"
                 defaultValue={settings.contactPhone}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -264,7 +267,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="contactEmail"
                 defaultValue={settings.contactEmail}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -272,7 +275,7 @@ export default async function AdminPagesSettingsPage() {
               <input
                 name="contactAddress"
                 defaultValue={settings.contactAddress}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -289,7 +292,7 @@ export default async function AdminPagesSettingsPage() {
           <div>
             <button
               type="submit"
-              className="rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-6 py-2.5 text-sm"
+              className="rounded-[10px] bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white font-semibold px-6 py-2.5 text-sm"
             >
               บันทึกการตั้งค่าเว็บทั้งหมด
             </button>
@@ -297,7 +300,85 @@ export default async function AdminPagesSettingsPage() {
         </AdminForm>
 
         <div className="space-y-4">
-          <h2 className="font-head font-semibold text-lg text-[#0a2463]">
+          <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
+            บัญชีผู้ดูแลระบบ (เปลี่ยนอีเมล / รหัสผ่าน)
+          </h2>
+          <AdminForm
+            action={updateAdminAccountAction}
+            successMessage="อัปเดตข้อมูลบัญชีและรหัสผ่านผู้ดูแลระบบเรียบร้อยแล้ว"
+            className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-4"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  ชื่อผู้ดูแลระบบ
+                </label>
+                <input
+                  required
+                  name="name"
+                  defaultValue={session?.name || ""}
+                  className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  อีเมลสำหรับเข้าสู่ระบบ (Username)
+                </label>
+                <input
+                  required
+                  type="email"
+                  name="email"
+                  defaultValue={session?.email || ""}
+                  className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  รหัสผ่านปัจจุบัน * (จำเป็นต้องกรอกเพื่อยืนยัน)
+                </label>
+                <input
+                  required
+                  type="password"
+                  name="currentPassword"
+                  placeholder="กรอกรหัสผ่านปัจจุบัน..."
+                  className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="hidden sm:block" />
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร, เว้นว่างหากไม่เปลี่ยน)
+                </label>
+                <input
+                  type="password"
+                  name="newPassword"
+                  placeholder="กรอกรหัสผ่านใหม่..."
+                  className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  ยืนยันรหัสผ่านใหม่
+                </label>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  placeholder="กรอกรหัสผ่านใหม่อีกครั้ง..."
+                  className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              className="rounded-[10px] bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white font-semibold px-5 py-2 text-sm"
+            >
+              บันทึกข้อมูลบัญชี Admin
+            </button>
+          </AdminForm>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
             แก้ไขหน้าข้อมูลเพิ่มเติม (`/info/[slug]`)
           </h2>
           {pages.map((p) => (
@@ -305,29 +386,29 @@ export default async function AdminPagesSettingsPage() {
               key={p.id}
               action={updateInfoPageAction}
               successMessage={`อัปเดตหน้า /info/${p.slug} เรียบร้อยแล้ว`}
-              className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-3"
+              className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-3"
             >
               <input type="hidden" name="slug" value={p.slug} />
-              <div className="text-xs font-mono text-[#0284c7] font-bold">
+              <div className="text-xs font-mono text-[var(--brand-500)] font-bold">
                 /info/{p.slug}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   name="title"
                   defaultValue={p.title}
-                  className="rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm font-semibold"
+                  className="rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm font-semibold"
                 />
                 <input
                   name="subtitle"
                   defaultValue={p.subtitle}
-                  className="rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                  className="rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
                 />
               </div>
               <textarea
                 name="content"
                 rows={4}
                 defaultValue={p.content}
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
               <FileAttachmentField
                 urlName="attachmentUrl"
@@ -339,7 +420,7 @@ export default async function AdminPagesSettingsPage() {
               />
               <button
                 type="submit"
-                className="rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold px-4 py-1.5 text-xs"
+                className="rounded-[10px] bg-[var(--brand-500)] hover:bg-[var(--accent-600)] text-white font-semibold px-4 py-1.5 text-xs"
               >
                 อัปเดตหน้า {p.slug}
               </button>

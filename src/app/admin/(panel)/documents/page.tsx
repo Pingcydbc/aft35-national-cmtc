@@ -19,16 +19,16 @@ export default async function AdminDocumentsPage() {
 
   return (
     <div className="space-y-8">
-        <h1 className="font-head font-bold text-2xl text-[#0a2463]">
+        <h1 className="font-head font-bold text-2xl text-[var(--brand-900)]">
           จัดการเอกสารและสูจิบัตร
         </h1>
 
         <AdminForm
           action={createDocumentAction}
           successMessage="เพิ่มเอกสารใหม่เรียบร้อยแล้ว"
-          className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-4"
+          className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-4"
         >
-          <h2 className="font-head font-semibold text-lg text-[#0a2463]">
+          <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
             เพิ่มเอกสารใหม่
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -36,11 +36,11 @@ export default async function AdminDocumentsPage() {
               required
               name="title"
               placeholder="ชื่อเอกสาร *"
-              className="sm:col-span-2 rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+              className="sm:col-span-2 rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             />
             <select
               name="category"
-              className="rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+              className="rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             >
               <option value="GUIDE">คู่มือ/เกณฑ์การแข่งขัน</option>
               <option value="OFFICIAL">หนังสือราชการ/ประกาศ</option>
@@ -51,7 +51,7 @@ export default async function AdminDocumentsPage() {
               required
               name="description"
               placeholder="คำอธิบาย *"
-              className="sm:col-span-2 rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+              className="sm:col-span-2 rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             />
             <div className="sm:col-span-2 lg:col-span-3">
               <FileAttachmentField
@@ -72,7 +72,7 @@ export default async function AdminDocumentsPage() {
           <div>
             <button
               type="submit"
-              className="rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-5 py-2 text-sm"
+              className="rounded-[10px] bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white font-semibold px-5 py-2 text-sm"
             >
               บันทึกเอกสาร
             </button>
@@ -83,12 +83,12 @@ export default async function AdminDocumentsPage() {
           {docs.map((d) => (
             <div
               key={d.id}
-              className="rounded-2xl bg-white border border-[#dbeafe] p-4 shadow-sm space-y-3"
+              className="rounded-2xl bg-white border border-[var(--border-subtle)] p-4 shadow-sm space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div className="font-medium text-[#0a2463]">{d.title}</div>
-                  <div className="text-xs text-[#677089]">
+                  <div className="font-medium text-[var(--brand-900)]">{d.title}</div>
+                  <div className="text-xs text-[var(--muted)]">
                     {DOCUMENT_CATEGORY_LABELS[d.category]} ({d.fileType} · {d.fileSize})
                     · ดาวน์โหลด {d.downloads} ครั้ง
                   </div>
@@ -109,8 +109,8 @@ export default async function AdminDocumentsPage() {
                 </AdminForm>
               </div>
 
-              <details className="border-t border-[#dbeafe] pt-2.5">
-                <summary className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]">
+              <details className="border-t border-[var(--border-subtle)] pt-2.5">
+                <summary className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-600)] hover:text-[var(--brand-500)]">
                   <Pencil className="w-3.5 h-3.5" />
                   แก้ไขเอกสารนี้
                 </summary>
@@ -124,12 +124,12 @@ export default async function AdminDocumentsPage() {
                     required
                     name="title"
                     defaultValue={d.title}
-                    className="sm:col-span-2 rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                    className="sm:col-span-2 rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                   />
                   <select
                     name="category"
                     defaultValue={d.category}
-                    className="rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                    className="rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                   >
                     <option value="GUIDE">คู่มือ/เกณฑ์การแข่งขัน</option>
                     <option value="OFFICIAL">หนังสือราชการ/ประกาศ</option>
@@ -140,7 +140,7 @@ export default async function AdminDocumentsPage() {
                     required
                     name="description"
                     defaultValue={d.description}
-                    className="sm:col-span-2 rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                    className="sm:col-span-2 rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                   />
                   <div className="sm:col-span-2 lg:col-span-3">
                     <FileAttachmentField
@@ -165,7 +165,7 @@ export default async function AdminDocumentsPage() {
                   <div className="text-right">
                     <button
                       type="submit"
-                      className="rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold px-4 py-1.5 text-xs"
+                      className="rounded-[10px] bg-[var(--brand-500)] hover:bg-[var(--accent-600)] text-white font-semibold px-4 py-1.5 text-xs"
                     >
                       บันทึกการแก้ไข
                     </button>

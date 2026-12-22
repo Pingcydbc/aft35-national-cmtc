@@ -53,7 +53,7 @@ export function AdminForm({
     <form onSubmit={handleSubmit} className={className}>
       {children}
       {isPending && (
-        <div className="mt-2 text-xs font-medium text-[#1d4ed8]">
+        <div className="mt-2 text-xs font-medium text-[var(--brand-600)]">
           กำลังดำเนินการ...
         </div>
       )}

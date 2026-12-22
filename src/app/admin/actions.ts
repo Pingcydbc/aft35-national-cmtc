@@ -1,5 +1,7 @@
 "use server";
 
+import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";
 import {
   AccommodationType,
@@ -8,7 +10,11 @@ import {
   NewsCategory,
   ScheduleCategory,
 } from "@prisma/client";
-import { getAdminSession } from "@/lib/auth";
+import {
+  createSessionToken,
+  getAdminSession,
+  getSessionCookieConfig,
+} from "@/lib/auth";
 import { migrateDatabase39To35 } from "@/lib/migrate-35";
 import { prisma } from "@/lib/prisma";
 
@@ -585,4 +591,70 @@ export async function deleteMessageAction(formData: FormData) {
   await prisma.contactMessage.delete({ where: { id } });
   revalidatePath("/admin");
   revalidatePath("/admin/messages");
+}
+
+// --- ADMIN ACCOUNT ---
+export async function updateAdminAccountAction(formData: FormData) {
+  const session = await requireAdmin();
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "")
+    .trim()
+    .toLowerCase();
+  const currentPassword = String(formData.get("currentPassword") || "");
+  const newPassword = String(formData.get("newPassword") || "");
+  const confirmPassword = String(formData.get("confirmPassword") || "");
+
+  if (!name || !email) {
+    throw new Error("กรุณากรอกชื่อและอีเมลผู้ดูแลระบบให้ครบถ้วน");
+  }
+  if (!currentPassword) {
+    throw new Error("กรุณากรอกรหัสผ่านปัจจุบันเพื่อยืนยันตัวตน");
+  }
+
+  const user = await prisma.adminUser.findUnique({
+    where: { id: session.userId },
+  });
+  if (!user) {
+    throw new Error("ไม่พบบัญชีผู้ดูแลระบบ");
+  }
+
+  const valid = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!valid) {
+    throw new Error("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+  }
+
+  if (email !== user.email) {
+    const existing = await prisma.adminUser.findUnique({ where: { email } });
+    if (existing && existing.id !== user.id) {
+      throw new Error("อีเมลนี้ถูกใช้งานในระบบแล้ว");
+    }
+  }
+
+  let passwordHash = user.passwordHash;
+  if (newPassword || confirmPassword) {
+    if (newPassword.length < 8) {
+      throw new Error("รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร");
+    }
+    if (newPassword !== confirmPassword) {
+      throw new Error("รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน");
+    }
+    passwordHash = await bcrypt.hash(newPassword, 10);
+  }
+
+  const updated = await prisma.adminUser.update({
+    where: { id: user.id },
+    data: { name, email, passwordHash },
+  });
+
+  const token = createSessionToken({
+    userId: updated.id,
+    email: updated.email,
+    name: updated.name,
+    role: updated.role,
+  });
+  const cookieStore = await cookies();
+  cookieStore.set(getSessionCookieConfig(token));
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/pages");
 }

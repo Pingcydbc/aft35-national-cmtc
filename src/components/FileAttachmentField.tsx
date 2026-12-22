@@ -76,18 +76,18 @@ export function FileAttachmentField({
 
   return (
     <div
-      className={`rounded-xl border border-[#dbeafe] bg-[#f0f9ff]/50 ${
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-tint-50)]/60 ${
         compact ? "p-3 space-y-2" : "p-4 space-y-3"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0a2463]">
-          <Paperclip className="w-3.5 h-3.5 text-[#1d4ed8]" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-900)]">
+          <Paperclip className="w-3.5 h-3.5 text-[var(--brand-600)]" />
           <span>{label}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer transition-colors">
+          <label className="inline-flex items-center gap-1.5 rounded-[10px] bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white font-semibold px-3 py-1.5 text-xs cursor-pointer transition-colors">
             {uploading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
@@ -109,7 +109,7 @@ export function FileAttachmentField({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-[10px] border border-[#1d4ed8] bg-white text-[#1d4ed8] hover:bg-[#e0f2fe] font-semibold px-2.5 py-1.5 text-xs"
+                className="inline-flex items-center gap-1 rounded-[10px] border border-[var(--brand-600)] bg-white text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold px-2.5 py-1.5 text-xs"
               >
                 <ExternalLink className="w-3 h-3" />
                 เปิดดูไฟล์
@@ -150,24 +150,24 @@ export function FileAttachmentField({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         {fileNameField && (
           <div>
-            <label className="block text-[11px] text-[#677089] mb-0.5">
+            <label className="block text-[11px] text-[var(--muted)] mb-0.5">
               ชื่อไฟล์ที่แสดง (ถ้าว่างจะใช้ชื่ออัตโนมัติ)
             </label>
             <div className="relative">
-              <FileText className="w-3.5 h-3.5 text-[#677089] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <FileText className="w-3.5 h-3.5 text-[var(--muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 name={fileNameField}
                 value={fileName}
                 onChange={(e) => setFileName(e.target.value)}
                 placeholder="เช่น เกณฑ์การแข่งขัน.pdf"
-                className="w-full rounded-[10px] border border-[#dbeafe] bg-white pl-8 pr-2.5 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] bg-white pl-8 pr-2.5 py-1.5 text-xs"
               />
             </div>
           </div>
         )}
 
         <div className={fileNameField ? "sm:col-span-1 lg:col-span-2" : "sm:col-span-2 lg:col-span-3"}>
-          <label className="block text-[11px] text-[#677089] mb-0.5">
+          <label className="block text-[11px] text-[var(--muted)] mb-0.5">
             ลิงก์ไฟล์ (ระบบกรอกให้อัตโนมัติหลังอัปโหลด หรือวางลิงก์ Google Drive)
           </label>
           <input
@@ -175,32 +175,32 @@ export function FileAttachmentField({
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="/api/files/... หรือ https://drive.google.com/..."
-            className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs font-mono"
+            className="w-full rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-1.5 text-xs font-mono"
           />
         </div>
 
         {withDocumentMeta && (
           <>
             <div>
-              <label className="block text-[11px] text-[#677089] mb-0.5">
+              <label className="block text-[11px] text-[var(--muted)] mb-0.5">
                 ประเภทไฟล์ (เช่น PDF, XLSX, DOCX)
               </label>
               <input
                 name="fileType"
                 value={fileType}
                 onChange={(e) => setFileType(e.target.value)}
-                className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-1.5 text-xs"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-[#677089] mb-0.5">
+              <label className="block text-[11px] text-[var(--muted)] mb-0.5">
                 ขนาดไฟล์ (เช่น 1.2 MB)
               </label>
               <input
                 name="fileSize"
                 value={fileSize}
                 onChange={(e) => setFileSize(e.target.value)}
-                className="w-full rounded-[10px] border border-[#dbeafe] bg-white px-3 py-1.5 text-xs"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] bg-white px-3 py-1.5 text-xs"
               />
             </div>
           </>

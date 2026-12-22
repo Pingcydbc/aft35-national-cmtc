@@ -20,16 +20,16 @@ export default async function AdminNewsPage() {
 
   return (
     <div className="space-y-8">
-        <h1 className="font-head font-bold text-2xl text-[#0a2463]">
+        <h1 className="font-head font-bold text-2xl text-[var(--brand-900)]">
           จัดการข่าวประชาสัมพันธ์
         </h1>
 
         <AdminForm
           action={createNewsAction}
           successMessage="เพิ่มข่าวใหม่เรียบร้อยแล้ว"
-          className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm space-y-4"
+          className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-4"
         >
-          <h2 className="font-head font-semibold text-lg text-[#0a2463]">
+          <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
             เพิ่มข่าว / ประกาศใหม่
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -38,14 +38,14 @@ export default async function AdminNewsPage() {
               <input
                 required
                 name="title"
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">หมวดหมู่</label>
               <select
                 name="category"
-                className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+                className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
               >
                 <option value="NEWS">ข่าวประชาสัมพันธ์</option>
                 <option value="ANNOUNCEMENT">ประกาศ</option>
@@ -59,7 +59,7 @@ export default async function AdminNewsPage() {
             <input
               required
               name="excerpt"
-              className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+              className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -68,7 +68,7 @@ export default async function AdminNewsPage() {
               required
               name="content"
               rows={3}
-              className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-2 text-sm"
+              className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             />
           </div>
           <FileAttachmentField
@@ -83,7 +83,7 @@ export default async function AdminNewsPage() {
           <div>
             <button
               type="submit"
-              className="rounded-[10px] bg-[#1d4ed8] hover:bg-[#153e90] text-white font-semibold px-5 py-2 text-sm"
+              className="rounded-[10px] bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white font-semibold px-5 py-2 text-sm"
             >
               บันทึกข่าว
             </button>
@@ -94,17 +94,17 @@ export default async function AdminNewsPage() {
           {newsList.map((n) => (
             <div
               key={n.id}
-              className="rounded-2xl bg-white border border-[#dbeafe] p-4 shadow-sm space-y-3"
+              className="rounded-2xl bg-white border border-[var(--border-subtle)] p-4 shadow-sm space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div className="text-xs text-[#677089]">
-                    <span className="font-semibold text-[#0284c7]">
+                  <div className="text-xs text-[var(--muted)]">
+                    <span className="font-semibold text-[var(--brand-500)]">
                       {NEWS_CATEGORY_LABELS[n.category]}
                     </span>{" "}
                     · {formatThaiDate(n.publishedAt)}
                   </div>
-                  <div className="font-medium text-[#0a2463] mt-0.5">{n.title}</div>
+                  <div className="font-medium text-[var(--brand-900)] mt-0.5">{n.title}</div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <AdminForm
@@ -117,7 +117,7 @@ export default async function AdminNewsPage() {
                     <button
                       type="submit"
                       className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold ${n.isFeatured
-                        ? "bg-[#38bdf8] text-[#0a2463]"
+                        ? "bg-[var(--accent-400)] text-[var(--brand-900)]"
                         : "bg-gray-100 text-gray-600"
                         }`}
                     >
@@ -142,8 +142,8 @@ export default async function AdminNewsPage() {
                 </div>
               </div>
 
-              <details className="border-t border-[#dbeafe] pt-2.5">
-                <summary className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]">
+              <details className="border-t border-[var(--border-subtle)] pt-2.5">
+                <summary className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-600)] hover:text-[var(--brand-500)]">
                   <Pencil className="w-3.5 h-3.5" />
                   แก้ไขข่าวนี้
                 </summary>
@@ -158,12 +158,12 @@ export default async function AdminNewsPage() {
                       required
                       name="title"
                       defaultValue={n.title}
-                      className="md:col-span-2 rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                      className="md:col-span-2 rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                     />
                     <select
                       name="category"
                       defaultValue={n.category}
-                      className="rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                      className="rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                     >
                       <option value="NEWS">ข่าวประชาสัมพันธ์</option>
                       <option value="ANNOUNCEMENT">ประกาศ</option>
@@ -175,14 +175,14 @@ export default async function AdminNewsPage() {
                     required
                     name="excerpt"
                     defaultValue={n.excerpt}
-                    className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                    className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                   />
                   <textarea
                     required
                     name="content"
                     rows={3}
                     defaultValue={n.content}
-                    className="w-full rounded-[10px] border border-[#dbeafe] px-3 py-1.5 text-xs"
+                    className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
                   />
                   <FileAttachmentField
                     urlName="attachmentUrl"
@@ -203,7 +203,7 @@ export default async function AdminNewsPage() {
                     </label>
                     <button
                       type="submit"
-                      className="rounded-[10px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold px-4 py-1.5 text-xs"
+                      className="rounded-[10px] bg-[var(--brand-500)] hover:bg-[var(--accent-600)] text-white font-semibold px-4 py-1.5 text-xs"
                     >
                       บันทึกการแก้ไข
                     </button>

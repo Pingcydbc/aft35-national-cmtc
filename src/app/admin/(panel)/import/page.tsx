@@ -13,10 +13,10 @@ export default async function AdminImportPage() {
   return (
     <div className="space-y-6">
         <div>
-          <h1 className="font-head font-bold text-2xl text-[#0a2463]">
+          <h1 className="font-head font-bold text-2xl text-[var(--brand-900)]">
             นำเข้าข้อมูลจากไฟล์ Excel
           </h1>
-          <p className="text-sm text-[#677089]">
+          <p className="text-sm text-[var(--muted)]">
             อัปโหลดตารางสถานที่และรายการแข่งขัน (.xlsx / .xls)
             เพื่ออัปเดตข้อมูลบนเว็บไซต์โดยอัตโนมัติ
           </p>

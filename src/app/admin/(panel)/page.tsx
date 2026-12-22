@@ -52,10 +52,10 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-8">
         <div>
-          <h1 className="font-head font-bold text-2xl text-[#0a2463]">
+          <h1 className="font-head font-bold text-2xl text-[var(--brand-900)]">
             ภาพรวมระบบจัดการเว็บไซต์
           </h1>
-          <p className="text-sm text-[#677089]">
+          <p className="text-sm text-[var(--muted)]">
             จัดการข้อมูลข่าวสาร รายการแข่งขัน ที่พัก เอกสาร และข้อความติดต่อใน PostgreSQL
           </p>
         </div>
@@ -67,15 +67,15 @@ export default async function AdminDashboardPage() {
               <Link
                 key={c.href}
                 href={c.href}
-                className="rounded-2xl bg-white border border-[#dbeafe] p-5 shadow-sm hover:border-[#1d4ed8] transition-colors flex items-center justify-between"
+                className="rounded-2xl bg-white border border-[var(--border-subtle)] p-5 shadow-sm hover:border-[var(--brand-600)] transition-colors flex items-center justify-between"
               >
                 <div>
-                  <div className="text-xs text-[#677089]">{c.label}</div>
-                  <div className="font-head font-bold text-2xl text-[#0a2463] mt-1">
+                  <div className="text-xs text-[var(--muted)]">{c.label}</div>
+                  <div className="font-head font-bold text-2xl text-[var(--brand-900)] mt-1">
                     {c.count}
                   </div>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#e0f2fe] text-[#1d4ed8] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[var(--bg-tint-100)] text-[var(--brand-600)] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
               </Link>
@@ -83,41 +83,41 @@ export default async function AdminDashboardPage() {
           })}
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#dbeafe] p-6 shadow-sm">
+        <div className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-head font-semibold text-lg text-[#0a2463]">
+            <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
               ข้อความติดต่อล่าสุด
             </h2>
             <Link
               href="/admin/messages"
-              className="text-xs font-semibold text-[#1d4ed8] hover:text-[#0284c7]"
+              className="text-xs font-semibold text-[var(--brand-600)] hover:text-[var(--brand-500)]"
             >
               ดูทั้งหมด →
             </Link>
           </div>
           {recentMessages.length === 0 ? (
-            <p className="text-sm text-[#677089]">ยังไม่มีข้อความติดต่อ</p>
+            <p className="text-sm text-[var(--muted)]">ยังไม่มีข้อความติดต่อ</p>
           ) : (
-            <div className="divide-y divide-[#dbeafe]">
+            <div className="divide-y divide-[var(--border-subtle)]">
               {recentMessages.map((m) => (
                 <div
                   key={m.id}
                   className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
                 >
                   <div>
-                    <div className="font-semibold text-[#0a2463]">
+                    <div className="font-semibold text-[var(--brand-900)]">
                       {m.subject}{" "}
                       {!m.isRead && (
-                        <span className="ml-1 rounded-full bg-[#38bdf8] text-[#0a2463] px-2 py-0.5 text-[10px] font-bold">
+                        <span className="ml-1 rounded-full bg-[var(--accent-400)] text-[var(--brand-950)] px-2 py-0.5 text-[10px] font-bold">
                           ใหม่
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-[#677089]">
+                    <div className="text-xs text-[var(--muted)]">
                       จาก {m.senderName} ({m.senderEmail})
                     </div>
                   </div>
-                  <div className="text-xs text-[#677089]">
+                  <div className="text-xs text-[var(--muted)]">
                     {formatThaiDate(m.createdAt)}
                   </div>
                 </div>
