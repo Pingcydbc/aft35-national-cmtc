@@ -4,18 +4,37 @@ services:
     container_name: aft38_north_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: aft38
-      POSTGRES_PASSWORD: aft38_password
-      POSTGRES_DB: aft38_north
+      POSTGRES_USER: ${POSTGRES_USER:-aft38}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aft38_password}
+      POSTGRES_DB: ${POSTGRES_DB:-aft38_north}
     ports:
       - "5436:5432"
     volumes:
       - aft38_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aft38 -d aft38_north"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aft38} -d ${POSTGRES_DB:-aft38_north}"]
       interval: 5s
       timeout: 5s
       retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aft35_web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-aft38}:${POSTGRES_PASSWORD:-aft38_password}@postgres:5432/${POSTGRES_DB:-aft38_north}?schema=public"
+      ADMIN_SESSION_SECRET: "${ADMIN_SESSION_SECRET:-change-this-to-a-long-random-secret-in-production}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
 
 volumes:
   aft38_pgdata:

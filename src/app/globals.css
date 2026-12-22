@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-:root,
 html[data-theme="blue"] {
   --indigo: #1d4ed8;
   --indigo-700: #103582;
@@ -84,6 +83,7 @@ html[data-theme="blue"] {
   --band-c5: #38bdf8;
 }
 
+:root,
 html[data-theme="pink"] {
   --indigo: #be185d;
   --indigo-700: #831843;

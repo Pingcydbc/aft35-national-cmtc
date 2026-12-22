@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export type SiteTheme = "blue" | "pink";
 
-const STORAGE_KEY = "aft35-theme";
+const STORAGE_KEY = "aft35-theme-v2";
 
 function applyTheme(theme: SiteTheme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -20,7 +20,7 @@ function applyTheme(theme: SiteTheme) {
 }
 
 export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
-  const [theme, setTheme] = useState<SiteTheme>("blue");
+  const [theme, setTheme] = useState<SiteTheme>("pink");
 
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");

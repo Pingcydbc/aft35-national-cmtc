@@ -30,10 +30,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05163f",
+  themeColor: "#240515",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("aft35-theme");if(t==="pink"||t==="blue"){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="pink"?"#240515":"#05163f");}}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("aft35-theme-v2");if(t==="pink"||t==="blue"){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="pink"?"#240515":"#05163f");}}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      data-theme="blue"
+      data-theme="pink"
       suppressHydrationWarning
       className={`${prompt.variable} ${sarabun.variable}`}
     >
