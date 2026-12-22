@@ -13,7 +13,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/aft35_national?schema=public"
+ENV DATABASE_URL="postgresql://${POSTGRES_USER:-aft35}:${POSTGRES_PASSWORD:-aft35_password}@postgres:5432/${POSTGRES_DB:-aft35_national}?schema=public"
 RUN npm run build
 
 FROM base AS runner
