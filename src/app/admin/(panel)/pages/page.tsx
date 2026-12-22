@@ -1,5 +1,6 @@
 import { AdminForm } from "@/components/AdminForm";
 import { LogoField } from "@/components/LogoField";
+import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   updateInfoPageAction,
   updateSiteSettingsAction,
@@ -304,6 +305,14 @@ export default async function AdminPagesSettingsPage() {
                 rows={4}
                 defaultValue={p.content}
                 className="w-full rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
+              />
+              <FileAttachmentField
+                urlName="attachmentUrl"
+                fileNameField="attachmentName"
+                compact
+                initialUrl={p.attachmentUrl}
+                initialFileName={p.attachmentName}
+                label="ไฟล์แนบประจำหน้านี้ (ดาวน์โหลดได้บนหน้าเว็บ)"
               />
               <button
                 type="submit"

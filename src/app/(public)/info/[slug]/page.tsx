@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AttachmentBox } from "@/components/AttachmentBox";
 import { prisma } from "@/lib/prisma";
 import { formatThaiDate } from "@/lib/labels";
 
@@ -55,6 +56,14 @@ export default async function InfoSlugPage({
             {page.content}
           </div>
 
+          {page.attachmentUrl && (
+            <AttachmentBox
+              url={page.attachmentUrl}
+              name={page.attachmentName}
+              title="เอกสารดาวน์โหลดเพิ่มเติม"
+            />
+          )}
+
           <div className="pt-4 border-t border-[#e6e3d9] text-xs text-[#677089]">
             ปรับปรุงล่าสุด {formatThaiDate(page.updatedAt)}
           </div>
@@ -92,13 +101,13 @@ export default async function InfoSlugPage({
               href="/accommodation"
               className="block text-center rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold py-2.5 text-sm"
             >
-              ค้นหาที่พักในจังหวัดแพร่
+              ค้นหาที่พักในจังหวัดเชียงใหม่
             </Link>
             <Link
               href="/venues"
               className="block text-center rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] font-semibold py-2.5 text-sm"
             >
-              สนามแข่งขันทั้ง 6 แห่ง
+              แผนที่และสนามแข่งขัน
             </Link>
             <Link
               href="/contact"

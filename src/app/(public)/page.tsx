@@ -23,6 +23,7 @@ import { LightboxGallery } from "@/components/LightboxGallery";
 import { Reveal } from "@/components/Reveal";
 import { getHomeDataCached } from "@/lib/public-data";
 import { getSiteSettingsSafe } from "@/lib/settings";
+import { isOpenInNewTab } from "@/lib/files";
 import { formatThaiDate, NEWS_CATEGORY_LABELS } from "@/lib/labels";
 
 export const revalidate = 60;
@@ -425,21 +426,50 @@ export default async function HomePage() {
                     "รวมกำหนดการ แผนผังสนามแข่งขัน และรายชื่อที่พักจังหวัดเชียงใหม่"}
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
-                  <Link
-                    href="/documents"
-                    className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
-                  >
-                    <Download className="w-4 h-4" />
-                    เปิดศูนย์ดาวน์โหลด
-                  </Link>
-                  {primaryDoc && (
-                    <Link
-                      href={primaryDoc.fileUrl}
-                      className="inline-flex items-center gap-2 rounded-[10px] border border-white/35 hover:bg-white/10 text-white font-medium px-4 py-2 text-sm"
+                  {primaryDoc ? (
+                    <a
+                      href={`/api/documents/${primaryDoc.id}/download`}
+                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
                     >
-                      อ่านออนไลน์ ({primaryDoc.fileSize})
+                      <Download className="w-4 h-4" />
+                      ดาวน์โหลด ({primaryDoc.fileType} · {primaryDoc.fileSize})
+                    </a>
+                  ) : (
+                    <Link
+                      href="/documents"
+                      className="inline-flex items-center gap-2 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
+                    >
+                      <Download className="w-4 h-4" />
+                      เปิดศูนย์ดาวน์โหลด
                     </Link>
                   )}
+                  {primaryDoc && (
+                    isOpenInNewTab(primaryDoc.fileUrl) ? (
+                      <a
+                        href={primaryDoc.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-[10px] border border-white/35 hover:bg-white/10 text-white font-medium px-4 py-2 text-sm"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        เปิดดูไฟล์
+                      </a>
+                    ) : (
+                      <Link
+                        href={primaryDoc.fileUrl}
+                        className="inline-flex items-center gap-2 rounded-[10px] border border-white/35 hover:bg-white/10 text-white font-medium px-4 py-2 text-sm"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        เปิดดู
+                      </Link>
+                    )
+                  )}
+                  <Link
+                    href="/documents"
+                    className="inline-flex items-center gap-2 rounded-[10px] border border-white/35 hover:bg-white/10 text-white font-medium px-4 py-2 text-sm"
+                  >
+                    เอกสารทั้งหมด
+                  </Link>
                 </div>
               </div>
             </div>

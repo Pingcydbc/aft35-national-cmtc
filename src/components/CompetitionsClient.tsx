@@ -6,11 +6,13 @@ import {
   ExternalLink,
   Info,
   MapPin,
+  Paperclip,
   Phone,
   Search,
   User,
   X,
 } from "lucide-react";
+import { AttachmentBox } from "@/components/AttachmentBox";
 import { CountUp } from "@/components/CountUp";
 import { COMPETITION_TYPE_LABELS } from "@/lib/labels";
 
@@ -29,6 +31,8 @@ export interface CompetitionDto {
   coordinatorName: string;
   coordinatorPhone: string;
   committeeChair: string;
+  attachmentUrl?: string | null;
+  attachmentName?: string | null;
   venueId: number;
   venue: {
     id: number;
@@ -323,6 +327,14 @@ export function CompetitionsClient({
                       <div className="font-semibold text-[#450a0a]">
                         {item.title}
                       </div>
+                      {item.attachmentUrl && (
+                        <div className="mt-1">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#fdf4e1] text-[#c98d16] px-2 py-0.5 text-[11px] font-semibold">
+                            <Paperclip className="w-3 h-3" />
+                            มีไฟล์เกณฑ์/เอกสารแนบ
+                          </span>
+                        </div>
+                      )}
                       <div className="text-xs text-[#677089] sm:hidden mt-0.5">
                         {item.competitionDate} · {item.venue.shortName}
                       </div>
@@ -475,6 +487,14 @@ export function CompetitionsClient({
                   </div>
                 </div>
               </div>
+              {detailItem.attachmentUrl && (
+                <AttachmentBox
+                  url={detailItem.attachmentUrl}
+                  name={detailItem.attachmentName}
+                  title="ไฟล์เกณฑ์การแข่งขัน / เอกสารแนบ"
+                  compact
+                />
+              )}
             </div>
           </div>
         </div>

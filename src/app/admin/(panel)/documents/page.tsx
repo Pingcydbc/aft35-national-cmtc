@@ -1,5 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { AdminForm } from "@/components/AdminForm";
+import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   createDocumentAction,
   deleteDocumentAction,
@@ -52,24 +53,17 @@ export default async function AdminDocumentsPage() {
               placeholder="คำอธิบาย *"
               className="sm:col-span-2 rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
             />
-            <input
-              name="fileType"
-              defaultValue="PDF"
-              placeholder="ประเภทไฟล์"
-              className="rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
-            />
-            <input
-              name="fileSize"
-              defaultValue="2.0 MB"
-              placeholder="ขนาดไฟล์"
-              className="rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
-            />
-            <input
-              name="fileUrl"
-              defaultValue="/documents"
-              placeholder="ลิงก์ไฟล์หรือหน้าปลายทาง"
-              className="sm:col-span-2 rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
-            />
+            <div className="sm:col-span-2 lg:col-span-3">
+              <FileAttachmentField
+                urlName="fileUrl"
+                fileNameField=""
+                withDocumentMeta
+                initialUrl="/documents"
+                initialFileType="PDF"
+                initialFileSize="2.0 MB"
+                label="ไฟล์เอกสารหรือลิงก์ปลายทาง"
+              />
+            </div>
           </div>
           <label className="inline-flex items-center gap-2 text-sm">
             <input type="checkbox" name="isFeatured" />
@@ -148,21 +142,18 @@ export default async function AdminDocumentsPage() {
                     defaultValue={d.description}
                     className="sm:col-span-2 rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
                   />
-                  <input
-                    name="fileType"
-                    defaultValue={d.fileType}
-                    className="rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
-                  />
-                  <input
-                    name="fileSize"
-                    defaultValue={d.fileSize}
-                    className="rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
-                  />
-                  <input
-                    name="fileUrl"
-                    defaultValue={d.fileUrl}
-                    className="sm:col-span-2 rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
-                  />
+                  <div className="sm:col-span-2 lg:col-span-3">
+                    <FileAttachmentField
+                      urlName="fileUrl"
+                      fileNameField=""
+                      withDocumentMeta
+                      compact
+                      initialUrl={d.fileUrl}
+                      initialFileType={d.fileType}
+                      initialFileSize={d.fileSize}
+                      label="ไฟล์เอกสารหรือลิงก์ปลายทาง"
+                    />
+                  </div>
                   <label className="inline-flex items-center gap-2 text-xs sm:col-span-2">
                     <input
                       type="checkbox"

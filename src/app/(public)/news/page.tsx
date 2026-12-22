@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eye, Newspaper, Search } from "lucide-react";
+import { Eye, Newspaper, Paperclip, Search } from "lucide-react";
 import { NewsCategory } from "@prisma/client";
 import { PageHero } from "@/components/PageHero";
 import { getAllNewsCached } from "@/lib/public-data";
@@ -134,6 +134,12 @@ export default async function NewsPage({
                       {item.isFeatured && (
                         <span className="rounded-full bg-[#fdf4e1] text-[#c98d16] px-2.5 py-0.5 text-xs font-semibold">
                           ข่าวเด่น
+                        </span>
+                      )}
+                      {item.attachmentUrl && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] px-2.5 py-0.5 text-xs font-semibold">
+                          <Paperclip className="w-3 h-3" />
+                          มีไฟล์แนบ
                         </span>
                       )}
                     </div>

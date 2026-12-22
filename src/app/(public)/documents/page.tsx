@@ -4,6 +4,7 @@ import { DocumentCategory } from "@prisma/client";
 import { PageHero } from "@/components/PageHero";
 import { getAllDocumentsCached } from "@/lib/public-data";
 import { DOCUMENT_CATEGORY_LABELS, formatThaiDate } from "@/lib/labels";
+import { isOpenInNewTab } from "@/lib/files";
 
 export const revalidate = 60;
 
@@ -149,13 +150,25 @@ export default async function DocumentsPage({
                 </div>
 
                 <div className="flex flex-wrap gap-2 shrink-0">
-                  <Link
-                    href={doc.fileUrl}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-4 py-2 text-xs font-semibold"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    เปิดดู
-                  </Link>
+                  {isOpenInNewTab(doc.fileUrl) ? (
+                    <a
+                      href={doc.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-4 py-2 text-xs font-semibold"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      เปิดดู
+                    </a>
+                  ) : (
+                    <Link
+                      href={doc.fileUrl}
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#991b1b] text-[#991b1b] hover:bg-[#fee2e2] px-4 py-2 text-xs font-semibold"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      เปิดดู
+                    </Link>
+                  )}
                   <a
                     href={`/api/documents/${doc.id}/download`}
                     className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] px-4 py-2 text-xs font-semibold"

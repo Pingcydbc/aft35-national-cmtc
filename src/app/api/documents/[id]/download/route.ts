@@ -1,9 +1,10 @@
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
+import { getDownloadHref } from "@/lib/files";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
@@ -25,9 +26,10 @@ export async function GET(
     .catch(() => {});
   revalidateTag("site-data");
 
-  const targetUrl = doc.fileUrl.startsWith("http")
-    ? doc.fileUrl
-    : new URL(doc.fileUrl, "http://localhost:3000").pathname;
+  const resolved = getDownloadHref(doc.fileUrl);
+  const targetUrl = resolved.startsWith("http")
+    ? resolved
+    : new URL(resolved, req.url).toString();
 
-  return NextResponse.redirect(new URL(targetUrl, _req.url));
+  return NextResponse.redirect(targetUrl);
 }

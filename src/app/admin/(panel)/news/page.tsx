@@ -1,5 +1,6 @@
 import { Pencil, Star, Trash2 } from "lucide-react";
 import { AdminForm } from "@/components/AdminForm";
+import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   createNewsAction,
   deleteNewsAction,
@@ -70,6 +71,11 @@ export default async function AdminNewsPage() {
               className="w-full rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
             />
           </div>
+          <FileAttachmentField
+            urlName="attachmentUrl"
+            fileNameField="attachmentName"
+            label="ไฟล์แนบประกอบข่าว (เช่น ประกาศ PDF / แบบฟอร์ม)"
+          />
           <label className="inline-flex items-center gap-2 text-sm">
             <input type="checkbox" name="isFeatured" />
             <span>ปักหมุดเป็นข่าวเด่น</span>
@@ -177,6 +183,14 @@ export default async function AdminNewsPage() {
                     rows={3}
                     defaultValue={n.content}
                     className="w-full rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
+                  />
+                  <FileAttachmentField
+                    urlName="attachmentUrl"
+                    fileNameField="attachmentName"
+                    compact
+                    initialUrl={n.attachmentUrl}
+                    initialFileName={n.attachmentName}
+                    label="ไฟล์แนบประกอบข่าว"
                   />
                   <div className="flex items-center justify-between">
                     <label className="inline-flex items-center gap-2 text-xs">

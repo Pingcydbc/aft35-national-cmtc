@@ -78,9 +78,10 @@ model News {
   category      NewsCategory @default(NEWS)
   excerpt       String
   content       String
-  coverImage    String?
-  attachmentUrl String?
-  isFeatured    Boolean      @default(false)
+  coverImage     String?
+  attachmentUrl  String?
+  attachmentName String?
+  isFeatured     Boolean      @default(false)
   views         Int          @default(0)
   publishedAt   DateTime     @default(now())
   createdAt     DateTime     @default(now())
@@ -130,6 +131,8 @@ model Competition {
   coordinatorName  String
   coordinatorPhone String
   committeeChair   String
+  attachmentUrl    String?
+  attachmentName   String?
   venueId          Int
   venue            Venue           @relation(fields: [venueId], references: [id], onDelete: Cascade)
   createdAt        DateTime        @default(now())
@@ -194,12 +197,23 @@ model Coordinator {
 }
 
 model InfoPage {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  title          String
+  subtitle       String
+  content        String
+  attachmentUrl  String?
+  attachmentName String?
+  updatedAt      DateTime @updatedAt
+}
+
+model UploadedFile {
   id        Int      @id @default(autoincrement())
-  slug      String   @unique
-  title     String
-  subtitle  String
-  content   String
-  updatedAt DateTime @updatedAt
+  fileName  String
+  mimeType  String
+  sizeBytes Int
+  data      Bytes
+  createdAt DateTime @default(now())
 }
 
 model ContactMessage {

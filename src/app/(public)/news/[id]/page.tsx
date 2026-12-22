@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Eye, Newspaper } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AttachmentBox } from "@/components/AttachmentBox";
 import { prisma } from "@/lib/prisma";
 import { formatThaiDate, NEWS_CATEGORY_LABELS } from "@/lib/labels";
 
@@ -81,6 +82,16 @@ export default async function NewsDetailPage({
             {item.content}
           </div>
 
+          {item.attachmentUrl && (
+            <div className="mt-6">
+              <AttachmentBox
+                url={item.attachmentUrl}
+                name={item.attachmentName}
+                title="เอกสารแนบประกอบข่าว"
+              />
+            </div>
+          )}
+
           <div className="mt-8 pt-5 border-t border-[#e6e3d9] flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/news"
@@ -89,14 +100,6 @@ export default async function NewsDetailPage({
               <ArrowLeft className="w-4 h-4" />
               กลับหน้ารวมข่าวสาร
             </Link>
-            {item.attachmentUrl && (
-              <Link
-                href={item.attachmentUrl}
-                className="rounded-[10px] bg-[#e3a72f] hover:bg-[#c98d16] text-[#450a0a] font-semibold px-4 py-2 text-sm"
-              >
-                เปิดเอกสารที่เกี่ยวข้อง
-              </Link>
-            )}
           </div>
         </article>
 

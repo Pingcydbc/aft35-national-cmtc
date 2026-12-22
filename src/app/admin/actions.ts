@@ -39,6 +39,8 @@ export async function createNewsAction(formData: FormData) {
   const category = String(formData.get("category") || "NEWS") as NewsCategory;
   const excerpt = String(formData.get("excerpt") || "").trim();
   const content = String(formData.get("content") || "").trim();
+  const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
+  const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const isFeatured = formData.get("isFeatured") === "on";
   if (!title || !excerpt || !content) return;
 
@@ -49,6 +51,8 @@ export async function createNewsAction(formData: FormData) {
       excerpt,
       content,
       coverImage: "/images/news-1.svg",
+      attachmentUrl,
+      attachmentName,
       isFeatured,
     },
   });
@@ -63,12 +67,14 @@ export async function updateNewsAction(formData: FormData) {
   const category = String(formData.get("category") || "NEWS") as NewsCategory;
   const excerpt = String(formData.get("excerpt") || "").trim();
   const content = String(formData.get("content") || "").trim();
+  const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
+  const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const isFeatured = formData.get("isFeatured") === "on";
   if (!id || !title || !excerpt || !content) return;
 
   await prisma.news.update({
     where: { id },
-    data: { title, category, excerpt, content, isFeatured },
+    data: { title, category, excerpt, content, attachmentUrl, attachmentName, isFeatured },
   });
   revalidatePublicAll();
   revalidatePath(`/news/${id}`);
@@ -167,6 +173,8 @@ export async function createCompetitionAction(formData: FormData) {
   const coordinatorName = String(formData.get("coordinatorName") || "-").trim();
   const coordinatorPhone = String(formData.get("coordinatorPhone") || "-").trim();
   const committeeChair = String(formData.get("committeeChair") || coordinatorName).trim();
+  const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
+  const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const venueId = Number(formData.get("venueId"));
 
   if (!code || !title || !venueId) return;
@@ -186,6 +194,8 @@ export async function createCompetitionAction(formData: FormData) {
       coordinatorName,
       coordinatorPhone,
       committeeChair,
+      attachmentUrl,
+      attachmentName,
       venueId,
     },
   });
@@ -209,6 +219,8 @@ export async function updateCompetitionAction(formData: FormData) {
   const coordinatorName = String(formData.get("coordinatorName") || "-").trim();
   const coordinatorPhone = String(formData.get("coordinatorPhone") || "-").trim();
   const committeeChair = String(formData.get("committeeChair") || "-").trim();
+  const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
+  const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const venueId = Number(formData.get("venueId"));
 
   if (!id || !code || !title || !venueId) return;
@@ -229,6 +241,8 @@ export async function updateCompetitionAction(formData: FormData) {
       coordinatorName,
       coordinatorPhone,
       committeeChair,
+      attachmentUrl,
+      attachmentName,
       venueId,
     },
   });
@@ -526,13 +540,16 @@ export async function updateInfoPageAction(formData: FormData) {
   const title = String(formData.get("title") || "").trim();
   const subtitle = String(formData.get("subtitle") || "").trim();
   const content = String(formData.get("content") || "").trim();
+  const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
+  const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
 
   if (!slug || !title) return;
 
   await prisma.infoPage.update({
     where: { slug },
-    data: { title, subtitle, content },
+    data: { title, subtitle, content, attachmentUrl, attachmentName },
   });
+  revalidateTag("site-data");
   revalidatePath(`/info/${slug}`);
   revalidatePath("/admin/pages");
 }

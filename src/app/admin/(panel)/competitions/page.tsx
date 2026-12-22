@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Download, FileSpreadsheet, Pencil, Search, Trash2 } from "lucide-react";
 import { AdminForm } from "@/components/AdminForm";
+import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   createCompetitionAction,
   deleteCompetitionAction,
@@ -170,6 +171,14 @@ export default async function AdminCompetitionsPage({
               placeholder="เวลาแข่งขัน"
               className="sm:col-span-2 rounded-[10px] border border-[#e6e3d9] px-3 py-2 text-sm"
             />
+            <div className="sm:col-span-2 lg:col-span-3">
+              <FileAttachmentField
+                urlName="attachmentUrl"
+                fileNameField="attachmentName"
+                compact
+                label="ไฟล์เกณฑ์การแข่งขัน / เอกสารแนบ (ไม่บังคับ)"
+              />
+            </div>
           </div>
           <button
             type="submit"
@@ -355,6 +364,16 @@ export default async function AdminCompetitionsPage({
                     placeholder="คณะกรรมการดำเนินงาน"
                     className="rounded-[10px] border border-[#e6e3d9] px-3 py-1.5 text-xs"
                   />
+                  <div className="sm:col-span-2 lg:col-span-4">
+                    <FileAttachmentField
+                      urlName="attachmentUrl"
+                      fileNameField="attachmentName"
+                      compact
+                      initialUrl={c.attachmentUrl}
+                      initialFileName={c.attachmentName}
+                      label="ไฟล์เกณฑ์การแข่งขัน / เอกสารแนบ"
+                    />
+                  </div>
                   <div className="sm:col-span-2 lg:col-span-4 text-right">
                     <button
                       type="submit"
