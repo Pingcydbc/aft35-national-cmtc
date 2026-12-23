@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
   <defs>
     <linearGradient id="n2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0c4a6e"/>
-      <stop offset="55%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
+      <stop offset="0%" stop-color="#6b0f3a"/>
+      <stop offset="55%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
   <rect width="600" height="400" fill="url(#n2)"/>
   <circle cx="120" cy="310" r="110" fill="#ffffff" opacity="0.14"/>
-  <rect x="50" y="110" width="500" height="180" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(224,242,254,0.4)"/>
-  <text x="300" y="192" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="22" font-weight="700">ทำเนียบที่พักจังหวัดเชียงใหม่</text>
+  <rect x="50" y="110" width="500" height="180" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(252,231,243,0.4)"/>
+  <text x="300" y="192" text-anchor="middle" fill="#fce7f3" font-family="sans-serif" font-size="22" font-weight="700">ทำเนียบที่พักจังหวัดเชียงใหม่</text>
   <text x="300" y="232" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18">รองรับผู้เข้าแข่งขันทั่วประเทศ</text>
 </svg>

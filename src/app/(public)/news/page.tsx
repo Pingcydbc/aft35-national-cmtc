@@ -119,11 +119,20 @@ export default async function NewsPage({
                 className="group rounded-2xl bg-white border border-[var(--border-subtle)] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
               >
                 <Link href={`/news/${item.id}`} className="block aspect-video bg-[var(--bg-tint-100)] overflow-hidden">
-                  <img
-                    src={item.coverImage || "/images/news-1.svg"}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                  {item.coverImage ? (
+                    <img
+                      src={item.coverImage}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[var(--brand-900)] via-[var(--brand-700)] to-[var(--brand-500)] text-white flex flex-col items-center justify-center gap-2 p-6 text-center">
+                      <Newspaper className="w-9 h-9 text-[var(--accent-200)]" />
+                      <span className="text-xs font-semibold text-[var(--accent-100)]">
+                        {NEWS_CATEGORY_LABELS[item.category]}
+                      </span>
+                    </div>
+                  )}
                 </Link>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>

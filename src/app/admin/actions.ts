@@ -35,6 +35,7 @@ function revalidatePublicAll() {
   revalidatePath("/venues");
   revalidatePath("/accommodation");
   revalidatePath("/documents");
+  revalidatePath("/gallery");
   revalidatePath("/contact");
   revalidatePath("/admin");
 }
@@ -46,6 +47,7 @@ export async function createNewsAction(formData: FormData) {
   const category = String(formData.get("category") || "NEWS") as NewsCategory;
   const excerpt = String(formData.get("excerpt") || "").trim();
   const content = String(formData.get("content") || "").trim();
+  const coverImage = String(formData.get("coverImage") || "").trim() || null;
   const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
   const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const isFeatured = formData.get("isFeatured") === "on";
@@ -57,7 +59,7 @@ export async function createNewsAction(formData: FormData) {
       category,
       excerpt,
       content,
-      coverImage: "/images/news-1.svg",
+      coverImage,
       attachmentUrl,
       attachmentName,
       isFeatured,
@@ -74,6 +76,7 @@ export async function updateNewsAction(formData: FormData) {
   const category = String(formData.get("category") || "NEWS") as NewsCategory;
   const excerpt = String(formData.get("excerpt") || "").trim();
   const content = String(formData.get("content") || "").trim();
+  const coverImage = String(formData.get("coverImage") || "").trim() || null;
   const attachmentUrl = String(formData.get("attachmentUrl") || "").trim() || null;
   const attachmentName = String(formData.get("attachmentName") || "").trim() || null;
   const isFeatured = formData.get("isFeatured") === "on";
@@ -81,7 +84,16 @@ export async function updateNewsAction(formData: FormData) {
 
   await prisma.news.update({
     where: { id },
-    data: { title, category, excerpt, content, attachmentUrl, attachmentName, isFeatured },
+    data: {
+      title,
+      category,
+      excerpt,
+      content,
+      coverImage,
+      attachmentUrl,
+      attachmentName,
+      isFeatured,
+    },
   });
   revalidatePublicAll();
   revalidatePath(`/news/${id}`);
@@ -657,4 +669,169 @@ export async function updateAdminAccountAction(formData: FormData) {
 
   revalidatePath("/admin");
   revalidatePath("/admin/pages");
+}
+
+// --- GALLERY ALBUMS & PHOTOS ---
+export async function createAlbumAction(formData: FormData) {
+  await requireAdmin();
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "ภาพกิจกรรม").trim();
+  const eventDate = String(formData.get("eventDate") || "ก.พ. 2570").trim();
+  const coverUrl =
+    String(formData.get("coverUrl") || "").trim() || "/images/gallery-1.svg";
+  if (!title) return;
+
+  await prisma.album.create({
+    data: { title, category, eventDate, coverUrl },
+  });
+  revalidatePublicAll();
+  revalidatePath("/admin/gallery");
+}
+
+export async function updateAlbumAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const title = String(formData.get("title") || "").trim();
+  const category = String(formData.get("category") || "ภาพกิจกรรม").trim();
+  const eventDate = String(formData.get("eventDate") || "ก.พ. 2570").trim();
+  const coverUrl =
+    String(formData.get("coverUrl") || "").trim() || "/images/gallery-1.svg";
+  if (!id || !title) return;
+
+  await prisma.album.update({
+    where: { id },
+    data: { title, category, eventDate, coverUrl },
+  });
+  revalidatePublicAll();
+  revalidatePath(`/gallery/${id}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function deleteAlbumAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (!id) return;
+
+  await prisma.album.delete({ where: { id } });
+  revalidatePublicAll();
+  revalidatePath(`/gallery/${id}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function addAlbumPhotosBulkAction(
+  albumId: number,
+  items: Array<{ title: string; imageUrl: string }>
+) {
+  await requireAdmin();
+  if (!albumId || items.length === 0) return;
+
+  const lastPhoto = await prisma.albumPhoto.findFirst({
+    where: { albumId },
+    orderBy: { sortOrder: "desc" },
+    select: { sortOrder: true },
+  });
+  const baseOrder = lastPhoto?.sortOrder ?? 0;
+
+  await prisma.albumPhoto.createMany({
+    data: items.map((item, idx) => ({
+      albumId,
+      title: item.title.trim() || "ภาพกิจกรรม",
+      imageUrl: item.imageUrl.trim(),
+      sortOrder: baseOrder + idx + 1,
+    })),
+  });
+
+  const album = await prisma.album.findUnique({
+    where: { id: albumId },
+    select: { coverUrl: true },
+  });
+  if (
+    album &&
+    items[0]?.imageUrl &&
+    (!album.coverUrl || album.coverUrl.endsWith(".svg"))
+  ) {
+    await prisma.album.update({
+      where: { id: albumId },
+      data: { coverUrl: items[0].imageUrl },
+    });
+  }
+
+  revalidatePublicAll();
+  revalidatePath(`/gallery/${albumId}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function addAlbumPhotoAction(formData: FormData) {
+  await requireAdmin();
+  const albumId = Number(formData.get("albumId"));
+  const title = String(formData.get("title") || "ภาพกิจกรรม").trim();
+  const imageUrl = String(formData.get("imageUrl") || "").trim();
+  if (!albumId || !imageUrl) return;
+
+  const lastPhoto = await prisma.albumPhoto.findFirst({
+    where: { albumId },
+    orderBy: { sortOrder: "desc" },
+    select: { sortOrder: true },
+  });
+
+  await prisma.albumPhoto.create({
+    data: {
+      albumId,
+      title,
+      imageUrl,
+      sortOrder: (lastPhoto?.sortOrder ?? 0) + 1,
+    },
+  });
+
+  revalidatePublicAll();
+  revalidatePath(`/gallery/${albumId}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function updateAlbumPhotoAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const albumId = Number(formData.get("albumId"));
+  const title = String(formData.get("title") || "ภาพกิจกรรม").trim();
+  const imageUrl = String(formData.get("imageUrl") || "").trim();
+  const sortOrder = Number(formData.get("sortOrder") || 0);
+  if (!id || !imageUrl) return;
+
+  await prisma.albumPhoto.update({
+    where: { id },
+    data: { title, imageUrl, sortOrder },
+  });
+
+  revalidatePublicAll();
+  if (albumId) revalidatePath(`/gallery/${albumId}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function setAlbumCoverAction(formData: FormData) {
+  await requireAdmin();
+  const albumId = Number(formData.get("albumId"));
+  const coverUrl = String(formData.get("coverUrl") || "").trim();
+  if (!albumId || !coverUrl) return;
+
+  await prisma.album.update({
+    where: { id: albumId },
+    data: { coverUrl },
+  });
+
+  revalidatePublicAll();
+  revalidatePath(`/gallery/${albumId}`);
+  revalidatePath("/admin/gallery");
+}
+
+export async function deleteAlbumPhotoAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const albumId = Number(formData.get("albumId"));
+  if (!id) return;
+
+  await prisma.albumPhoto.delete({ where: { id } });
+
+  revalidatePublicAll();
+  if (albumId) revalidatePath(`/gallery/${albumId}`);
+  revalidatePath("/admin/gallery");
 }

@@ -4,6 +4,7 @@ import {
   BookOpen,
   Calendar,
   FileSpreadsheet,
+  Images,
   Mail,
   MapPin,
   Newspaper,
@@ -23,6 +24,7 @@ export default async function AdminDashboardPage() {
     scheduleCount,
     accCount,
     docCount,
+    photoCount,
     unreadMessages,
     recentMessages,
   ] = await Promise.all([
@@ -32,6 +34,7 @@ export default async function AdminDashboardPage() {
     prisma.scheduleItem.count().catch(() => 0),
     prisma.accommodation.count().catch(() => 0),
     prisma.documentItem.count().catch(() => 0),
+    prisma.albumPhoto.count().catch(() => 0),
     prisma.contactMessage.count({ where: { isRead: false } }).catch(() => 0),
     prisma.contactMessage
       .findMany({ orderBy: { createdAt: "desc" }, take: 5 })
@@ -43,6 +46,7 @@ export default async function AdminDashboardPage() {
     { href: "/admin/venues", label: "สนามแข่งขัน", count: venueCount, icon: MapPin },
     { href: "/admin/schedule", label: "กำหนดการ", count: scheduleCount, icon: Calendar },
     { href: "/admin/news", label: "ข่าวประชาสัมพันธ์", count: newsCount, icon: Newspaper },
+    { href: "/admin/gallery", label: "ภาพกิจกรรม", count: photoCount, icon: Images },
     { href: "/admin/accommodation", label: "ที่พัก", count: accCount, icon: BedDouble },
     { href: "/admin/documents", label: "เอกสาร/สูจิบัตร", count: docCount, icon: BookOpen },
     { href: "/admin/messages", label: "ข้อความยังไม่อ่าน", count: unreadMessages, icon: Mail },

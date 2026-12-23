@@ -1,6 +1,7 @@
 import { Pencil, Star, Trash2 } from "lucide-react";
 import { AdminForm } from "@/components/AdminForm";
 import { FileAttachmentField } from "@/components/FileAttachmentField";
+import { ImageUploadField } from "@/components/ImageUploadField";
 import {
   createNewsAction,
   deleteNewsAction,
@@ -11,6 +12,14 @@ import { formatThaiDate, NEWS_CATEGORY_LABELS } from "@/lib/labels";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+
+const NEWS_IMAGE_PRESETS = [
+  { label: "ข่าวทั่วไป", url: "/images/news-featured.svg" },
+  { label: "ประกาศกรรมการ", url: "/images/news-1.svg" },
+  { label: "ทำเนียบที่พัก", url: "/images/news-2.svg" },
+  { label: "ระเบียบเบิกจ่าย", url: "/images/news-3.svg" },
+  { label: "ประมวลภาพ", url: "/images/news-4.svg" },
+];
 
 export default async function AdminNewsPage() {
 
@@ -71,6 +80,12 @@ export default async function AdminNewsPage() {
               className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-2 text-sm"
             />
           </div>
+          <ImageUploadField
+            name="coverImage"
+            initialValue="/images/news-1.svg"
+            label="รูปปกข่าว (อัปโหลดรูปจริง เลือกรูปสำเร็จรูป หรือกดล้างรูปเพื่อใช้การ์ดสีตามธีม)"
+            presets={NEWS_IMAGE_PRESETS}
+          />
           <FileAttachmentField
             urlName="attachmentUrl"
             fileNameField="attachmentName"
@@ -96,15 +111,28 @@ export default async function AdminNewsPage() {
               key={n.id}
               className="rounded-2xl bg-white border border-[var(--border-subtle)] p-4 shadow-sm space-y-3"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div className="text-xs text-[var(--muted)]">
-                    <span className="font-semibold text-[var(--brand-500)]">
-                      {NEWS_CATEGORY_LABELS[n.category]}
-                    </span>{" "}
-                    · {formatThaiDate(n.publishedAt)}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  {n.coverImage ? (
+                    <img
+                      src={n.coverImage}
+                      alt={n.title}
+                      className="w-16 h-11 rounded-lg object-cover border border-[var(--border-subtle)] shrink-0"
+                    />
+                  ) : (
+                    <div className="w-16 h-11 rounded-lg bg-gradient-to-br from-[var(--brand-900)] to-[var(--brand-500)] shrink-0 flex items-center justify-center text-[10px] text-white/90 font-semibold">
+                      ไม่มีปก
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-xs text-[var(--muted)]">
+                      <span className="font-semibold text-[var(--brand-500)]">
+                        {NEWS_CATEGORY_LABELS[n.category]}
+                      </span>{" "}
+                      · {formatThaiDate(n.publishedAt)}
+                    </div>
+                    <div className="font-medium text-[var(--brand-900)] mt-0.5 truncate">{n.title}</div>
                   </div>
-                  <div className="font-medium text-[var(--brand-900)] mt-0.5">{n.title}</div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <AdminForm
@@ -183,6 +211,13 @@ export default async function AdminNewsPage() {
                     rows={3}
                     defaultValue={n.content}
                     className="w-full rounded-[10px] border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
+                  />
+                  <ImageUploadField
+                    name="coverImage"
+                    compact
+                    initialValue={n.coverImage}
+                    label="รูปปกข่าว"
+                    presets={NEWS_IMAGE_PRESETS}
                   />
                   <FileAttachmentField
                     urlName="attachmentUrl"

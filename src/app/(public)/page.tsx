@@ -434,11 +434,20 @@ export default async function HomePage() {
                   href={`/news/${item.id}`}
                   className="group flex gap-3.5 rounded-2xl bg-white border border-[var(--border-subtle)] p-3 hover:border-[var(--accent-400)] hover:bg-gradient-to-r hover:from-white hover:to-[var(--bg-tint-50)] hover:shadow-md transition-all"
                 >
-                  <img
-                    src={item.coverImage || "/images/news-1.svg"}
-                    alt={item.title}
-                    className="w-28 h-20 rounded-xl object-cover shrink-0 bg-[var(--bg-tint-100)]"
-                  />
+                  {item.coverImage ? (
+                    <img
+                      src={item.coverImage}
+                      alt={item.title}
+                      className="w-28 h-20 rounded-xl object-cover shrink-0 bg-[var(--bg-tint-100)]"
+                    />
+                  ) : (
+                    <div className="w-28 h-20 rounded-xl shrink-0 bg-gradient-to-br from-[var(--brand-900)] via-[var(--brand-700)] to-[var(--brand-500)] text-white/95 flex flex-col items-center justify-center gap-1 p-2 text-center">
+                      <FileText className="w-5 h-5 text-[var(--accent-200)]" />
+                      <span className="text-[10px] font-semibold line-clamp-1">
+                        {NEWS_CATEGORY_LABELS[item.category]}
+                      </span>
+                    </div>
+                  )}
                   <div className="min-w-0 flex flex-col justify-between">
                     <div>
                       <span className="inline-block rounded-full bg-[var(--bg-tint-100)] text-[var(--brand-800)] px-2.5 py-0.5 text-[11px] font-semibold">
