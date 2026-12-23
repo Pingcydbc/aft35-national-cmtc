@@ -84,10 +84,20 @@ interface VehicleDomRefs {
 
 export function HeroBackdrop({
   variant = "full",
+  logoUrl,
+  competitionsCount,
+  venuesCount,
+  daysCount = 5,
 }: {
   variant?: "full" | "compact";
+  logoUrl?: string;
+  competitionsCount?: number;
+  venuesCount?: number;
+  daysCount?: number;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const artStageRef = useRef<HTMLDivElement | null>(null);
+  const overlayStageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const vehicleRefs = useRef<Record<"tram" | "songthaew", VehicleDomRefs>>({
     tram: { outer: null, chassis: null, rearWheel: null, frontWheel: null, shadow: null },
@@ -104,7 +114,6 @@ export function HeroBackdrop({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
 
     let animId = 0;
     let width = 0;
@@ -126,10 +135,28 @@ export function HeroBackdrop({
     const fireflyCount = variant === "full" ? 28 : 14;
     const fireflies: Firefly[] = [];
 
+    const syncStageCover = (cw: number, ch: number) => {
+      const coverScale = Math.max(cw / 1344, ch / 756);
+      const stageW = 1344 * coverScale;
+      const stageH = 756 * coverScale;
+      const anchorY = variant === "compact" ? 0.45 : 0.24;
+      const topPx = -((stageH - ch) * anchorY);
+      const apply = (el: HTMLDivElement | null) => {
+        if (!el) return;
+        el.style.width = `${stageW.toFixed(2)}px`;
+        el.style.height = `${stageH.toFixed(2)}px`;
+        el.style.top = `${topPx.toFixed(2)}px`;
+        el.style.transform = "none";
+      };
+      apply(artStageRef.current);
+      apply(overlayStageRef.current);
+    };
+
     const resetSize = () => {
-      const rect = canvas.getBoundingClientRect();
+      const rect = container.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
+      syncStageCover(width, height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -150,12 +177,19 @@ export function HeroBackdrop({
     });
 
     resetSize();
+    const ro = new ResizeObserver(() => resetSize());
+    ro.observe(container);
+
+    if (prefersReduced) {
+      return () => {
+        ro.disconnect();
+        observer.disconnect();
+      };
+    }
+
     for (let i = 0; i < fireflyCount; i++) {
       fireflies.push(spawnFirefly(true));
     }
-
-    const ro = new ResizeObserver(() => resetSize());
-    ro.observe(canvas);
 
     const speedFactor = variant === "compact" ? 0.72 : 1;
     const runtime = VEHICLES.map((spec) => {
@@ -303,6 +337,7 @@ export function HeroBackdrop({
   }, [variant]);
 
   const isCompact = variant === "compact";
+  const stageClass = `hero-stage-cover${isCompact ? " is-compact" : ""}`;
 
   return (
     <div
@@ -310,194 +345,292 @@ export function HeroBackdrop({
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none"
     >
-      {/* Static Theme Artwork Layer (locked 1:1 with xMaxYMid slice overlay) */}
-      <div className="hero-art-layer" />
-
-      {/* Pixel-Aligned Light Beams Tracing Artwork Objects (1344x756) */}
-      <svg
-        viewBox="0 0 1344 756"
-        preserveAspectRatio="xMaxYMid slice"
-        className="absolute inset-0 w-full h-full mix-blend-screen"
-      >
-        <defs>
-          <filter id="beamGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <linearGradient id="goldBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#fde68a" />
-            <stop offset="50%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#fbbf24" />
-          </linearGradient>
-        </defs>
-
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#beamGlow)">
-          {/* Upper-right glowing portal rings */}
-          <ellipse
-            cx="998"
-            cy="212"
-            rx="165"
-            ry="76"
-            transform="rotate(-18 998 212)"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.6"
-            className="trace-orbit"
-          />
-          <ellipse
-            cx="998"
-            cy="212"
-            rx="154"
-            ry="68"
-            transform="rotate(26 998 212)"
-            stroke="var(--accent-300)"
-            strokeWidth="2"
-            className="trace-medium"
-          />
-          <circle
-            cx="998"
-            cy="212"
-            r="102"
-            stroke="#fff7cc"
-            strokeWidth="2.2"
-            className="trace-fast"
-          />
-
-          {/* Bo Sang Umbrellas orbital light traces */}
-          <ellipse
-            cx="462"
-            cy="556"
-            rx="76"
-            ry="27"
-            transform="rotate(14 462 556)"
-            stroke="url(#goldBeam)"
-            strokeWidth="2"
-            className="trace-fast"
-          />
-          <ellipse
-            cx="656"
-            cy="562"
-            rx="94"
-            ry="33"
-            transform="rotate(-22 656 562)"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.4"
-            className="trace-medium"
-          />
-          <ellipse
-            cx="1225"
-            cy="118"
-            rx="72"
-            ry="25"
-            transform="rotate(22 1225 118)"
-            stroke="url(#goldBeam)"
-            strokeWidth="2"
-            className="trace-orbit"
-          />
-
-          {/* Flowing golden energy ribbons (sky & beneath umbrellas) */}
-          <path
-            d="M 40 165 Q 260 115 475 4"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.2"
-            className="trace-ribbon"
-          />
-          <path
-            d="M 0 545 C 180 540, 320 695, 510 660 C 640 635, 705 565, 765 510"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.8"
-            className="trace-ribbon"
-          />
-          <path
-            d="M 1160 515 C 1225 495, 1300 475, 1295 435 C 1290 400, 1225 380, 1200 355"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.4"
-            className="trace-medium"
-          />
-
-          {/* Wat Phra That Doi Suthep spire & roof light contour */}
-          <path
-            d="M 730 492 L 748 370 L 806 186 L 864 370 L 884 492"
-            stroke="#fde68a"
-            strokeWidth="2"
-            className="trace-medium"
-          />
-
-          {/* Tha Phae Gate brick wall cyber-circuit traces */}
-          <path
-            d="M 785 605 L 870 605 L 892 586 L 948 586"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.4"
-            className="trace-fast"
-          />
-          <path
-            d="M 795 628 L 898 628 L 918 610 L 948 610"
-            stroke="var(--accent-300)"
-            strokeWidth="2"
-            className="trace-medium"
-          />
-          <path
-            d="M 1122 595 L 1225 595 L 1255 572 L 1328 572"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.4"
-            className="trace-fast"
-          />
-          <path
-            d="M 1122 618 L 1245 618 L 1272 634 L 1335 634"
-            stroke="var(--accent-300)"
-            strokeWidth="2"
-            className="trace-medium"
-          />
-
-          {/* Road light streams rushing into Tha Phae Gate */}
-          <path
-            d="M 690 756 L 965 695 L 1030 665"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.6"
-            className="trace-fast"
-          />
-          <path
-            d="M 780 756 L 985 702 L 1042 668"
-            stroke="var(--accent-300)"
-            strokeWidth="2.2"
-            className="trace-medium"
-          />
-          <path
-            d="M 1055 756 L 1042 708 L 1035 668"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.4"
-            className="trace-fast"
-          />
-
-          {/* Vertical light streaks rising behind Tha Phae Gate */}
-          <path
-            d="M 955 505 L 955 430"
-            stroke="#fff7cc"
-            strokeWidth="2"
-            className="trace-fast"
-          />
-          <path
-            d="M 1020 495 L 1020 395"
-            stroke="url(#goldBeam)"
-            strokeWidth="2.2"
-            className="trace-medium"
-          />
-          <path
-            d="M 1045 510 L 1045 445"
-            stroke="var(--accent-300)"
-            strokeWidth="2"
-            className="trace-fast"
-          />
-        </g>
-      </svg>
+      {/* Synchronized 16:9 Artwork Stage (locked 1:1 with overlay SVG across every screen size) */}
+      <div ref={artStageRef} className={stageClass}>
+        <div className="hero-art-layer" />
+      </div>
 
       {/* Balanced Readability Scrim */}
       <div className="hero-art-scrim" />
 
-      {/* Soft Portal Ambient Glow */}
-      <div className="hero-portal-aura" />
+      {/* Synchronized Overlay Stage: Light Traces + Portal-Locked Emblem */}
+      <div ref={overlayStageRef} className={stageClass}>
+        <svg
+          viewBox="0 0 1344 756"
+          className="absolute inset-0 w-full h-full"
+        >
+          <defs>
+            <filter id="beamGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="goldBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#fde68a" />
+              <stop offset="50%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#fbbf24" />
+            </linearGradient>
+            <radialGradient id="portalInnerAura" cx="50%" cy="50%" r="50%">
+              <stop offset="50%" stopColor="#fffbeb" stopOpacity="0.22" />
+              <stop offset="75%" stopColor="#fbbf24" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#beamGlow)" style={{ mixBlendMode: "screen" }}>
+            {/* Upper-right glowing portal rings */}
+            <ellipse
+              cx="1006"
+              cy="213"
+              rx="165"
+              ry="76"
+              transform="rotate(-18 1006 213)"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.6"
+              className="trace-orbit"
+            />
+            <ellipse
+              cx="1006"
+              cy="213"
+              rx="154"
+              ry="68"
+              transform="rotate(26 1006 213)"
+              stroke="var(--accent-300)"
+              strokeWidth="2"
+              className="trace-medium"
+            />
+            <circle
+              cx="1006"
+              cy="213"
+              r="98"
+              stroke="#fff7cc"
+              strokeWidth="2.2"
+              className="trace-fast"
+            />
+
+            {/* Bo Sang Umbrellas orbital light traces */}
+            <ellipse
+              cx="462"
+              cy="556"
+              rx="76"
+              ry="27"
+              transform="rotate(14 462 556)"
+              stroke="url(#goldBeam)"
+              strokeWidth="2"
+              className="trace-fast"
+            />
+            <ellipse
+              cx="656"
+              cy="562"
+              rx="94"
+              ry="33"
+              transform="rotate(-22 656 562)"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.4"
+              className="trace-medium"
+            />
+            <ellipse
+              cx="1225"
+              cy="118"
+              rx="72"
+              ry="25"
+              transform="rotate(22 1225 118)"
+              stroke="url(#goldBeam)"
+              strokeWidth="2"
+              className="trace-orbit"
+            />
+
+            {/* Flowing golden energy ribbons (sky & beneath umbrellas) */}
+            <path
+              d="M 40 165 Q 260 115 475 4"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.2"
+              className="trace-ribbon"
+            />
+            <path
+              d="M 0 545 C 180 540, 320 695, 510 660 C 640 635, 705 565, 765 510"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.8"
+              className="trace-ribbon"
+            />
+            <path
+              d="M 1160 515 C 1225 495, 1300 475, 1295 435 C 1290 400, 1225 380, 1200 355"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.4"
+              className="trace-medium"
+            />
+
+            {/* Wat Phra That Doi Suthep spire & roof light contour */}
+            <path
+              d="M 730 492 L 748 370 L 806 186 L 864 370 L 884 492"
+              stroke="#fde68a"
+              strokeWidth="2"
+              className="trace-medium"
+            />
+
+            {/* Tha Phae Gate brick wall cyber-circuit traces */}
+            <path
+              d="M 785 605 L 870 605 L 892 586 L 948 586"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.4"
+              className="trace-fast"
+            />
+            <path
+              d="M 795 628 L 898 628 L 918 610 L 948 610"
+              stroke="var(--accent-300)"
+              strokeWidth="2"
+              className="trace-medium"
+            />
+            <path
+              d="M 1122 595 L 1225 595 L 1255 572 L 1328 572"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.4"
+              className="trace-fast"
+            />
+            <path
+              d="M 1122 618 L 1245 618 L 1272 634 L 1335 634"
+              stroke="var(--accent-300)"
+              strokeWidth="2"
+              className="trace-medium"
+            />
+
+            {/* Road light streams rushing into Tha Phae Gate */}
+            <path
+              d="M 690 756 L 965 695 L 1030 665"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.6"
+              className="trace-fast"
+            />
+            <path
+              d="M 780 756 L 985 702 L 1042 668"
+              stroke="var(--accent-300)"
+              strokeWidth="2.2"
+              className="trace-medium"
+            />
+            <path
+              d="M 1055 756 L 1042 708 L 1035 668"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.4"
+              className="trace-fast"
+            />
+
+            {/* Vertical light streaks rising behind Tha Phae Gate */}
+            <path
+              d="M 955 505 L 955 430"
+              stroke="#fff7cc"
+              strokeWidth="2"
+              className="trace-fast"
+            />
+            <path
+              d="M 1020 495 L 1020 395"
+              stroke="url(#goldBeam)"
+              strokeWidth="2.2"
+              className="trace-medium"
+            />
+            <path
+              d="M 1045 510 L 1045 445"
+              stroke="var(--accent-300)"
+              strokeWidth="2"
+              className="trace-fast"
+            />
+          </g>
+
+          {/* Soft aura & twinkling stars around Portal Emblem (Desktop lg+) */}
+          {!isCompact && logoUrl && (
+            <g className="hidden lg:block">
+              <circle
+                cx="1006"
+                cy="213"
+                r="126"
+                fill="url(#portalInnerAura)"
+                className="svg-transform-center animate-pulse-glow"
+              />
+              <g className="svg-transform-center orbit-spin-reverse" style={{ mixBlendMode: "screen" }}>
+                {[
+                  { x: 910, y: 128, s: 10, d: "0s" },
+                  { x: 1102, y: 126, s: 9, d: "-1.6s" },
+                  { x: 1104, y: 298, s: 10, d: "-3.1s" },
+                  { x: 908, y: 296, s: 8, d: "-4.4s" },
+                ].map((st, idx) => (
+                  <path
+                    key={idx}
+                    d={`M ${st.x} ${st.y - st.s} L ${st.x + st.s * 0.24} ${st.y - st.s * 0.24} L ${st.x + st.s} ${st.y} L ${st.x + st.s * 0.24} ${st.y + st.s * 0.24} L ${st.x} ${st.y + st.s} L ${st.x - st.s * 0.24} ${st.y + st.s * 0.24} L ${st.x - st.s} ${st.y} L ${st.x - st.s * 0.24} ${st.y - st.s * 0.24} Z`}
+                    fill="#fffbeb"
+                    className="svg-transform-center animate-pulse-glow"
+                    style={{ animationDelay: st.d, opacity: 0.7 }}
+                  />
+                ))}
+              </g>
+            </g>
+          )}
+        </svg>
+
+        {/* Portal-Locked HTML Logo Image centered dead-on (1006, 213) at diameter 174 inside 1344x756 stage */}
+        {!isCompact && logoUrl && (
+          <>
+            <img
+              src={logoUrl}
+              alt=""
+              draggable={false}
+              style={{
+                left: "74.8512%",
+                top: "28.1746%",
+                width: "12.9464%",
+                aspectRatio: "1 / 1",
+                transform: "translate(-50%, -50%)",
+              }}
+              className="hidden lg:block absolute rounded-full object-contain drop-shadow-[0_0_18px_rgba(253,224,71,0.45)] pointer-events-none select-none"
+            />
+
+            {competitionsCount !== undefined && (
+              <div
+                style={{
+                  left: "83.25%",
+                  top: "14.6%",
+                  transform: "translate(-50%, -50%)",
+                }}
+                className="hidden lg:block absolute whitespace-nowrap"
+              >
+                <div className="animate-float-delay-1 rounded-full bg-gradient-to-r from-white to-[var(--accent-100)] text-[var(--brand-900)] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[var(--accent-300)]">
+                  {competitionsCount} รายการแข่งขัน
+                </div>
+              </div>
+            )}
+
+            {venuesCount !== undefined && (
+              <div
+                style={{
+                  left: "65.95%",
+                  top: "42%",
+                  transform: "translate(-50%, -50%)",
+                }}
+                className="hidden lg:block absolute whitespace-nowrap"
+              >
+                <div className="animate-float-delay-2 rounded-full bg-gradient-to-r from-white to-[var(--accent-100)] text-[var(--brand-900)] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[var(--accent-300)]">
+                  {venuesCount} สนามแข่งขัน
+                </div>
+              </div>
+            )}
+
+            {competitionsCount !== undefined && (
+              <div
+                style={{
+                  left: "82.25%",
+                  top: "42.6%",
+                  transform: "translate(-50%, -50%)",
+                }}
+                className="hidden lg:block absolute whitespace-nowrap"
+              >
+                <div className="animate-float-delay-3 rounded-full bg-gradient-to-r from-[var(--accent-400)] via-[var(--accent-300)] to-[var(--accent-200)] text-[var(--brand-950)] px-3.5 py-1.5 text-xs font-bold shadow-lg">
+                  {daysCount} วันจัดงาน
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
       {/* Subtle Road Light Sheen for Animated Chiang Mai Vehicles */}
       <div

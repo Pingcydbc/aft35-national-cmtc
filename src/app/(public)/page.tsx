@@ -69,26 +69,48 @@ export default async function HomePage() {
   return (
     <>
       {/* Section 1: Hero */}
-      <section className="hero-scene text-white pt-12 pb-28 md:pt-16 md:pb-32">
-        <HeroBackdrop variant="full" />
+      <section className="hero-scene text-white pt-10 pb-28 md:pt-14 md:pb-32">
+        <HeroBackdrop
+          variant="full"
+          logoUrl={s.heroLogoUrl || "/images/aft35-logo.png"}
+          competitionsCount={data.competitions.length || 75}
+          venuesCount={data.venues.length || 9}
+          daysCount={5}
+        />
         <div className="relative z-10 max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Hero Left */}
-            <div className="lg:col-span-7 space-y-5">
-              <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-md border border-[var(--accent-300)]/45 px-4 py-1 text-xs sm:text-sm font-medium text-[var(--accent-100)] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-                <Sparkles className="w-4 h-4 text-[var(--accent-300)]" />
-                {s.hostName}
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Hero Left Editorial Stack (keeps Right half open so portal + logo shine together) */}
+            <div className="lg:col-span-7 space-y-4">
+              {/* Mobile Emblem (Desktop renders the emblem locked directly inside the background portal ring) */}
+              <div className="flex justify-center lg:hidden pb-1">
+                <div className="relative w-32 h-32 flex items-center justify-center animate-scale-in">
+                  <div className="logo-sunburst" />
+                  <div className="logo-corona-ring" />
+                  <img
+                    src={s.heroLogoUrl || "/images/aft35-logo.png"}
+                    alt={s.brandTitle}
+                    className="animate-float-slow relative z-10 w-24 h-24 rounded-full object-contain drop-shadow-[0_0_16px_var(--accent-glow)]"
+                  />
+                </div>
+              </div>
 
-              <h1 className="animate-fade-up-1 font-head font-semibold text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-white via-[var(--accent-100)] to-[var(--accent-200)] bg-clip-text text-transparent leading-tight drop-shadow-sm">
+              <div className="flex justify-center lg:justify-start">
+                <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-md border border-[var(--accent-300)]/45 px-4 py-1 text-xs sm:text-sm font-medium text-[var(--accent-100)] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                  <Sparkles className="w-4 h-4 text-[var(--accent-300)]" />
+                  {s.hostName}
+                </span>
+              </div>
+
+              <h1 className="animate-fade-up-1 font-head font-semibold text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-white via-[var(--accent-100)] to-[var(--accent-200)] bg-clip-text text-transparent leading-tight drop-shadow-sm text-center lg:text-left">
                 {s.heroTitle}
               </h1>
 
-              <p className="animate-fade-up-2 text-white/90 text-base sm:text-lg max-w-2xl">
+              <p className="animate-fade-up-2 text-white/90 text-base sm:text-lg max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
                 {s.heroSubtitle}
               </p>
 
-              <p className="animate-fade-up-2 text-[var(--accent-200)] italic text-sm sm:text-base border-l-2 border-[var(--accent-400)] pl-3">
+              {/* Motto */}
+              <p className="animate-fade-up-2 text-[var(--accent-200)] italic text-sm sm:text-base border-l-0 lg:border-l-2 border-[var(--accent-400)] lg:pl-3 text-center lg:text-left">
                 {s.motto}
               </p>
 
@@ -123,14 +145,27 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Status Banner */}
-              <div className="animate-fade-up-3 inline-flex items-center gap-2.5 rounded-xl bg-[var(--accent-500)]/20 backdrop-blur-sm border border-[var(--accent-300)]/50 px-4 py-2 text-sm text-[var(--accent-100)]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-300)] animate-pulse" />
-                <span>{s.statusBadge}</span>
+              {/* Status Banner & Mobile Stat Pills (Desktop shows the 3 badges orbiting the Portal Emblem) */}
+              <div className="animate-fade-up-3 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <div className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--accent-500)]/20 backdrop-blur-sm border border-[var(--accent-300)]/45 px-4 py-2 text-sm text-[var(--accent-100)]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-300)] animate-pulse" />
+                  <span>{s.statusBadge}</span>
+                </div>
+                <div className="flex lg:hidden flex-wrap items-center justify-center gap-2">
+                  <span className="rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white px-3 py-1 text-xs font-semibold">
+                    {data.competitions.length || 75} รายการแข่งขัน
+                  </span>
+                  <span className="rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white px-3 py-1 text-xs font-semibold">
+                    {data.venues.length || 9} สนามแข่งขัน
+                  </span>
+                  <span className="rounded-full bg-[var(--accent-400)]/25 backdrop-blur-md border border-[var(--accent-300)]/55 text-[var(--accent-100)] px-3 py-1 text-xs font-semibold">
+                    5 วันจัดงาน
+                  </span>
+                </div>
               </div>
 
               {/* Primary CTAs */}
-              <div className="animate-fade-up-4 flex flex-wrap items-center gap-3 pt-2">
+              <div className="animate-fade-up-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
                 <Link
                   href="/competitions"
                   className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[var(--accent-400)] via-[var(--accent-300)] to-[var(--accent-200)] hover:opacity-95 text-[var(--brand-950)] font-semibold px-5 py-2.5 text-sm sm:text-base shadow-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all"
@@ -155,32 +190,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Hero Right: Orbital Emblem (Desktop) */}
-            <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative animate-scale-in">
-              <div className="relative w-[348px] h-[348px] flex items-center justify-center">
-                <div className="orbit-spin-reverse absolute inset-0 rounded-full border border-dashed border-white/25" />
-                <div className="orbit-spin absolute inset-2 rounded-full portal-conic-ring opacity-85" />
-                <div className="orbit-spin absolute inset-5 rounded-full border border-dashed border-[var(--accent-300)]/70" />
-                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[var(--accent-400)]/35 blur-2xl" />
-
-                <img
-                  src={s.heroLogoUrl || "/images/aft35-logo.png"}
-                  alt={s.brandTitle}
-                  className="animate-float-slow relative z-10 w-60 h-60 rounded-full object-contain drop-shadow-[0_0_28px_var(--accent-glow)]"
-                />
-
-                {/* Floating Stat Badges */}
-                <div className="animate-float-delay-1 absolute -top-2 right-4 z-20 rounded-full bg-gradient-to-r from-white to-[var(--accent-100)] text-[var(--brand-900)] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[var(--accent-300)]">
-                  {data.competitions.length || 75} รายการแข่งขัน
-                </div>
-                <div className="animate-float-delay-2 absolute bottom-8 -left-4 z-20 rounded-full bg-gradient-to-r from-white to-[var(--accent-100)] text-[var(--brand-900)] px-3.5 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[var(--accent-300)]">
-                  {data.venues.length || 9} สนามแข่งขัน
-                </div>
-                <div className="animate-float-delay-3 absolute bottom-2 right-6 z-20 rounded-full bg-gradient-to-r from-[var(--accent-400)] via-[var(--accent-300)] to-[var(--accent-200)] text-[var(--brand-950)] px-3.5 py-1.5 text-xs font-bold shadow-lg">
-                  5 วันจัดงาน
-                </div>
-              </div>
-            </div>
+            {/* Right column intentionally open so Doi Suthep, Tha Phae Gate, and the Portal-Locked Emblem shine */}
+            <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
           </div>
         </div>
       </section>

@@ -327,13 +327,39 @@ textarea:focus-visible {
   }
 }
 
+.hero-stage-cover {
+  position: absolute;
+  right: 0;
+  top: 24%;
+  transform: translateY(-24%);
+  aspect-ratio: 1344 / 756;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+
+.hero-stage-cover.is-compact {
+  top: 45%;
+  transform: translateY(-45%);
+}
+
 .hero-art-layer {
   position: absolute;
   inset: 0;
   background-image: var(--hero-bg-image);
-  background-size: cover;
-  background-position: right center;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
   pointer-events: none;
+}
+
+.svg-transform-center {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .hero-art-scrim {
@@ -444,6 +470,141 @@ textarea:focus-visible {
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+@keyframes logoSunburstSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes logoSunburstSpinReverse {
+  from {
+    transform: rotate(360deg) scale(1.03);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.97);
+  }
+  to {
+    transform: rotate(0deg) scale(1.03);
+  }
+}
+
+@keyframes logoCoronaPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes logoSparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.92) rotate(35deg);
+  }
+}
+
+.logo-sunburst {
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg 10deg,
+    rgba(254, 240, 138, 0.16) 12deg 15deg,
+    rgba(255, 255, 255, 0) 17deg 28deg,
+    var(--accent-glow) 31deg 34deg,
+    rgba(255, 255, 255, 0.18) 35.5deg 36.5deg,
+    rgba(255, 255, 255, 0) 38deg 52deg
+  );
+  -webkit-mask: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.75) 28%,
+    rgba(0, 0, 0, 0.35) 54%,
+    transparent 74%
+  );
+  mask: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.75) 28%,
+    rgba(0, 0, 0, 0.35) 54%,
+    transparent 74%
+  );
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  animation: logoSunburstSpin 42s linear infinite;
+  pointer-events: none;
+}
+
+.logo-sunburst-reverse {
+  position: absolute;
+  inset: -7%;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(
+    from 14deg,
+    transparent 0deg 17deg,
+    rgba(255, 255, 255, 0.16) 19deg 21deg,
+    transparent 23deg 42deg,
+    rgba(253, 224, 71, 0.15) 45deg 48deg,
+    transparent 50deg 60deg
+  );
+  -webkit-mask: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.7) 34%,
+    rgba(0, 0, 0, 0.32) 58%,
+    transparent 75%
+  );
+  mask: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.7) 34%,
+    rgba(0, 0, 0, 0.32) 58%,
+    transparent 75%
+  );
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  filter: blur(1.5px);
+  animation: logoSunburstSpinReverse 58s linear infinite;
+  pointer-events: none;
+}
+
+.logo-corona-ring {
+  position: absolute;
+  inset: 10%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.36) 44%,
+    rgba(253, 224, 71, 0.26) 58%,
+    var(--accent-glow) 72%,
+    transparent 85%
+  );
+  mix-blend-mode: screen;
+  filter: blur(12px);
+  animation: logoCoronaPulse 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.logo-sparkle {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: logoSparkleTwinkle 5.6s ease-in-out infinite;
 }
 
 .surface-sky {
@@ -731,6 +892,10 @@ textarea:focus-visible {
   .animate-scale-in,
   .animate-bar-grow,
   .hero-portal-aura,
+  .logo-sunburst,
+  .logo-sunburst-reverse,
+  .logo-corona-ring,
+  .logo-sparkle,
   .trace-fast,
   .trace-medium,
   .trace-ribbon,
