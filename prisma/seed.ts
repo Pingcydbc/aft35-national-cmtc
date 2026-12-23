@@ -2,7 +2,7 @@ import fs from "node:fs";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { parseCompetitionExcel } from "../src/lib/excel-importer";
-import { DEFAULT_SITE_SETTING } from "../src/lib/settings";
+import { DEFAULT_SITE_SETTING } from "../src/lib/default-settings";
 
 const prisma = new PrismaClient();
 
