@@ -54,7 +54,7 @@ export function AdminShell({
       <aside className="lg:w-64 bg-gradient-to-b from-[var(--brand-950)] via-[var(--brand-900)] to-[var(--brand-800)] text-white flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10">
           <div className="font-head font-bold text-base text-[var(--accent-200)]">
-            CMTC Digital · Admin
+            สอจ.เชียงใหม่ · Admin
           </div>
           <div className="text-xs text-white/70 mt-0.5 truncate">{adminName}</div>
         </div>

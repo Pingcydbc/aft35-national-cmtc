@@ -132,11 +132,11 @@ export function SiteFooter({
             </div>
             <p className="text-sm text-white/75 leading-relaxed">
               การประชุมวิชาการองค์การนักวิชาชีพในอนาคตแห่งประเทศไทย (อวท.)
-              ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569 · วิทยาลัยเทคนิคเชียงใหม่
+              ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569 · สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่
             </p>
             <div className="inline-flex items-center gap-2 text-sm text-[var(--accent-300)]">
               <Calendar className="w-4 h-4" />
-              <span>{dateRangeText} · วิทยาลัยเทคนิคเชียงใหม่</span>
+              <span>{dateRangeText} · สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่</span>
             </div>
           </div>
 
@@ -170,7 +170,7 @@ export function SiteFooter({
           {/* Column 3: Host Contact */}
           <div className="lg:col-span-4 space-y-3">
             <h3 className="font-head font-semibold text-white mb-4">
-              ติดต่อวิทยาลัยเทคนิคเชียงใหม่
+              ติดต่อสำนักงานอาชีวศึกษาจังหวัดเชียงใหม่
             </h3>
             <div className="flex items-start gap-2.5 text-sm text-white/80">
               <MapPin className="w-4 h-4 text-[var(--accent-400)] shrink-0 mt-1" />
@@ -219,7 +219,7 @@ export function SiteFooter({
 
         {/* Bottom Copyright Bar (with extra right padding so floating button never overlaps) */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65 sm:pr-14">
-          <p>© 2569 งานศูนย์ดิจิทัลและสื่อสารองค์กร · วิทยาลัยเทคนิคเชียงใหม่</p>
+          <p>© 2569 สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่</p>
           <Link
             href="/admin"
             className="inline-flex items-center gap-1.5 text-white/75 hover:text-[var(--accent-300)] transition-colors"

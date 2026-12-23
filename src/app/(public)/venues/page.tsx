@@ -29,7 +29,7 @@ export default async function VenuesPage() {
           <div className="md:col-span-5 bg-[var(--brand-800)]">
             <img
               src="/images/opening-venue.svg"
-              alt="วิทยาลัยเทคนิคเชียงใหม่"
+              alt="สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่"
               className="w-full h-full object-cover"
             />
           </div>
@@ -39,7 +39,7 @@ export default async function VenuesPage() {
               เจ้าภาพหลักและศูนย์ประสานงานกลาง
             </span>
             <h2 className="font-head font-semibold text-2xl">
-              วิทยาลัยเทคนิคเชียงใหม่
+              สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่
             </h2>
             <p className="text-sm text-white/85">
               เจ้าภาพหลักการจัดงานประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35 ประจำปีการศึกษา 2569
@@ -47,7 +47,7 @@ export default async function VenuesPage() {
             </p>
             <div className="pt-1">
               <a
-                href="https://maps.google.com/?q=วิทยาลัยเทคนิคเชียงใหม่"
+                href="https://maps.google.com/?q=สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่"
                 target="_blank"
                 rel="noreferrer"
                 className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[var(--accent-400)] to-[var(--accent-300)] hover:opacity-95 text-[var(--brand-950)] font-semibold px-4 py-2 text-sm shadow-md"

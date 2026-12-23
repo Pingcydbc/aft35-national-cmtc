@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
             ระบบจัดการหลังบ้าน (Admin)
           </h1>
           <p className="text-xs text-[var(--muted)]">
-            อวท. ระดับชาติ ครั้งที่ 35 · วิทยาลัยเทคนิคเชียงใหม่
+            อวท. ระดับชาติ ครั้งที่ 35 · สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่
           </p>
         </div>
 

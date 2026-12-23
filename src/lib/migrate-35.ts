@@ -16,7 +16,7 @@ const DEFAULT_SHOP_CHECKLIST = [
   "เนื้อผ้า Dry Tech / CoolPlus ระบายอากาศดี ปักตรา อวท. ระดับชาติ ครบไซส์ S - 6XL (รอบอก 38\" - 54\")",
   "ดูแบบสินค้าเพิ่มเติม (เช่น เสื้อโปโลนักศึกษา และเสื้อแจ็คเก็ต) และสั่งจองออนไลน์ได้ที่ CMTC Shop",
 ];
-const DEFAULT_SOUVENIR_PAGE_CONTENT = `เสื้อกิจกรรมและสินค้าที่ระลึก อวท. ระดับชาติ ครั้งที่ 35 ของวิทยาลัยเทคนิคเชียงใหม่ เปิดให้เลือกชมแบบและสั่งจองผ่านร้านค้าออนไลน์ของวิทยาลัยโดยตรง
+const DEFAULT_SOUVENIR_PAGE_CONTENT = `เสื้อกิจกรรมและสินค้าที่ระลึก อวท. ระดับชาติ ครั้งที่ 35 เปิดให้เลือกชมแบบและสั่งจองผ่านร้านค้าออนไลน์ CMTC Shop ได้โดยตรง
 
 สินค้าแนะนำ:
 - เสื้อโปโลผู้บริหารและครูที่ปรึกษา อวท#35 (รหัส POLO-CMTC-87)
@@ -24,15 +24,44 @@ const DEFAULT_SOUVENIR_PAGE_CONTENT = `เสื้อกิจกรรมแ�
 - ขนาด S - 6XL (รอบอก 38" - 54") ราคา ฿280 - ฿300
 - ดูสินค้าเพิ่มเติม (เสื้อโปโลนักศึกษา และเสื้อแจ็คเก็ต) และสั่งจองได้ที่ https://shop.cmtc.ac.th/`;
 
+const OLD_COLLEGE_NAME = "วิทยาลัยเทคนิคเชียงใหม่";
+const NEW_ORG_NAME = "สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่";
+
+function replaceHostOrgName(text: string): string {
+  return text.replace(/วิทยาลัยเทคนิคเชียงใหม่/g, NEW_ORG_NAME);
+}
+
 export async function migrateDatabase39To35(prisma: PrismaClient) {
   let updatedCount = 0;
 
   const site = await prisma.siteSetting.findUnique({ where: { id: 1 } });
   if (site) {
     const brandTitle = replace39To35(site.brandTitle);
+    const brandSubtitle =
+      site.brandSubtitle === OLD_COLLEGE_NAME
+        ? NEW_ORG_NAME
+        : site.brandSubtitle;
     const heroTitle = replace39To35(site.heroTitle);
-    const tickerText = replace39To35(site.tickerText);
+    const hostName = replaceHostOrgName(site.hostName);
+    const mainVenue =
+      site.mainVenue === OLD_COLLEGE_NAME ? NEW_ORG_NAME : site.mainVenue;
+    const openingVenue =
+      site.openingVenue === OLD_COLLEGE_NAME
+        ? NEW_ORG_NAME
+        : site.openingVenue;
+    const tickerText = replaceHostOrgName(replace39To35(site.tickerText));
     const promoTitle = replace39To35(site.promoTitle);
+    const contactOrg =
+      site.contactOrg ===
+        `${OLD_COLLEGE_NAME} (งานศูนย์ดิจิทัลและสื่อสารองค์กร)` ||
+      site.contactOrg === OLD_COLLEGE_NAME
+        ? NEW_ORG_NAME
+        : replaceHostOrgName(site.contactOrg);
+    const contactEmail =
+      site.contactEmail === "digital@cmtc.ac.th"
+        ? "info@cmvo.go.th"
+        : site.contactEmail;
+    const contactAddress = replaceHostOrgName(site.contactAddress);
     const shouldUpdateShopPromo =
       site.promoOrderUrl === "/info/souvenir-shirt" ||
       site.promoChecklist.some((line) => line.includes("XS - 4XL"));
@@ -55,9 +84,16 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
 
     if (
       brandTitle !== site.brandTitle ||
+      brandSubtitle !== site.brandSubtitle ||
       heroTitle !== site.heroTitle ||
+      hostName !== site.hostName ||
+      mainVenue !== site.mainVenue ||
+      openingVenue !== site.openingVenue ||
       tickerText !== site.tickerText ||
       promoTitle !== site.promoTitle ||
+      contactOrg !== site.contactOrg ||
+      contactEmail !== site.contactEmail ||
+      contactAddress !== site.contactAddress ||
       promoOrderUrl !== site.promoOrderUrl ||
       brandLogoUrl !== site.brandLogoUrl ||
       heroLogoUrl !== site.heroLogoUrl ||
@@ -68,9 +104,16 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
         where: { id: 1 },
         data: {
           brandTitle,
+          brandSubtitle,
           heroTitle,
+          hostName,
+          mainVenue,
+          openingVenue,
           tickerText,
           promoTitle,
+          contactOrg,
+          contactEmail,
+          contactAddress,
           promoChecklist,
           promoOrderUrl,
           brandLogoUrl,
@@ -98,10 +141,14 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
   const scheduleRows = await prisma.scheduleItem.findMany();
   for (const item of scheduleRows) {
     const title = replace39To35(item.title);
-    if (title !== item.title) {
+    const venueName =
+      item.venueName === `${OLD_COLLEGE_NAME} / สนามแข่งขันแต่ละสาขา`
+        ? `${NEW_ORG_NAME} / สนามแข่งขันแต่ละสาขา`
+        : item.venueName;
+    if (title !== item.title || venueName !== item.venueName) {
       await prisma.scheduleItem.update({
         where: { id: item.id },
-        data: { title },
+        data: { title, venueName },
       });
       updatedCount += 1;
     }
@@ -165,7 +212,9 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
     const subtitle = replace39To35(page.subtitle);
     const content =
       page.slug === "souvenir-shirt" &&
-      (!page.content.includes("shop.cmtc.ac.th") || page.content.includes("XS - 4XL"))
+      (!page.content.includes("shop.cmtc.ac.th") ||
+        page.content.includes("XS - 4XL") ||
+        page.content.includes("ของวิทยาลัยเทคนิคเชียงใหม่"))
         ? DEFAULT_SOUVENIR_PAGE_CONTENT
         : replace39To35(page.content);
     if (
@@ -181,6 +230,45 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
     }
   }
 
+  const adminRows = await prisma.adminUser.findMany({
+    where: { name: { contains: OLD_COLLEGE_NAME } },
+  });
+  for (const admin of adminRows) {
+    const name = replaceHostOrgName(admin.name);
+    if (name !== admin.name) {
+      await prisma.adminUser.update({
+        where: { id: admin.id },
+        data: { name },
+      });
+      updatedCount += 1;
+    }
+  }
+
+  const coordRows = await prisma.coordinator.findMany({
+    where: {
+      OR: [
+        { name: "งานศูนย์ดิจิทัลและสื่อสารองค์กร" },
+        { affiliation: OLD_COLLEGE_NAME },
+      ],
+    },
+  });
+  for (const coord of coordRows) {
+    await prisma.coordinator.update({
+      where: { id: coord.id },
+      data: {
+        name:
+          coord.name === "งานศูนย์ดิจิทัลและสื่อสารองค์กร"
+            ? NEW_ORG_NAME
+            : coord.name,
+        affiliation:
+          coord.affiliation === OLD_COLLEGE_NAME
+            ? NEW_ORG_NAME
+            : coord.affiliation,
+      },
+    });
+    updatedCount += 1;
+  }
+
   return updatedCount;
 }
 
@@ -192,17 +280,58 @@ export async function ensureMigrated35(prisma: PrismaClient): Promise<void> {
   if (!migrationInFlight) {
     migrationInFlight = (async () => {
       try {
-        const site = await prisma.siteSetting.findUnique({ where: { id: 1 } });
-        if (
+        const [site, oldAdminCount, oldCoordCount, oldSouvenirCount, oldScheduleCount] =
+          await Promise.all([
+            prisma.siteSetting.findUnique({ where: { id: 1 } }),
+            prisma.adminUser.count({
+              where: { name: { contains: OLD_COLLEGE_NAME } },
+            }),
+            prisma.coordinator.count({
+              where: {
+                OR: [
+                  { name: "งานศูนย์ดิจิทัลและสื่อสารองค์กร" },
+                  { affiliation: OLD_COLLEGE_NAME },
+                ],
+              },
+            }),
+            prisma.infoPage.count({
+              where: {
+                slug: "souvenir-shirt",
+                content: { contains: "ของวิทยาลัยเทคนิคเชียงใหม่" },
+              },
+            }),
+            prisma.scheduleItem.count({
+              where: {
+                venueName: `${OLD_COLLEGE_NAME} / สนามแข่งขันแต่ละสาขา`,
+              },
+            }),
+          ]);
+
+        const needsSiteMigrate =
           site &&
           (HAS_39_RE.test(
             `${site.brandTitle} ${site.heroTitle} ${site.tickerText} ${site.promoTitle}`
           ) ||
+            site.brandSubtitle === OLD_COLLEGE_NAME ||
+            site.hostName.includes(OLD_COLLEGE_NAME) ||
+            site.mainVenue === OLD_COLLEGE_NAME ||
+            site.openingVenue === OLD_COLLEGE_NAME ||
+            site.tickerText.includes(OLD_COLLEGE_NAME) ||
+            site.contactOrg.includes(OLD_COLLEGE_NAME) ||
+            site.contactEmail === "digital@cmtc.ac.th" ||
+            site.contactAddress.includes(OLD_COLLEGE_NAME) ||
             site.brandLogoUrl === "/images/event-logo.svg" ||
             site.brandLogoUrl === "/images/aft35-logo.jpg" ||
             site.heroLogoUrl === "/images/event-logo.svg" ||
             site.heroLogoUrl === "/images/aft35-logo.jpg" ||
-            site.promoOrderUrl === "/info/souvenir-shirt")
+            site.promoOrderUrl === "/info/souvenir-shirt");
+
+        if (
+          needsSiteMigrate ||
+          oldAdminCount > 0 ||
+          oldCoordCount > 0 ||
+          oldSouvenirCount > 0 ||
+          oldScheduleCount > 0
         ) {
           await migrateDatabase39To35(prisma);
         }

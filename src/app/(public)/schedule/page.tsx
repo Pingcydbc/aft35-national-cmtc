@@ -16,7 +16,7 @@ export default async function SchedulePage() {
     <>
       <PageHero
         title="กำหนดการ"
-        subtitle={`${s.dateRangeText} · วิทยาลัยเทคนิคเชียงใหม่`}
+        subtitle={`${s.dateRangeText} · สำนักงานอาชีวศึกษาจังหวัดเชียงใหม่`}
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "กำหนดการ" }]}
         icon={<Calendar className="w-7 h-7" />}
       />
