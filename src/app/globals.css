@@ -68,6 +68,23 @@ html[data-theme="blue"] {
     radial-gradient(ellipse 54% 62% at 14% 88%, rgba(59, 130, 246, 0.52), transparent 58%),
     radial-gradient(circle at 46% 6%, rgba(125, 211, 252, 0.25), transparent 45%),
     linear-gradient(130deg, #020c2b 0%, #092466 38%, #154cc2 74%, #0284c7 100%);
+  --hero-bg-image: url("/images/hero-bg-blue.jpg");
+  --hero-scrim: linear-gradient(
+    98deg,
+    rgba(2, 12, 43, 0.88) 0%,
+    rgba(5, 22, 63, 0.68) 38%,
+    rgba(9, 36, 102, 0.25) 68%,
+    rgba(2, 12, 43, 0.12) 100%
+  );
+  --hero-aurora: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(56, 189, 248, 0.24) 38%,
+    rgba(251, 191, 36, 0.22) 52%,
+    rgba(103, 232, 249, 0.16) 64%,
+    transparent 82%
+  );
+  --hero-grid-color: rgba(103, 232, 249, 0.2);
   --surface-sky-bg:
     radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.2), transparent 45%),
     radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.14), transparent 45%),
@@ -152,6 +169,23 @@ html[data-theme="pink"] {
     radial-gradient(ellipse 54% 62% at 16% 86%, rgba(236, 72, 153, 0.45), transparent 58%),
     radial-gradient(circle at 46% 6%, rgba(249, 115, 22, 0.22), transparent 46%),
     linear-gradient(130deg, #1b0510 0%, #4a0823 36%, #9d174d 72%, #db2777 100%);
+  --hero-bg-image: url("/images/hero-bg-pink.jpg");
+  --hero-scrim: linear-gradient(
+    98deg,
+    rgba(27, 5, 16, 0.88) 0%,
+    rgba(74, 8, 35, 0.68) 38%,
+    rgba(124, 17, 61, 0.25) 68%,
+    rgba(27, 5, 16, 0.12) 100%
+  );
+  --hero-aurora: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(244, 114, 182, 0.24) 38%,
+    rgba(251, 191, 36, 0.26) 52%,
+    rgba(253, 230, 138, 0.18) 64%,
+    transparent 82%
+  );
+  --hero-grid-color: rgba(251, 191, 36, 0.2);
   --surface-sky-bg:
     radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.16), transparent 45%),
     radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.14), transparent 45%),
@@ -233,6 +267,183 @@ textarea:focus-visible {
 
 .hero-wash {
   background: var(--hero-gradient);
+}
+
+/* Cinematic theme-aware Hero background scene */
+.hero-scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-950);
+}
+
+@keyframes heroBgBreathe {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+@keyframes heroPortalAura {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes circuitTrace {
+  0% {
+    stroke-dashoffset: 360;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuitTraceSlow {
+  0% {
+    stroke-dashoffset: 520;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuitTraceReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 420;
+  }
+}
+
+.hero-art-layer {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-bg-image);
+  background-size: cover;
+  background-position: right center;
+  pointer-events: none;
+}
+
+.hero-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  pointer-events: none;
+}
+
+.hero-road-sheen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(
+    to top,
+    transparent,
+    var(--accent-glow) 35%,
+    rgba(255, 255, 255, 0.14) 52%,
+    transparent 100%
+  );
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-vehicle-body {
+  filter: brightness(0.92) contrast(1.06) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+.hero-headlight-beam {
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    rgba(254, 240, 138, 0.62) 0%,
+    rgba(253, 224, 71, 0.24) 48%,
+    transparent 100%
+  );
+  clip-path: polygon(0% 38%, 100% 6%, 100% 94%, 0% 62%);
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.hero-taillight-glow {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.72) 0%,
+    rgba(239, 68, 68, 0.28) 52%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.hero-portal-aura {
+  position: absolute;
+  right: 8%;
+  top: -12%;
+  width: 440px;
+  height: 440px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.22) 0%,
+    var(--accent-glow) 34%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  filter: blur(22px);
+  animation: heroPortalAura 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.trace-fast {
+  stroke-dasharray: 46 314;
+  animation: circuitTrace 3.2s linear infinite;
+}
+
+.trace-medium {
+  stroke-dasharray: 72 448;
+  animation: circuitTraceSlow 4.8s linear infinite;
+}
+
+.trace-ribbon {
+  stroke-dasharray: 120 400;
+  animation: circuitTraceSlow 6.4s linear infinite;
+}
+
+.trace-orbit {
+  stroke-dasharray: 95 325;
+  animation: circuitTraceReverse 5.5s linear infinite;
+}
+
+.portal-conic-ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--accent-300) 42deg,
+    transparent 110deg,
+    var(--accent-400) 195deg,
+    transparent 265deg,
+    #ffffff 320deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
 }
 
 .surface-sky {
@@ -518,7 +729,12 @@ textarea:focus-visible {
   .animate-fade-up-4,
   .animate-fade-in,
   .animate-scale-in,
-  .animate-bar-grow {
+  .animate-bar-grow,
+  .hero-portal-aura,
+  .trace-fast,
+  .trace-medium,
+  .trace-ribbon,
+  .trace-orbit {
     animation: none !important;
   }
   .card-lift:hover {

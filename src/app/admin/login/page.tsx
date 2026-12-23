@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, Lock } from "lucide-react";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 export default function AdminLoginPage() {
@@ -38,8 +39,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen weave hero-wash flex items-center justify-center p-4">
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6">
+    <div className="min-h-screen hero-scene flex items-center justify-center p-4">
+      <HeroBackdrop variant="full" />
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6">
         <div className="flex justify-end -mt-1">
           <ThemeSwitcher compact />
         </div>

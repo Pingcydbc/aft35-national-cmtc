@@ -35,12 +35,78 @@ export function SiteFooter({
   visitorTotal,
 }: SiteFooterProps) {
   const [showTop, setShowTop] = useState(false);
+  const [stats, setStats] = useState({
+    online: 1,
+    today: visitorToday,
+    total: visitorTotal,
+  });
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 450);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function syncVisitors() {
+      try {
+        const res = await fetch("/api/visitors", {
+          method: "POST",
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          online?: number;
+          today?: number;
+          total?: number;
+        };
+        if (!cancelled && typeof data.today === "number" && typeof data.total === "number") {
+          setStats({
+            online: Math.max(1, data.online ?? 1),
+            today: data.today,
+            total: data.total,
+          });
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    }
+
+    void syncVisitors();
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void syncVisitors();
+      }
+    }, 20000);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncVisitors();
+      }
+    };
+
+    const onPageHide = () => {
+      if (typeof navigator.sendBeacon === "function") {
+        const blob = new Blob([JSON.stringify({ action: "leave" })], {
+          type: "application/json",
+        });
+        navigator.sendBeacon("/api/visitors", blob);
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", onPageHide);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", onPageHide);
+    };
   }, []);
 
   return (
@@ -53,7 +119,7 @@ export function SiteFooter({
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src={brandLogoUrl || "/images/aft35-logo.jpg"}
+                src={brandLogoUrl || "/images/aft35-logo.png"}
                 alt={brandTitle}
                 className="w-12 h-12 rounded-full object-contain bg-white border border-[var(--accent-300)]/60"
               />
@@ -119,16 +185,32 @@ export function SiteFooter({
                 {contactPhone}
               </a>
             </div>
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-white/70">
+            <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/75">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-emerald-200"
+                title="ผู้ใช้งานที่กำลังเปิดเว็บอยู่ขณะนี้ (อัปเดตอัตโนมัติ)"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                ออนไลน์{" "}
+                <strong className="text-white tabular-nums">
+                  {stats.online.toLocaleString("th-TH")}
+                </strong>
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-[var(--accent-400)]" />
-                วันนี้ <strong className="text-white">{visitorToday}</strong>
+                วันนี้{" "}
+                <strong className="text-white tabular-nums">
+                  {stats.today.toLocaleString("th-TH")}
+                </strong>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BarChart3 className="w-4 h-4 text-[var(--accent-400)]" />
                 ทั้งหมด{" "}
-                <strong className="text-white">
-                  {visitorTotal.toLocaleString("th-TH")}
+                <strong className="text-white tabular-nums">
+                  {stats.total.toLocaleString("th-TH")}
                 </strong>
               </span>
             </div>

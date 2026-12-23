@@ -19,6 +19,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { CountUp } from "@/components/CountUp";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { Reveal } from "@/components/Reveal";
 import { getHomeDataCached } from "@/lib/public-data";
@@ -68,7 +69,8 @@ export default async function HomePage() {
   return (
     <>
       {/* Section 1: Hero */}
-      <section className="weave hero-wash text-white pt-12 pb-28 md:pt-16 md:pb-32">
+      <section className="hero-scene text-white pt-12 pb-28 md:pt-16 md:pb-32">
+        <HeroBackdrop variant="full" />
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Hero Left */}
@@ -155,15 +157,16 @@ export default async function HomePage() {
 
             {/* Hero Right: Orbital Emblem (Desktop) */}
             <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative animate-scale-in">
-              <div className="relative w-[330px] h-[330px] flex items-center justify-center">
+              <div className="relative w-[348px] h-[348px] flex items-center justify-center">
                 <div className="orbit-spin-reverse absolute inset-0 rounded-full border border-dashed border-white/25" />
-                <div className="orbit-spin absolute inset-4 rounded-full border border-dashed border-[var(--accent-300)]/65" />
-                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[var(--accent-400)]/30 blur-2xl" />
+                <div className="orbit-spin absolute inset-2 rounded-full portal-conic-ring opacity-85" />
+                <div className="orbit-spin absolute inset-5 rounded-full border border-dashed border-[var(--accent-300)]/70" />
+                <div className="animate-pulse-glow absolute inset-8 rounded-full bg-[var(--accent-400)]/35 blur-2xl" />
 
                 <img
-                  src={s.heroLogoUrl || "/images/aft35-logo.jpg"}
+                  src={s.heroLogoUrl || "/images/aft35-logo.png"}
                   alt={s.brandTitle}
-                  className="animate-float-slow relative z-10 w-56 h-56 rounded-full object-contain bg-white shadow-2xl border-4 border-[var(--accent-300)]/80"
+                  className="animate-float-slow relative z-10 w-60 h-60 rounded-full object-contain drop-shadow-[0_0_28px_var(--accent-glow)]"
                 />
 
                 {/* Floating Stat Badges */}

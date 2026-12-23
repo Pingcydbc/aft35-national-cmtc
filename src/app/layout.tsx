@@ -24,8 +24,9 @@ export const metadata: Metadata = {
   description:
     "เว็บไซต์ประชาสัมพันธ์การประชุมวิชาการ อวท. ระดับชาติ ครั้งที่ 35 การแข่งขันทักษะวิชาชีพ ทักษะพื้นฐาน และทักษะระยะสั้น โดย วิทยาลัยเทคนิคเชียงใหม่",
   icons: {
-    icon: "/images/aft35-logo.jpg",
-    apple: "/images/aft35-logo.jpg",
+    icon: [{ url: "/icon.png?v=3", type: "image/png", sizes: "128x128" }],
+    shortcut: [{ url: "/icon.png?v=3", type: "image/png" }],
+    apple: [{ url: "/images/aft35-logo.png?v=3", type: "image/png" }],
   },
 };
 

@@ -43,12 +43,14 @@ export async function migrateDatabase39To35(prisma: PrismaClient) {
       ? DEFAULT_SHOP_URL
       : site.promoOrderUrl;
     const brandLogoUrl =
-      site.brandLogoUrl === "/images/event-logo.svg"
-        ? "/images/aft35-logo.jpg"
+      site.brandLogoUrl === "/images/event-logo.svg" ||
+      site.brandLogoUrl === "/images/aft35-logo.jpg"
+        ? "/images/aft35-logo.png"
         : site.brandLogoUrl;
     const heroLogoUrl =
-      site.heroLogoUrl === "/images/event-logo.svg"
-        ? "/images/aft35-logo.jpg"
+      site.heroLogoUrl === "/images/event-logo.svg" ||
+      site.heroLogoUrl === "/images/aft35-logo.jpg"
+        ? "/images/aft35-logo.png"
         : site.heroLogoUrl;
 
     if (
@@ -197,7 +199,9 @@ export async function ensureMigrated35(prisma: PrismaClient): Promise<void> {
             `${site.brandTitle} ${site.heroTitle} ${site.tickerText} ${site.promoTitle}`
           ) ||
             site.brandLogoUrl === "/images/event-logo.svg" ||
+            site.brandLogoUrl === "/images/aft35-logo.jpg" ||
             site.heroLogoUrl === "/images/event-logo.svg" ||
+            site.heroLogoUrl === "/images/aft35-logo.jpg" ||
             site.promoOrderUrl === "/info/souvenir-shirt")
         ) {
           await migrateDatabase39To35(prisma);

@@ -8,8 +8,11 @@ import {
   Download,
   FileSpreadsheet,
   Loader2,
+  Trash2,
   Upload,
 } from "lucide-react";
+import { clearImportedExcelAction } from "@/app/admin/actions";
+import { AdminForm } from "@/components/AdminForm";
 import type { ParsedExcelResult } from "@/lib/excel-importer";
 import { COMPETITION_TYPE_LABELS } from "@/lib/labels";
 
@@ -113,13 +116,30 @@ export function ExcelImportClient({
           <strong className="text-[var(--brand-900)]">{currentVenueCount}</strong>{" "}
           สนามแข่งขัน
         </div>
-        <a
-          href="/api/admin/export-excel"
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold px-4 py-2 text-xs sm:text-sm"
-        >
-          <Download className="w-4 h-4" />
-          ดาวน์โหลดข้อมูลปัจจุบันเป็น Excel (.xlsx)
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="/api/admin/export-excel"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--brand-600)] text-[var(--brand-600)] hover:bg-[var(--bg-tint-100)] font-semibold px-4 py-2 text-xs sm:text-sm"
+          >
+            <Download className="w-4 h-4" />
+            ดาวน์โหลดข้อมูลปัจจุบันเป็น Excel (.xlsx)
+          </a>
+          {(currentCompCount > 0 || currentVenueCount > 0) && (
+            <AdminForm
+              action={clearImportedExcelAction}
+              confirmMessage={`ยืนยันลบข้อมูลรายการแข่งขัน (${currentCompCount} รายการ) และสนามแข่งขัน (${currentVenueCount} สนาม) ทั้งหมดที่นำเข้าจาก Excel?`}
+              successMessage="ลบข้อมูลที่นำเข้าจาก Excel เรียบร้อยแล้ว"
+            >
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 font-semibold px-4 py-2 text-xs sm:text-sm"
+              >
+                <Trash2 className="w-4 h-4" />
+                ลบข้อมูลที่นำเข้าทั้งหมด
+              </button>
+            </AdminForm>
+          )}
+        </div>
       </div>
 
       {/* Upload Box */}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { HeroBackdrop } from "./HeroBackdrop";
 
 interface BreadcrumbItem {
   label: string;
@@ -20,7 +21,8 @@ export function PageHero({
   icon,
 }: PageHeroProps) {
   return (
-    <section className="weave hero-wash text-white py-10 md:py-12">
+    <section className="hero-scene text-white py-10 md:py-12">
+      <HeroBackdrop variant="compact" />
       <div className="relative z-10 max-w-7xl mx-auto px-4">
         <nav aria-label="breadcrumb" className="mb-3 animate-fade-up">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">

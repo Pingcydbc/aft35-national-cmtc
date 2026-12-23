@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   experimental: {
+    serverActions: {
+      bodySizeLimit: "6mb",
+    },
     staleTimes: {
       dynamic: 60,
       static: 300,

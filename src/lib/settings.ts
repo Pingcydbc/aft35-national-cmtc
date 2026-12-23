@@ -11,7 +11,7 @@ const fetchSiteSettingsCached = unstable_cache(
     const setting = await prisma.siteSetting.findUnique({ where: { id: 1 } });
     return setting ?? DEFAULT_SITE_SETTING;
   },
-  ["site-settings-v35-shop"],
+  ["site-settings-v35-logo2"],
   { revalidate: 300, tags: ["site-data"] }
 );
 

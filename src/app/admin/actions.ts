@@ -15,6 +15,7 @@ import {
   getAdminSession,
   getSessionCookieConfig,
 } from "@/lib/auth";
+import { DEFAULT_SITE_SETTING } from "@/lib/default-settings";
 import { migrateDatabase39To35 } from "@/lib/migrate-35";
 import { prisma } from "@/lib/prisma";
 
@@ -492,7 +493,7 @@ export async function updateSiteSettingsAction(formData: FormData) {
   const brandTitle = String(formData.get("brandTitle") || "").trim();
   const brandSubtitle = String(formData.get("brandSubtitle") || "").trim();
   const heroLogoUrl =
-    String(formData.get("heroLogoUrl") || "").trim() || "/images/aft35-logo.jpg";
+    String(formData.get("heroLogoUrl") || "").trim() || "/images/aft35-logo.png";
   const brandLogoUrl =
     String(formData.get("brandLogoUrl") || "").trim() || heroLogoUrl;
   const heroTitle = String(formData.get("heroTitle") || "").trim();
@@ -520,34 +521,37 @@ export async function updateSiteSettingsAction(formData: FormData) {
   const contactEmail = String(formData.get("contactEmail") || "").trim();
   const contactAddress = String(formData.get("contactAddress") || "").trim();
 
-  await prisma.siteSetting.update({
+  const data = {
+    brandTitle,
+    brandSubtitle,
+    brandLogoUrl,
+    heroLogoUrl,
+    heroTitle,
+    heroSubtitle,
+    motto,
+    hostName,
+    dateRangeText,
+    mainVenue,
+    openingVenue,
+    statusBadge,
+    isEventEnded,
+    tickerLabel,
+    tickerText,
+    tickerUrl,
+    promoEyebrow,
+    promoTitle,
+    promoChecklist,
+    promoOrderUrl,
+    contactOrg,
+    contactPhone,
+    contactEmail,
+    contactAddress,
+  };
+
+  await prisma.siteSetting.upsert({
     where: { id: 1 },
-    data: {
-      brandTitle,
-      brandSubtitle,
-      brandLogoUrl,
-      heroLogoUrl,
-      heroTitle,
-      heroSubtitle,
-      motto,
-      hostName,
-      dateRangeText,
-      mainVenue,
-      openingVenue,
-      statusBadge,
-      isEventEnded,
-      tickerLabel,
-      tickerText,
-      tickerUrl,
-      promoEyebrow,
-      promoTitle,
-      promoChecklist,
-      promoOrderUrl,
-      contactOrg,
-      contactPhone,
-      contactEmail,
-      contactAddress,
-    },
+    update: data,
+    create: { ...DEFAULT_SITE_SETTING, ...data },
   });
   revalidatePublicAll();
   revalidatePath("/admin/pages");
@@ -834,4 +838,85 @@ export async function deleteAlbumPhotoAction(formData: FormData) {
   revalidatePublicAll();
   if (albumId) revalidatePath(`/gallery/${albumId}`);
   revalidatePath("/admin/gallery");
+}
+
+// --- EXCEL & UPLOADED FILES CLEANUP ---
+export async function clearImportedExcelAction() {
+  await requireAdmin();
+  await prisma.$transaction(async (tx) => {
+    await tx.competition.deleteMany();
+    await tx.venue.deleteMany();
+  });
+
+  revalidatePublicAll();
+  revalidatePath("/admin/import");
+  revalidatePath("/admin/competitions");
+  revalidatePath("/admin/venues");
+}
+
+export async function deleteUploadedFileAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (!id) return;
+
+  const fileUrl = `/api/files/${id}`;
+
+  await prisma.$transaction(async (tx) => {
+    const site = await tx.siteSetting.findUnique({
+      where: { id: 1 },
+      select: { brandLogoUrl: true, heroLogoUrl: true },
+    });
+    if (site) {
+      const nextBrand =
+        site.brandLogoUrl === fileUrl
+          ? "/images/aft35-logo.png"
+          : site.brandLogoUrl;
+      const nextHero =
+        site.heroLogoUrl === fileUrl
+          ? "/images/aft35-logo.png"
+          : site.heroLogoUrl;
+      if (nextBrand !== site.brandLogoUrl || nextHero !== site.heroLogoUrl) {
+        await tx.siteSetting.update({
+          where: { id: 1 },
+          data: { brandLogoUrl: nextBrand, heroLogoUrl: nextHero },
+        });
+      }
+    }
+
+    await tx.news.updateMany({
+      where: { coverImage: fileUrl },
+      data: { coverImage: null },
+    });
+    await tx.news.updateMany({
+      where: { attachmentUrl: fileUrl },
+      data: { attachmentUrl: null, attachmentName: null },
+    });
+    await tx.competition.updateMany({
+      where: { attachmentUrl: fileUrl },
+      data: { attachmentUrl: null, attachmentName: null },
+    });
+    await tx.infoPage.updateMany({
+      where: { attachmentUrl: fileUrl },
+      data: { attachmentUrl: null, attachmentName: null },
+    });
+    await tx.album.updateMany({
+      where: { coverUrl: fileUrl },
+      data: { coverUrl: "/images/gallery-1.svg" },
+    });
+    await tx.albumPhoto.deleteMany({
+      where: { imageUrl: fileUrl },
+    });
+    await tx.documentItem.updateMany({
+      where: { fileUrl },
+      data: { fileUrl: "/documents" },
+    });
+    await tx.uploadedFile.delete({ where: { id } });
+  });
+
+  revalidatePublicAll();
+  revalidatePath("/admin/documents");
+  revalidatePath("/admin/news");
+  revalidatePath("/admin/gallery");
+  revalidatePath("/admin/pages");
+  revalidatePath("/admin/competitions");
 }

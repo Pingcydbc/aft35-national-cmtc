@@ -45,8 +45,8 @@ model SiteSetting {
   id               Int      @id @default(1)
   brandTitle       String
   brandSubtitle    String
-  brandLogoUrl     String   @default("/images/aft35-logo.jpg")
-  heroLogoUrl      String   @default("/images/aft35-logo.jpg")
+  brandLogoUrl     String   @default("/images/aft35-logo.png")
+  heroLogoUrl      String   @default("/images/aft35-logo.png")
   heroTitle        String
   heroSubtitle     String
   motto            String
@@ -69,6 +69,7 @@ model SiteSetting {
   contactAddress   String
   visitorToday     Int      @default(11)
   visitorTotal     Int      @default(1057)
+  visitorDate      String   @default("")
   updatedAt        DateTime @updatedAt
 }
 

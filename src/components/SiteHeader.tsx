@@ -93,7 +93,7 @@ export function SiteHeader({
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 min-w-0 group">
             <img
-              src={brandLogoUrl || "/images/aft35-logo.jpg"}
+              src={brandLogoUrl || "/images/aft35-logo.png"}
               alt={brandTitle}
               className={`rounded-full object-contain bg-white ring-1 ring-[var(--border-accent)] transition-all shrink-0 ${scrolled ? "w-10 h-10" : "w-11 h-11"
                 }`}

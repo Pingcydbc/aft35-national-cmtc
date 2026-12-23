@@ -1,21 +1,37 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { ExternalLink, HardDrive, Pencil, Trash2 } from "lucide-react";
 import { AdminForm } from "@/components/AdminForm";
 import { FileAttachmentField } from "@/components/FileAttachmentField";
 import {
   createDocumentAction,
   deleteDocumentAction,
+  deleteUploadedFileAction,
   updateDocumentAction,
 } from "@/app/admin/actions";
-import { DOCUMENT_CATEGORY_LABELS } from "@/lib/labels";
+import { formatFileSize } from "@/lib/files";
+import { DOCUMENT_CATEGORY_LABELS, formatThaiDate } from "@/lib/labels";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDocumentsPage() {
 
-  const docs = await prisma.documentItem
-    .findMany({ orderBy: { publishedAt: "desc" } })
-    .catch(() => []);
+  const [docs, uploadedFiles] = await Promise.all([
+    prisma.documentItem
+      .findMany({ orderBy: { publishedAt: "desc" } })
+      .catch(() => []),
+    prisma.uploadedFile
+      .findMany({
+        select: {
+          id: true,
+          fileName: true,
+          mimeType: true,
+          sizeBytes: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: "desc" },
+      })
+      .catch(() => []),
+  ]);
 
   return (
     <div className="space-y-8">
@@ -175,6 +191,68 @@ export default async function AdminDocumentsPage() {
             </div>
           ))}
         </div>
+
+        {/* Uploaded Files Manager */}
+        <section className="rounded-2xl bg-white border border-[var(--border-subtle)] p-6 shadow-sm space-y-4">
+          <div className="flex items-center gap-2">
+            <HardDrive className="w-5 h-5 text-[var(--brand-600)]" />
+            <div>
+              <h2 className="font-head font-semibold text-lg text-[var(--brand-900)]">
+                ไฟล์ที่อัปโหลดเก็บไว้ในระบบ ({uploadedFiles.length} ไฟล์)
+              </h2>
+              <p className="text-xs text-[var(--muted)]">
+                ไฟล์รูปภาพ โลโก้ และเอกสารที่อัปโหลดผ่านหลังบ้าน (หากลบไฟล์ที่กำลังใช้งานอยู่ ระบบจะล้างลิงก์ที่อ้างอิงให้อัตโนมัติ)
+              </p>
+            </div>
+          </div>
+
+          {uploadedFiles.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">
+              ยังไม่มีไฟล์ที่อัปโหลดเก็บไว้ในฐานข้อมูล
+            </p>
+          ) : (
+            <div className="divide-y divide-[var(--border-subtle)]">
+              {uploadedFiles.map((f) => (
+                <div
+                  key={f.id}
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="font-medium text-sm text-[var(--brand-900)] truncate">
+                      {f.fileName}
+                    </div>
+                    <div className="text-xs text-[var(--muted)]">
+                      /api/files/{f.id} · {f.mimeType} · {formatFileSize(f.sizeBytes)} · อัปโหลดเมื่อ {formatThaiDate(f.createdAt)}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`/api/files/${f.id}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-white text-[var(--brand-600)] hover:bg-[var(--bg-tint-50)] px-2.5 py-1 text-xs font-semibold"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" /> เปิดดู
+                    </a>
+                    <AdminForm
+                      action={deleteUploadedFileAction}
+                      confirmMessage={`ยืนยันลบไฟล์ "${f.fileName}" ออกจากฐานข้อมูล?`}
+                      successMessage="ลบไฟล์ออกจากฐานข้อมูลเรียบร้อยแล้ว"
+                    >
+                      <input type="hidden" name="id" value={f.id} />
+                      <button
+                        type="submit"
+                        className="inline-flex items-center gap-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 px-2.5 py-1 text-xs font-semibold"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> ลบไฟล์
+                      </button>
+                    </AdminForm>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
     </div>
   );
 }
