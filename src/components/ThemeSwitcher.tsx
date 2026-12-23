@@ -52,27 +52,6 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
     >
       <button
         type="button"
-        onClick={() => selectTheme("blue")}
-        aria-pressed={theme === "blue"}
-        title="โทนสีน้ำเงิน-ฟ้า"
-        className={`inline-flex items-center gap-1.5 rounded-full transition-all whitespace-nowrap font-semibold ${
-          compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs"
-        } ${
-          theme === "blue"
-            ? "bg-gradient-to-r from-[#0f3896] to-[#0284c7] text-white shadow-sm"
-            : "text-[#334155] hover:text-[#0f3896]"
-        }`}
-      >
-        <span
-          className={`w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#2563eb] to-[#22d3ee] ring-1 ${
-            theme === "blue" ? "ring-white/80" : "ring-[#93c5fd]"
-          }`}
-        />
-        {!compact && <span>น้ำเงิน</span>}
-      </button>
-
-      <button
-        type="button"
         onClick={() => selectTheme("pink")}
         aria-pressed={theme === "pink"}
         title="โทนสีชมพู ตามโลโก้"
@@ -90,6 +69,27 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
           }`}
         />
         {!compact && <span>ชมพู</span>}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => selectTheme("blue")}
+        aria-pressed={theme === "blue"}
+        title="โทนสีน้ำเงิน-ฟ้า"
+        className={`inline-flex items-center gap-1.5 rounded-full transition-all whitespace-nowrap font-semibold ${
+          compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs"
+        } ${
+          theme === "blue"
+            ? "bg-gradient-to-r from-[#0f3896] to-[#0284c7] text-white shadow-sm"
+            : "text-[#334155] hover:text-[#0f3896]"
+        }`}
+      >
+        <span
+          className={`w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#2563eb] to-[#22d3ee] ring-1 ${
+            theme === "blue" ? "ring-white/80" : "ring-[#93c5fd]"
+          }`}
+        />
+        {!compact && <span>น้ำเงิน</span>}
       </button>
     </div>
   );
