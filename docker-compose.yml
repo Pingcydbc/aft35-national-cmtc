@@ -1,5 +1,3 @@
-name: aft35-national
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -10,7 +8,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aft35_password}
       POSTGRES_DB: ${POSTGRES_DB:-aft35_national}
     ports:
-      - "5436:5432"
+      - "${POSTGRES_EXPOSE_PORT:-5436}:5432"
     volumes:
       - aft35_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -23,18 +21,21 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DATABASE_URL: "postgresql://${POSTGRES_USER:-aft35}:${POSTGRES_PASSWORD:-aft35_password}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-aft35_national}?schema=public"
     container_name: aft35_web
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-3100}:${APP_INTERNAL_PORT:-3000}"
     environment:
       NODE_ENV: production
-      PORT: "3000"
-      HOSTNAME: "0.0.0.0"
-      DATABASE_URL: "postgresql://${POSTGRES_USER:-aft35}:${POSTGRES_PASSWORD:-aft35_password}@postgres:5432/${POSTGRES_DB:-aft35_national}?schema=public"
+      PORT: "${APP_INTERNAL_PORT:-3000}"
+      HOSTNAME: "${APP_HOST:-0.0.0.0}"
+      APP_URL: "${APP_URL:-}"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-aft35}:${POSTGRES_PASSWORD:-aft35_password}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-aft35_national}?schema=public"
       ADMIN_SESSION_SECRET: "${ADMIN_SESSION_SECRET:-change-this-to-a-long-random-secret-in-production}"
       COOKIE_SECURE: "${COOKIE_SECURE:-false}"
       ADMIN_EMAIL: "${ADMIN_EMAIL:-}"

@@ -13,7 +13,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV DATABASE_URL="postgresql://${POSTGRES_USER:-aft35}:${POSTGRES_PASSWORD:-aft35_password}@postgres:5432/${POSTGRES_DB:-aft35_national}?schema=public"
+ARG DATABASE_URL="postgresql://aft35:aft35_password@postgres:5432/aft35_national?schema=public"
+ENV DATABASE_URL=$DATABASE_URL
 RUN npm run build
 
 FROM base AS runner
@@ -24,7 +25,7 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
 # Prisma CLI, tsx, and seed runtime dependencies for startup schema push & safe seed/sync
-RUN npm install -g prisma@6.6.0 tsx@4.19.4 bcryptjs@3.0.2 xlsx@0.18.5
+RUN npm install -g prisma@6.19.3 tsx@4.23.16 bcryptjs@3.0.3 xlsx@0.18.5
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
